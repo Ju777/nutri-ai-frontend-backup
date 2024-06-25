@@ -4,8 +4,10 @@ import { Outlet } from "react-router-dom";
 const Main = () => {
   return (
     <main>
-      MAIN.js
-      <Outlet />
+      <div id="main">
+        MAIN.js
+        <Outlet />
+      </div>
     </main>
   );
 };
