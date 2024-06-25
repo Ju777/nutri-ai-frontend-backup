@@ -2,7 +2,7 @@ import React from 'react';
 
 const Homepage = () => {
     return (
-        <div className='style-test'>
+        <div >
             Page d'accueil HOMEPAGE.js
         </div>
     );

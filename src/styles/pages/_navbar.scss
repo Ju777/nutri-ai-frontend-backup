@@ -1,0 +1,13 @@
+#navbar{
+    border-bottom: 1px solid white;
+    // background-color: $emerald-half-opacity;
+    display: flex;
+    width: 100%;
+    height: $navbar-height;
+    box-sizing: border-box;
+    justify-content: space-around  ;
+}
+
+#navbar-logo{
+    width: 5vw;
+}

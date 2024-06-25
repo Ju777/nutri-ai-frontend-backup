@@ -1,0 +1,14 @@
+@import "./global/variables";
+@import "./global/_reset-styles.scss";
+
+@import "./global/texts";
+@import "./global/cursors";
+@import "./global/containers";
+
+@import "./pages/navbar";
+@import "./pages/main";
+@import "./pages/footer";
+
+body{
+    background-color: $grey-full-opacity
+}
