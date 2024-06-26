@@ -4,11 +4,14 @@
 @import "./global/texts";
 @import "./global/cursors";
 @import "./global/containers";
+@import "./global/buttons";
 
 @import "./pages/navbar";
 @import "./pages/main";
 @import "./pages/footer";
+@import "./pages/sign-up";
+@import "./pages/pop-up";
 
-body{
-    background-color: $grey-full-opacity
+body {
+  background-color: $grey-full-opacity;
 }
