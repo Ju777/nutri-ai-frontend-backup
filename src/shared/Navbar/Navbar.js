@@ -4,10 +4,12 @@ import SignUpForm from "../../pages/SignUp/SignUpForm";
 import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import { signOut } from "../../utils/functions/functionsForSessionManagement";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
   const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
+  const navigate = useNavigate();
 
   return (
     <>
@@ -18,8 +20,8 @@ const Navbar = () => {
               <span onClick={() => signOut(setIsUserConnected)}>LOGOUT</span>
             ) : (
               <>
-                <span onClick={() => setDisplaySignUpForm(true)}>SIGN-UP</span>{" "}
-                /<span>SIGN-IN</span>
+                <span onClick={() => navigate("/sign-up")}>SIGN-UP</span> /
+                <span onClick={() => navigate("/sign-in")}>SIGN-IN</span>
               </>
             )}
           </div>

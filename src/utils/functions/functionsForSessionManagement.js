@@ -5,7 +5,7 @@ export const signUp = async (
   email,
   password,
   setIsUserConnected,
-  setDisplaySignUpForm,
+  // setDisplaySignUpForm,
   setSignUpErrorMessage,
   setDisplaySignUpErrorPopUp
 ) => {
@@ -44,7 +44,59 @@ export const signUp = async (
     // Process actions consecutively to sign up
     console.log("Account created successfully:", data);
     setIsUserConnected(true);
-    setDisplaySignUpForm(false);
+    // setDisplaySignUpForm(false);
+    // Handle successful account creation (e.g., redirect to login page)
+  } catch (error) {
+    console.error("Error creating account:", error);
+    // Handle errors (e.g., display error messages to the user)
+  }
+};
+
+// Function to sign up
+export const signIn = async (
+  email,
+  password,
+  setIsUserConnected,
+  // setDisplaySignUpForm,
+  setSignInErrorMessage,
+  setDisplaySignInErrorPopUp
+) => {
+  try {
+    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users/sign_in`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ user: { email: email, password: password } }),
+    });
+
+    if (!response.ok) {
+      setSignInErrorMessage(`HTTP error! status: ${response.status}`);
+      setDisplaySignInErrorPopUp(true);
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    // Store the token in a cookie
+    const expirationDate = new Date();
+    expirationDate.setFullYear(expirationDate.getFullYear() + 1);
+
+    Cookies.set(
+      process.env.REACT_APP_COOKIES_TOKEN_SESSION,
+      response.headers.get("Authorization"),
+      {
+        expires: expirationDate,
+        sameSite: "None",
+        secure: true,
+      }
+    );
+
+    // Store data
+    const data = await response.json();
+
+    // Process actions consecutively to sign up
+    console.log("Logged in successfully:", data);
+    setIsUserConnected(true);
+    // setDisplaySignUpForm(false);
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
