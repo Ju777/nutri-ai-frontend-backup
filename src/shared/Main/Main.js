@@ -5,7 +5,6 @@ const Main = () => {
   return (
     <main>
       <div id="main">
-        MAIN.js
         <Outlet />
       </div>
     </main>
