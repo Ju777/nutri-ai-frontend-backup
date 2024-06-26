@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { IoIosCloseCircle } from "react-icons/io";
 import { signUp } from "../../utils/functions/functionsForSessionManagement";
 import { useSetAtom } from "jotai";
 import { isUserConnectedAtom } from "../../atoms/SessionAtom";
@@ -11,7 +10,7 @@ import {
 import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 
-const SignUpForm = ({ setDisplaySignUpForm }) => {
+const SignUpForm = () => {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
   const [
     displayPasswordsAreDifferentPopUp,
@@ -43,7 +42,7 @@ const SignUpForm = ({ setDisplaySignUpForm }) => {
         email,
         password,
         setIsUserConnected,
-        setDisplaySignUpForm,
+        // setDisplaySignUpForm,
         setSignUpErrorMessage,
         setDisplaySignUpErrorPopUp
       );
@@ -52,78 +51,78 @@ const SignUpForm = ({ setDisplaySignUpForm }) => {
 
   return (
     <>
-      <div className="sign-up-modal-container">
-        <div id="signup-form-container">
-          <form onSubmit={(e) => handleSignUp(e)}>
-            <div className="signup-form-title-container">
-              <h1>INSCRIPTION</h1>
-            </div>
-            <div>
-              <div>
-                <label>email</label>
-              </div>
-              <div>
-                <input
-                  type="email"
-                  name="email"
-                  className="text-input"
-                  required
-                />
-              </div>
-            </div>
-            <div>
-              <div>
-                <label>
-                  mot de passe
-                  <br /> au minimum 12 signes mélangeant des majuscules, des
-                  minuscules, des chiffres et des caractères spéciaux !@#$%^&* .
-                </label>
-              </div>
-              <div>
-                <input
-                  type="password"
-                  name="password"
-                  className="text-input"
-                  required
-                />
-              </div>
-            </div>
-            <div>
-              <div>
-                <label>confirmer le mot de passe</label>
-              </div>
-              <div>
-                <input
-                  type="password"
-                  name="confirmed"
-                  className="text-input"
-                  required
-                />
-              </div>
-            </div>
-            <div>
-              <div>
-                <label>J'accepte la politique de confidentialité</label>
-              </div>
-              <div>
-                <input type="checkbox" required />
-              </div>
-            </div>
-            <div>
-              <button type="submit">
-                <IoIosCheckmarkCircle className="icon-ok-button-container" />
-              </button>
-            </div>
-          </form>
-
-          <div>
-            <IoIosCloseCircle
-              onClick={() => setDisplaySignUpForm(false)}
-              className="icon-close-button-container"
-            />
+      {/* <div className="sign-up-modal-container"> */}
+      <div id="sign-up-in-form-container">
+        <form onSubmit={(e) => handleSignUp(e)}>
+          <div className="sign-up-in-form-title-container">
+            <h1>INSCRIPTION</h1>
           </div>
-        </div>
+          <div>
+            <div>
+              <label>email</label>
+            </div>
+            <div>
+              <input
+                type="email"
+                name="email"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <div>
+              <label>
+                mot de passe
+                <br /> au minimum 12 signes mélangeant des majuscules, des
+                minuscules, des chiffres et des caractères spéciaux !@#$%^&* .
+              </label>
+            </div>
+            <div>
+              <input
+                type="password"
+                name="password"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <div>
+              <label>confirmer le mot de passe</label>
+            </div>
+            <div>
+              <input
+                type="password"
+                name="confirmed"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <div>
+              <label>J'accepte la politique de confidentialité</label>
+            </div>
+            <div>
+              <input type="checkbox" required />
+            </div>
+          </div>
+          <div>
+            <button type="submit">
+              <IoIosCheckmarkCircle className="icon-ok-button-container" />
+            </button>
+          </div>
+        </form>
+
+        {/* <div>
+          <IoIosCloseCircle
+            // onClick={() => setDisplaySignUpForm(false)}
+            className="icon-close-button-container"
+          />
+        </div> */}
       </div>
+      {/* </div> */}
 
       {displayPasswordsAreDifferentPopUp && (
         <PopUps
