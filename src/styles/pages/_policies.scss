@@ -1,0 +1,23 @@
+#policies-disclaimer-container {
+  font-size: 0.8rem;
+  font-family: Nunito-VariableFont, sans-serif;
+  text-align: justify;
+}
+
+.policy-container {
+  // border: 1px solid red;
+}
+
+.policy-container p,
+.policy-container ul > li,
+.policy-container ol > li {
+  color: $black-full-opacity;
+  font-size: 0.8rem;
+  font-family: Nunito-VariableFont, sans-serif;
+  text-align: justify;
+}
+
+.policy-container ol,
+.policy-container ul {
+  margin-left: 10px;
+}

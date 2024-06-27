@@ -1,5 +1,8 @@
 import React from "react";
 import { IoIosCloseCircle } from "react-icons/io";
+import CGU from "../../pages/Policies/CGU";
+import PrivacyPolicy from "../../pages/Policies/PrivacyPolicy";
+import CookiesPolicy from "../../pages/Policies/CookiesPolicy";
 
 const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
   return (
@@ -7,7 +10,15 @@ const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
       <div id="pop-up-modal-container">
         <div id="pop-up-container">
           <div id="pop-up-title-container">{popUpTitle}</div>
-          <div id="pop-up-text-container">{popUpText}</div>
+          <div id="pop-up-text-container">
+            {popUpText}
+
+            {popUpTitle === "Conditions générales" && <CGU />}
+            {popUpTitle === "Politique de confidentialité" && <PrivacyPolicy />}
+            {popUpTitle === "Politique d’utilisation des cookies" && (
+              <CookiesPolicy />
+            )}
+          </div>
 
           <IoIosCloseCircle
             className="icon-close-button-container"
