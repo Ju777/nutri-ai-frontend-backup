@@ -23,6 +23,12 @@ const SignUpForm = () => {
   const [signUpErrorMessage, setSignUpErrorMessage] = useState("");
   const [displaySignUpErrorPopUp, setDisplaySignUpErrorPopUp] = useState(false);
 
+  const [displayCGUPopUp, setDisplayCGUPopUP] = useState(false);
+  const [displayPrivacyPolicyPopUp, setDisplayPrivacyPolicyPopUp] =
+    useState(false);
+  const [displayCookiesPolicyPopUp, setDisplayCookiesPolicyPopUp] =
+    useState(false);
+
   const handleSignUp = (e) => {
     e.preventDefault();
 
@@ -51,7 +57,6 @@ const SignUpForm = () => {
 
   return (
     <>
-      {/* <div className="sign-up-modal-container"> */}
       <div id="sign-up-in-form-container">
         <form onSubmit={(e) => handleSignUp(e)}>
           <div className="sign-up-in-form-title-container">
@@ -100,14 +105,14 @@ const SignUpForm = () => {
               />
             </div>
           </div>
-          <div>
+          {/* <div>
             <div>
               <label>J'accepte la politique de confidentialité</label>
             </div>
             <div>
               <input type="checkbox" required />
             </div>
-          </div>
+          </div> */}
           <div>
             <button type="submit">
               <IoIosCheckmarkCircle className="icon-ok-button-container" />
@@ -115,14 +120,33 @@ const SignUpForm = () => {
           </div>
         </form>
 
-        {/* <div>
-          <IoIosCloseCircle
-            // onClick={() => setDisplaySignUpForm(false)}
-            className="icon-close-button-container"
-          />
-        </div> */}
+        <div id="policies-disclaimer-container">
+          En vous inscrivant, vous acceptez nos{" "}
+          <span
+            onClick={() => setDisplayCGUPopUP(true)}
+            className="cursor-pointer font-family-designosaur"
+          >
+            Conditions générales
+          </span>
+          . Découvrez comment nous recueillons, utilisons et partageons vos
+          données en lisant notre{" "}
+          <span
+            onClick={() => setDisplayPrivacyPolicyPopUp(true)}
+            className="cursor-pointer font-family-designosaur"
+          >
+            Politique de confidentialité
+          </span>{" "}
+          et comment nous utilisons les cookies et autres technologies
+          similaires en consultant notre{" "}
+          <span
+            onClick={() => setDisplayCookiesPolicyPopUp(true)}
+            className="cursor-pointer font-family-designosaur"
+          >
+            Politique d’utilisation des cookies
+          </span>
+          .
+        </div>
       </div>
-      {/* </div> */}
 
       {displayPasswordsAreDifferentPopUp && (
         <PopUps
@@ -148,6 +172,30 @@ const SignUpForm = () => {
             " - Contactez l'assistance si le problème persiste."
           }
           setDisplayPopUp={setDisplaySignUpErrorPopUp}
+        />
+      )}
+
+      {displayCGUPopUp && (
+        <PopUps
+          popUpTitle="Conditions générales"
+          popUpText=""
+          setDisplayPopUp={setDisplayCGUPopUP}
+        />
+      )}
+
+      {displayPrivacyPolicyPopUp && (
+        <PopUps
+          popUpTitle="Politique de confidentialité"
+          popUpText=""
+          setDisplayPopUp={setDisplayPrivacyPolicyPopUp}
+        />
+      )}
+
+      {displayCookiesPolicyPopUp && (
+        <PopUps
+          popUpTitle="Politique d’utilisation des cookies"
+          popUpText=""
+          setDisplayPopUp={setDisplayCookiesPolicyPopUp}
         />
       )}
     </>
