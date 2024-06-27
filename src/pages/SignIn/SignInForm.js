@@ -9,6 +9,7 @@ import {
 } from "../../utils/functions/functionsForFormsInputsManagement";
 import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
+import ClipLoader from "react-spinners/ClipLoader";
 
 const SignInForm = () => {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
@@ -19,6 +20,8 @@ const SignInForm = () => {
   const [captcha, setCaptcha] = useState(null);
   const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
     useState(false);
+
+  const [showLoader, setShowLoader] = useState(false);
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -31,6 +34,8 @@ const SignInForm = () => {
     const password = cleanInput(e.target.password.value);
     const captchaFromInput = cleanInput(e.target.captcha.value);
 
+    setShowLoader(true);
+
     !isCaptchaValid(captchaFromInput, captcha) &&
       setDisplayCaptchaErrorPopUp(true);
 
@@ -41,7 +46,8 @@ const SignInForm = () => {
         setIsUserConnected,
         // setDisplaySignUpForm,
         setSignInErrorMessage,
-        setDisplaySignInErrorPopUp
+        setDisplaySignInErrorPopUp,
+        setShowLoader
       );
   };
 
@@ -93,11 +99,22 @@ const SignInForm = () => {
             </div>
           </div>
 
-          <div>
-            <button type="submit">
-              <IoIosCheckmarkCircle className="icon-ok-button-container" />
-            </button>
-          </div>
+          {showLoader ? (
+            <ClipLoader
+              color={"#FFFFFF"}
+              loading={true}
+              // cssOverride={override}
+              size={35}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+          ) : (
+            <div>
+              <button type="submit">
+                <IoIosCheckmarkCircle className="icon-ok-button-container" />
+              </button>
+            </div>
+          )}
         </form>
 
         {/* <div>

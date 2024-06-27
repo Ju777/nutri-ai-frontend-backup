@@ -7,7 +7,8 @@ export const signUp = async (
   setIsUserConnected,
   // setDisplaySignUpForm,
   setSignUpErrorMessage,
-  setDisplaySignUpErrorPopUp
+  setDisplaySignUpErrorPopUp,
+  setShowLoader
 ) => {
   try {
     const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users`, {
@@ -44,7 +45,7 @@ export const signUp = async (
     // Process actions consecutively to sign up
     console.log("Account created successfully:", data);
     setIsUserConnected(true);
-    // setDisplaySignUpForm(false);
+    setShowLoader(false);
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
@@ -59,16 +60,20 @@ export const signIn = async (
   setIsUserConnected,
   // setDisplaySignUpForm,
   setSignInErrorMessage,
-  setDisplaySignInErrorPopUp
+  setDisplaySignInErrorPopUp,
+  setShowLoader
 ) => {
   try {
-    const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users/sign_in`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ user: { email: email, password: password } }),
-    });
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/users/sign_in`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ user: { email: email, password: password } }),
+      }
+    );
 
     if (!response.ok) {
       setSignInErrorMessage(`HTTP error! status: ${response.status}`);
@@ -96,7 +101,7 @@ export const signIn = async (
     // Process actions consecutively to sign up
     console.log("Logged in successfully:", data);
     setIsUserConnected(true);
-    // setDisplaySignUpForm(false);
+    setShowLoader(false);
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);

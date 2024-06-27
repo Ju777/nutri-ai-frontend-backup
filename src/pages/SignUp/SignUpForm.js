@@ -11,6 +11,7 @@ import {
 } from "../../utils/functions/functionsForFormsInputsManagement";
 import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
+import ClipLoader from "react-spinners/ClipLoader";
 
 const SignUpForm = () => {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
@@ -35,6 +36,8 @@ const SignUpForm = () => {
   const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
     useState(false);
 
+  const [showLoader, setShowLoader] = useState(false);
+
   useEffect(() => {
     setCaptcha(generateCaptcha());
   }, []);
@@ -46,6 +49,8 @@ const SignUpForm = () => {
     const password = cleanInput(e.target.password.value);
     const confirmed = cleanInput(e.target.confirmed.value);
     const captchaFromInput = cleanInput(e.target.captcha.value);
+
+    setShowLoader(true);
 
     !doPasswordsMatch(password, confirmed) &&
       setDisplayPasswordsAreDifferentPopUp(true);
@@ -66,9 +71,9 @@ const SignUpForm = () => {
         email,
         password,
         setIsUserConnected,
-        // setDisplaySignUpForm,
         setSignUpErrorMessage,
-        setDisplaySignUpErrorPopUp
+        setDisplaySignUpErrorPopUp,
+        setShowLoader
       );
     }
   };
@@ -138,11 +143,22 @@ const SignUpForm = () => {
             </div>
           </div>
 
-          <div>
-            <button type="submit">
-              <IoIosCheckmarkCircle className="icon-ok-button-container" />
-            </button>
-          </div>
+          {showLoader ? (
+            <ClipLoader
+              color={"#FFFFFF"}
+              loading={true}
+              // cssOverride={override}
+              size={35}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+          ) : (
+            <div>
+              <button type="submit">
+                <IoIosCheckmarkCircle className="icon-ok-button-container" />
+              </button>
+            </div>
+          )}
         </form>
 
         <div id="policies-disclaimer-container">
