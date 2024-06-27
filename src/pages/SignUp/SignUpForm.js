@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { signUp } from "../../utils/functions/functionsForSessionManagement";
 import { useSetAtom } from "jotai";
 import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 import {
   cleanInput,
   doPasswordsMatch,
+  generateCaptcha,
+  isCaptchaValid,
   isPasswordSecure,
 } from "../../utils/functions/functionsForFormsInputsManagement";
 import PopUps from "../../shared/PopUps/PopUps";
@@ -29,12 +31,21 @@ const SignUpForm = () => {
   const [displayCookiesPolicyPopUp, setDisplayCookiesPolicyPopUp] =
     useState(false);
 
+  const [captcha, setCaptcha] = useState(null);
+  const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
+    useState(false);
+
+  useEffect(() => {
+    setCaptcha(generateCaptcha());
+  }, []);
+
   const handleSignUp = (e) => {
     e.preventDefault();
 
     const email = cleanInput(e.target.email.value);
     const password = cleanInput(e.target.password.value);
     const confirmed = cleanInput(e.target.confirmed.value);
+    const captchaFromInput = cleanInput(e.target.captcha.value);
 
     !doPasswordsMatch(password, confirmed) &&
       setDisplayPasswordsAreDifferentPopUp(true);
@@ -43,7 +54,14 @@ const SignUpForm = () => {
       !isPasswordSecure(password) &&
       setDisplayIsPasswordSecurePopUp(true);
 
-    if (doPasswordsMatch(password, confirmed) && isPasswordSecure(password)) {
+    !isCaptchaValid(captchaFromInput, captcha) &&
+      setDisplayCaptchaErrorPopUp(true);
+
+    if (
+      doPasswordsMatch(password, confirmed) &&
+      isPasswordSecure(password) &&
+      isCaptchaValid(captchaFromInput, captcha)
+    ) {
       signUp(
         email,
         password,
@@ -105,14 +123,21 @@ const SignUpForm = () => {
               />
             </div>
           </div>
-          {/* <div>
+
+          <div>
             <div>
-              <label>J'accepte la politique de confidentialité</label>
+              <label>CAPTCHA / {captcha}</label>
             </div>
             <div>
-              <input type="checkbox" required />
+              <input
+                type="text"
+                name="captcha"
+                className="text-input"
+                required
+              />
             </div>
-          </div> */}
+          </div>
+
           <div>
             <button type="submit">
               <IoIosCheckmarkCircle className="icon-ok-button-container" />
@@ -172,6 +197,14 @@ const SignUpForm = () => {
             " - Contactez l'assistance si le problème persiste."
           }
           setDisplayPopUp={setDisplaySignUpErrorPopUp}
+        />
+      )}
+
+      {displayCaptchaErrorPopUp && (
+        <PopUps
+          popUpTitle="Erreur de CAPTCHA."
+          popUpText={`Vous devez saisir : ${captcha}`}
+          setDisplayPopUp={setDisplayCaptchaErrorPopUp}
         />
       )}
 
