@@ -12,6 +12,7 @@ import {
 import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import ClipLoader from "react-spinners/ClipLoader";
+import { useNavigate } from "react-router-dom";
 
 const SignUpForm = () => {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
@@ -37,6 +38,8 @@ const SignUpForm = () => {
     useState(false);
 
   const [showLoader, setShowLoader] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -73,7 +76,8 @@ const SignUpForm = () => {
         setIsUserConnected,
         setSignUpErrorMessage,
         setDisplaySignUpErrorPopUp,
-        setShowLoader
+        setShowLoader,
+        navigate
       );
     }
   };
@@ -160,6 +164,8 @@ const SignUpForm = () => {
             </div>
           )}
         </form>
+
+        <div onClick={() => navigate("/sign-in")}>Déjà inscrit ?</div>
 
         <div id="policies-disclaimer-container">
           En vous inscrivant, vous acceptez nos{" "}

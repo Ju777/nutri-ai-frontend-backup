@@ -3,8 +3,11 @@ import { IoIosCloseCircle } from "react-icons/io";
 import CGU from "../../pages/Policies/CGU";
 import PrivacyPolicy from "../../pages/Policies/PrivacyPolicy";
 import CookiesPolicy from "../../pages/Policies/CookiesPolicy";
+import { PiSignInBold } from "react-icons/pi";
+import { useNavigate } from "react-router-dom";
 
 const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
+  const navigate = useNavigate();
   return (
     <>
       <div id="pop-up-modal-container">
@@ -20,10 +23,23 @@ const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
             )}
           </div>
 
-          <IoIosCloseCircle
-            className="icon-close-button-container"
-            onClick={() => setDisplayPopUp(false)}
-          />
+          {popUpTitle === "Accès non autorisé" ? (
+            <>
+              {" "}
+              <PiSignInBold
+                className="icon-sign-in-button-container"
+                onClick={() => navigate("/sign-in")}
+              />
+            </>
+          ) : (
+            <>
+              {" "}
+              <IoIosCloseCircle
+                className="icon-close-button-container"
+                onClick={() => setDisplayPopUp(false)}
+              />
+            </>
+          )}
         </div>
       </div>
     </>

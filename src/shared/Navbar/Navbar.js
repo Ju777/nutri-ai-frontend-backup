@@ -17,7 +17,9 @@ const Navbar = () => {
         <div id="navbar">
           <div id="connexion-container">
             {isUserConnected ? (
-              <span onClick={() => signOut(setIsUserConnected)}>LOGOUT</span>
+              <span onClick={() => signOut(setIsUserConnected, navigate)}>
+                LOGOUT
+              </span>
             ) : (
               <>
                 <span onClick={() => navigate("/sign-up")}>SIGN-UP</span> /

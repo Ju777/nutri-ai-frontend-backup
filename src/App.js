@@ -3,6 +3,8 @@ import Homepage from "./pages/Homepage/Homepage";
 import SharedLayout from "./shared/SharedLayout/SharedLayout";
 import SignUpForm from "./pages/SignUp/SignUpForm";
 import SignInForm from "./pages/SignIn/SignInForm";
+import UserAccount from "./pages/UserAccount/UserAccount";
+import ProtectedRoutes from "./shared/ProtectedRoutes/ProtectedRoutes";
 
 function App() {
   return (
@@ -12,6 +14,11 @@ function App() {
           <Route index path="/" element={<Homepage />} />
           <Route path="/sign-up" element={<SignUpForm />} />
           <Route path="/sign-in" element={<SignInForm />} />
+
+          <Route element={<ProtectedRoutes />}>
+            <Route path="/user-account" element={<UserAccount />} />
+          </Route>
+          
         </Route>
       </Routes>
     </BrowserRouter>

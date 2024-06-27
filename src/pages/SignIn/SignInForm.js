@@ -10,6 +10,7 @@ import {
 import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import ClipLoader from "react-spinners/ClipLoader";
+import { useNavigate } from "react-router-dom";
 
 const SignInForm = () => {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
@@ -22,6 +23,8 @@ const SignInForm = () => {
     useState(false);
 
   const [showLoader, setShowLoader] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -47,7 +50,8 @@ const SignInForm = () => {
         // setDisplaySignUpForm,
         setSignInErrorMessage,
         setDisplaySignInErrorPopUp,
-        setShowLoader
+        setShowLoader,
+        navigate
       );
   };
 
@@ -117,12 +121,8 @@ const SignInForm = () => {
           )}
         </form>
 
-        {/* <div>
-          <IoIosCloseCircle
-            // onClick={() => setDisplaySignUpForm(false)}
-            className="icon-close-button-container"
-          />
-        </div> */}
+        <div>Mot de passe perdu ?</div>
+        <div onClick={() => navigate("/sign-up")}>Créer un compte ?</div>
       </div>
 
       {displaySignInErrorPopUp && (

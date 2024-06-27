@@ -8,7 +8,8 @@ export const signUp = async (
   // setDisplaySignUpForm,
   setSignUpErrorMessage,
   setDisplaySignUpErrorPopUp,
-  setShowLoader
+  setShowLoader,
+  navigate
 ) => {
   try {
     const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users`, {
@@ -46,6 +47,7 @@ export const signUp = async (
     console.log("Account created successfully:", data);
     setIsUserConnected(true);
     setShowLoader(false);
+    navigate("/user-account");
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
@@ -53,7 +55,7 @@ export const signUp = async (
   }
 };
 
-// Function to sign up
+// Function to sign in
 export const signIn = async (
   email,
   password,
@@ -61,7 +63,8 @@ export const signIn = async (
   // setDisplaySignUpForm,
   setSignInErrorMessage,
   setDisplaySignInErrorPopUp,
-  setShowLoader
+  setShowLoader,
+  navigate
 ) => {
   try {
     const response = await fetch(
@@ -102,6 +105,7 @@ export const signIn = async (
     console.log("Logged in successfully:", data);
     setIsUserConnected(true);
     setShowLoader(false);
+    navigate("/user-account");
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
@@ -110,7 +114,7 @@ export const signIn = async (
 };
 
 // Function to sign out
-export const signOut = async (setIsUserConnected) => {
+export const signOut = async (setIsUserConnected, navigate) => {
   try {
     // Retrieve the token from the cookies
     const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
@@ -144,6 +148,7 @@ export const signOut = async (setIsUserConnected) => {
 
     // Update the state to reflect the user is signed out
     setIsUserConnected(false);
+    navigate("/");
 
     // Optionally, redirect to the login page or home page
     // window.location.href = "/login"; // Uncomment this line if you want to redirect the user to the login page after signing out
@@ -151,4 +156,12 @@ export const signOut = async (setIsUserConnected) => {
     console.error("Error signing out:", error);
     // Handle errors (e.g., display error messages to the user)
   }
+};
+
+// Function that checks wether a user is connected or not by
+// checking the presence of a token
+export const isUserConnected = () => {
+  return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
+    ? true
+    : false;
 };
