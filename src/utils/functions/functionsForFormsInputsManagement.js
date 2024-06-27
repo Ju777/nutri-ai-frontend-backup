@@ -21,3 +21,23 @@ export const isPasswordSecure = (password) => {
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*\\|])[A-Za-z\d!@#$%^&*\\|]{12,}$/;
   return passwordRegex.test(password);
 };
+
+// Functions related to CAPTCHA
+// Generate a 6 random characters string
+export const generateCaptcha = () => {
+  const characters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let captcha = "";
+
+  for (let i = 0; i < 6; i++) {
+    let randomIndex = Math.floor(Math.random() * characters.length);
+    captcha += characters[randomIndex];
+  }
+
+  return captcha;
+};
+
+// Compare an input with a captcha, return true if there is a match.
+export const isCaptchaValid = (input, captcha) => {
+  return input === captcha ? true : false;
+};
