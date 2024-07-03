@@ -55,15 +55,20 @@ const SignUpForm = () => {
 
     setShowLoader(true);
 
-    !doPasswordsMatch(password, confirmed) &&
+    if (!doPasswordsMatch(password, confirmed)) {
       setDisplayPasswordsAreDifferentPopUp(true);
+      setShowLoader(false);
+    }
 
-    doPasswordsMatch(password, confirmed) &&
-      !isPasswordSecure(password) &&
+    if (doPasswordsMatch(password, confirmed) && !isPasswordSecure(password)) {
       setDisplayIsPasswordSecurePopUp(true);
+      setShowLoader(false);
+    }
 
-    !isCaptchaValid(captchaFromInput, captcha) &&
+    if (!isCaptchaValid(captchaFromInput, captcha)) {
       setDisplayCaptchaErrorPopUp(true);
+      setShowLoader(false);
+    }
 
     if (
       doPasswordsMatch(password, confirmed) &&
@@ -84,9 +89,9 @@ const SignUpForm = () => {
 
   return (
     <>
-      <div id="sign-up-in-form-container">
+      <div className="form-container">
         <form onSubmit={(e) => handleSignUp(e)}>
-          <div className="sign-up-in-form-title-container">
+          <div className="form-title-container">
             <h1>INSCRIPTION</h1>
           </div>
           <div>

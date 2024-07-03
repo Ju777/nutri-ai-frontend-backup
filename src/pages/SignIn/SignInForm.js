@@ -39,8 +39,10 @@ const SignInForm = () => {
 
     setShowLoader(true);
 
-    !isCaptchaValid(captchaFromInput, captcha) &&
+    if (!isCaptchaValid(captchaFromInput, captcha)) {
       setDisplayCaptchaErrorPopUp(true);
+      setShowLoader(false);
+    }
 
     isCaptchaValid(captchaFromInput, captcha) &&
       signIn(
@@ -57,9 +59,9 @@ const SignInForm = () => {
 
   return (
     <>
-      <div id="sign-up-in-form-container">
+      <div className="form-container">
         <form onSubmit={(e) => handleSignIn(e)}>
-          <div className="sign-up-in-form-title-container">
+          <div className="title-container">
             <h1>CONNEXION</h1>
           </div>
           <div>
@@ -121,7 +123,9 @@ const SignInForm = () => {
           )}
         </form>
 
-        <div>Mot de passe perdu ?</div>
+        <div onClick={() => navigate("/reset-user-password")}>
+          Mot de passe perdu ?
+        </div>
         <div onClick={() => navigate("/sign-up")}>Créer un compte ?</div>
       </div>
 
