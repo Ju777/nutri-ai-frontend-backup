@@ -16,7 +16,7 @@ export const sendResetInstructions = (email, navigate) => {
           `Opération non réalisée : écrivez à ${process.env.REACT_APP_ACT_MAIL_CONTACT} si le problème persiste.`
         );
       }
-      return response.json();
+      // return response.json();
     })
     .catch((error) => {
       console.error("sendResetInstructions -> ERROR:", error.message);
