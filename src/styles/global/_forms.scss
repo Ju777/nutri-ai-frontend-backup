@@ -1,4 +1,4 @@
-#sign-up-in-form-container {
+.form-container {
   // border: 1px solid red;
   background-color: $light-blue2-full-opacity;
   width: fit-content;
@@ -11,7 +11,7 @@
   border-radius: 25px;
 }
 
-.sign-up-in-form-title-container {
+.form-title-container {
   display: flex;
   justify-content: space-between;
   margin-bottom: 50px;
