@@ -13,7 +13,7 @@ export const sendResetInstructions = (email, navigate) => {
         );
       } else {
         alert(
-          `Opération non réalisée : écrivez à ${process.env.REACT_APP_ACT_MAIL_CONTACT} si le problème persiste.`
+          `Opération non réalisée : écrivez à ${process.env.REACT_APP_ADMIN_EMAIL} si le problème persiste.`
         );
       }
       // return response.json();
@@ -21,7 +21,7 @@ export const sendResetInstructions = (email, navigate) => {
     .catch((error) => {
       console.error("sendResetInstructions -> ERROR:", error.message);
       alert(
-        `Une erreur est survenue : écrivez à ${process.env.REACT_APP_ACT_MAIL_CONTACT} si le problème persiste.`
+        `Une erreur est survenue : écrivez à ${process.env.REACT_APP_ADMIN_EMAIL} si le problème persiste.`
       );
     });
 
@@ -47,7 +47,7 @@ export const resetPassword = (token, password, passwordConfirmation) => {
         alert("Le mot de passe vient d'être changé :) . Reconnectez-vous.");
       } else {
         alert(
-          `Opération non réalisée : écrivez à ${process.env.REACT_APP_ACT_MAIL_CONTACT} assistance si le problème persiste.`
+          `Opération non réalisée : écrivez à ${process.env.REACT_APP_ADMIN_EMAIL} assistance si le problème persiste.`
         );
       }
       return response.json(); // Assuming the response contains some JSON
@@ -55,7 +55,7 @@ export const resetPassword = (token, password, passwordConfirmation) => {
     .catch((error) => {
       console.error("resetPassword -> ERROR:", error.message);
       alert(
-        `Une erreur est survenue : écrivez à ${process.env.REACT_APP_ACT_MAIL_CONTACT} si le problème persiste.`
+        `Une erreur est survenue : écrivez à ${process.env.REACT_APP_ADMIN_EMAIL} si le problème persiste.`
       );
     });
 };
