@@ -28,7 +28,7 @@ export const sendResetInstructions = (email, navigate) => {
   navigate("/sign-in");
 };
 
-export const resetPassword = (token, password, passwordConfirmation) => {
+export const resetPassword = (token, password, confirmedPassword) => {
   fetch(`${process.env.REACT_APP_BACKEND_URL}/users/password`, {
     method: "PATCH",
     headers: {
@@ -38,19 +38,25 @@ export const resetPassword = (token, password, passwordConfirmation) => {
       user: {
         reset_password_token: token,
         password: password,
-        password_confirmation: passwordConfirmation,
+        password_confirmation: confirmedPassword,
       },
     }),
   })
-    .then((response) => {
+    .then(async (response) => {
       if (response.ok) {
         alert("Le mot de passe vient d'être changé :) . Reconnectez-vous.");
       } else {
+        // const errorData = await response.json();
         alert(
-          `Opération non réalisée : écrivez à ${process.env.REACT_APP_ADMIN_EMAIL} assistance si le problème persiste.`
+          `Opération non réalisée : ${
+            // errorData.error ||
+            "écrivez à " +
+            process.env.REACT_APP_ADMIN_EMAIL +
+            " si le problème persiste."
+          }`
         );
       }
-      return response.json(); // Assuming the response contains some JSON
+      // return response.json();
     })
     .catch((error) => {
       console.error("resetPassword -> ERROR:", error.message);

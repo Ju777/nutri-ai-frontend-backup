@@ -50,17 +50,20 @@ const SignUpForm = () => {
 
     const email = cleanInput(e.target.email.value);
     const password = cleanInput(e.target.password.value);
-    const confirmed = cleanInput(e.target.confirmed.value);
+    const confirmedPassword = cleanInput(e.target.confirmed.value);
     const captchaFromInput = cleanInput(e.target.captcha.value);
 
     setShowLoader(true);
 
-    if (!doPasswordsMatch(password, confirmed)) {
+    if (!doPasswordsMatch(password, confirmedPassword)) {
       setDisplayPasswordsAreDifferentPopUp(true);
       setShowLoader(false);
     }
 
-    if (doPasswordsMatch(password, confirmed) && !isPasswordSecure(password)) {
+    if (
+      doPasswordsMatch(password, confirmedPassword) &&
+      !isPasswordSecure(password)
+    ) {
       setDisplayIsPasswordSecurePopUp(true);
       setShowLoader(false);
     }
@@ -71,7 +74,7 @@ const SignUpForm = () => {
     }
 
     if (
-      doPasswordsMatch(password, confirmed) &&
+      doPasswordsMatch(password, confirmedPassword) &&
       isPasswordSecure(password) &&
       isCaptchaValid(captchaFromInput, captcha)
     ) {

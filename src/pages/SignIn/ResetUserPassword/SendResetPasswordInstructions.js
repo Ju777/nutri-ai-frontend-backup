@@ -10,12 +10,12 @@ import {
 import { sendResetInstructions } from "../../../utils/functions/functionsForResetUserPassword";
 import { useNavigate } from "react-router-dom";
 
-const ResetUserPasswordForm = () => {
+const SendResetPasswordInstructions = () => {
   const [
     displayRequestResetPasswordErrorPopUp,
-    setDisplayRequestResetPasswordErrorPopUp,
-  ] = useState(false);
-
+    setDisplayRequestResetPasswordErrorPopUp, // A utiliser en mettant à jour la fonction
+  ] = useState(false);                        // sendResetInstructions pour faire apparaître / disparaître les pop-ups.
+                                              // à la place des "alert" déjà codées.
   const [
     requestResetPasswordErrorMessage,
     setRequestResetPasswordErrorMessage,
@@ -102,6 +102,7 @@ const ResetUserPasswordForm = () => {
               </button>
             </div>
           )}
+
           {displayRequestResetPasswordErrorPopUp && (
             <PopUps
               popUpTitle="Erreur lors de la demande de réinitialisation de mot de passe."
@@ -126,4 +127,4 @@ const ResetUserPasswordForm = () => {
   );
 };
 
-export default ResetUserPasswordForm;
+export default SendResetPasswordInstructions;
