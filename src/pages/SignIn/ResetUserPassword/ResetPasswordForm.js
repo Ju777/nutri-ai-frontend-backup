@@ -9,7 +9,8 @@ import {
 import ClipLoader from "react-spinners/ClipLoader";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import PopUps from "../../../shared/PopUps/PopUps";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { resetPassword } from "../../../utils/functions/functionsForResetUserPassword";
 
 const ResetPasswordForm = () => {
   const token = useParams().token;
@@ -27,6 +28,8 @@ const ResetPasswordForm = () => {
   const [displayIsPasswordSecurePopUp, setDisplayIsPasswordSecurePopUp] =
     useState(false);
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     setCaptcha(generateCaptcha());
   }, []);
@@ -37,14 +40,6 @@ const ResetPasswordForm = () => {
     const password = cleanInput(e.target.password.value);
     const confirmedPassword = cleanInput(e.target.confirmed.value);
     const captchaFromInput = cleanInput(e.target.captcha.value);
-
-    console.log(
-      "Réinit password : ",
-      password,
-      confirmedPassword,
-      captchaFromInput,
-      token
-    );
 
     setShowLoader(true);
 
@@ -71,7 +66,13 @@ const ResetPasswordForm = () => {
       isPasswordSecure(password) &&
       isCaptchaValid(captchaFromInput, captcha)
     ) {
-      //   resetPassword(token, password, confirmedPassword);
+      resetPassword(
+        token,
+        password,
+        confirmedPassword,
+        setShowLoader,
+        navigate
+      );
     }
   };
 
