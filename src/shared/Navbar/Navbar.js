@@ -22,13 +22,18 @@ const Navbar = () => {
               </span>
             ) : (
               <>
-                <span onClick={() => navigate("/sign-up")}>SIGN-UP</span> /
-                <span onClick={() => navigate("/sign-in")}>SIGN-IN</span>
+                <span onClick={() => navigate("/sign-up")}>SIGN UP </span>/ 
+                <span onClick={() => navigate("/login")}> LOGIN</span>
               </>
             )}
           </div>
           <div id="logo-container">
-            <img src={logo} alt="logo du site" id="navbar-logo"></img>
+            <img
+              src={logo}
+              alt="logo du site"
+              id="navbar-logo"
+              onClick={() => navigate("/")}
+            ></img>
           </div>
           <div id="contact-container">CONTACT</div>
         </div>

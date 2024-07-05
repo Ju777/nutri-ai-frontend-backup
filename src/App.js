@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Homepage from "./pages/Homepage/Homepage";
 import SharedLayout from "./shared/SharedLayout/SharedLayout";
 import SignUpForm from "./pages/SignUp/SignUpForm";
+import ConfirmRegistration from "./pages/SignUp/ConfirmRegistration/ConfirmRegistration";
 import SignInForm from "./pages/SignIn/SignInForm";
 import UserAccount from "./pages/UserAccount/UserAccount";
 import ProtectedRoutes from "./shared/ProtectedRoutes/ProtectedRoutes";
@@ -15,15 +16,16 @@ function App() {
         <Route path="/" element={<SharedLayout />}>
           <Route index path="/" element={<Homepage />} />
           <Route path="/sign-up" element={<SignUpForm />} />
-          <Route path="/sign-in" element={<SignInForm />} />
+          <Route
+            path="/sign-up/confirmation/:token"
+            element={<ConfirmRegistration />}
+          />
+          <Route path="/login" element={<SignInForm />} />
           <Route
             path="/reset-user-password"
             element={<SendResetPasswordInstructions />}
           />
-          <Route
-            path="/new_password/:token"
-            element={<ResetPasswordForm />}
-          />
+          <Route path="/new_password/:token" element={<ResetPasswordForm />} />
 
           <Route element={<ProtectedRoutes />}>
             <Route path="/user-account" element={<UserAccount />} />

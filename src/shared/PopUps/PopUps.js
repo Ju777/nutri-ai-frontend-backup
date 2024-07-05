@@ -27,8 +27,8 @@ const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
             <>
               {" "}
               <PiSignInBold
-                className="icon-sign-in-button-container"
-                onClick={() => navigate("/sign-in")}
+                className="icon-login-button-container"
+                onClick={() => navigate("/login")}
               />
             </>
           ) : (

@@ -25,7 +25,7 @@ export const sendResetInstructions = (email, navigate) => {
       );
     });
 
-  navigate("/sign-in");
+  navigate("/login");
 };
 
 export const resetPassword = (
@@ -52,7 +52,7 @@ export const resetPassword = (
       if (response.ok) {
         alert("Le mot de passe vient d'être changé :) . Reconnectez-vous.");
         setShowLoader(false);
-        navigate("/sign-in");
+        navigate("/login");
       } else {
         // const errorData = await response.json();
         alert(
