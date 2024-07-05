@@ -173,7 +173,7 @@ const SignUpForm = () => {
           )}
         </form>
 
-        <div onClick={() => navigate("/sign-in")}>Déjà inscrit ?</div>
+        <div onClick={() => navigate("/login")}>Déjà inscrit ?</div>
 
         <div id="policies-disclaimer-container">
           En vous inscrivant, vous acceptez nos{" "}
