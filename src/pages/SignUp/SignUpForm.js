@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { signUp } from "../../utils/functions/functionsForSessionManagement";
-import { useSetAtom } from "jotai";
-import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 import {
   cleanInput,
   doPasswordsMatch,
@@ -15,7 +13,6 @@ import ClipLoader from "react-spinners/ClipLoader";
 import { useNavigate } from "react-router-dom";
 
 const SignUpForm = () => {
-  const setIsUserConnected = useSetAtom(isUserConnectedAtom);
   const [
     displayPasswordsAreDifferentPopUp,
     setDisplayPasswordsAreDifferentPopUp,
@@ -86,12 +83,10 @@ const SignUpForm = () => {
       signUp(
         email,
         password,
-        setIsUserConnected,
         setSignUpErrorMessage,
         setDisplaySignUpErrorPopUp,
         setShowLoader,
-        setDisplayValidateYourRegistrationPopUp,
-        navigate,
+        setDisplayValidateYourRegistrationPopUp
       );
     }
   };
@@ -246,7 +241,7 @@ const SignUpForm = () => {
 
       {displayValidateYourRegistrationPopUp && (
         <PopUps
-          popUpTitle="Vérifier vos emails"
+          popUpTitle="Confirmation d'inscription"
           popUpText={
             "Veuillez valider votre inscription depuis le lien envoyé sur votre email."
           }

@@ -8,6 +8,7 @@ import UserAccount from "./pages/UserAccount/UserAccount";
 import ProtectedRoutes from "./shared/ProtectedRoutes/ProtectedRoutes";
 import SendResetPasswordInstructions from "./pages/SignIn/ResetUserPassword/SendResetPasswordInstructions";
 import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordForm";
+import ResendConfirmationEmail from "./pages/SignUp/ConfirmRegistration/ResendConfirmationEmail";
 
 function App() {
   return (
@@ -19,6 +20,10 @@ function App() {
           <Route
             path="/sign-up/confirmation/:token"
             element={<ConfirmRegistration />}
+          />
+          <Route
+            path="/sign-up/resend-confirmation-email"
+            element={<ResendConfirmationEmail />}
           />
           <Route path="/login" element={<SignInForm />} />
           <Route
