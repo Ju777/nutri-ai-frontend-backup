@@ -5,11 +5,18 @@ import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import { signOut } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
+import PopUps from "../PopUps/PopUps";
 
 const Navbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
   const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
   const navigate = useNavigate();
+
+  const [displayLogoutSuccessfullPopUp, setDisplayLogoutSuccessfullPopUp] =
+    useState(false);
+
+  const [displayLogoutErrorPopUp, setDisplayLogoutErrorPopUp] = useState(false);
+  const [logoutErrorMessage, setLogoutErrorMessage] = useState(null);
 
   return (
     <>
@@ -17,12 +24,22 @@ const Navbar = () => {
         <div id="navbar">
           <div id="connexion-container">
             {isUserConnected ? (
-              <span onClick={() => signOut(setIsUserConnected, navigate)}>
+              <span
+                onClick={() =>
+                  signOut(
+                    setDisplayLogoutSuccessfullPopUp,
+                    setLogoutErrorMessage,
+                    setDisplayLogoutErrorPopUp,
+                    setIsUserConnected,
+                    navigate
+                  )
+                }
+              >
                 LOGOUT
               </span>
             ) : (
               <>
-                <span onClick={() => navigate("/sign-up")}>SIGN UP </span>/ 
+                <span onClick={() => navigate("/sign-up")}>SIGN UP </span>/
                 <span onClick={() => navigate("/login")}> LOGIN</span>
               </>
             )}
@@ -41,6 +58,22 @@ const Navbar = () => {
 
       {displaySignUpForm && (
         <SignUpForm setDisplaySignUpForm={setDisplaySignUpForm} />
+      )}
+
+      {displayLogoutSuccessfullPopUp && (
+        <PopUps
+          popUpTitle="Déconnexion effectuée."
+          popUpText={"Vous êtes maintenant déconnecté."}
+          setDisplayPopUp={setDisplayLogoutSuccessfullPopUp}
+        />
+      )}
+
+      {displayLogoutErrorPopUp && (
+        <PopUps
+          popUpTitle="Erreur lors de la déconnexion."
+          popUpText={logoutErrorMessage}
+          setDisplayPopUp={setDisplayLogoutErrorPopUp}
+        />
       )}
     </>
   );

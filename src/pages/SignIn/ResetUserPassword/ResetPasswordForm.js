@@ -9,7 +9,7 @@ import {
 import ClipLoader from "react-spinners/ClipLoader";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import PopUps from "../../../shared/PopUps/PopUps";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { resetPassword } from "../../../utils/functions/functionsForResetUserPassword";
 
 const ResetPasswordForm = () => {
@@ -28,7 +28,17 @@ const ResetPasswordForm = () => {
   const [displayIsPasswordSecurePopUp, setDisplayIsPasswordSecurePopUp] =
     useState(false);
 
-  const navigate = useNavigate();
+  const [
+    displayPasswordResetSuccessfullPopUp,
+    setDisplayPasswordResetSuccessfullPopUp,
+  ] = useState(false);
+
+  const [passwordResetErrorMessage, setPasswordResetErrorMessage] =
+    useState(null);
+
+  const [displayPasswordResetErrorPopUp, setDisplayPasswordResetErrorPopUp] =
+    useState(false);
+
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -69,9 +79,10 @@ const ResetPasswordForm = () => {
       resetPassword(
         token,
         password,
-        confirmedPassword,
-        setShowLoader,
-        navigate
+        setDisplayPasswordResetSuccessfullPopUp,
+        setPasswordResetErrorMessage,
+        setDisplayPasswordResetErrorPopUp,
+        setShowLoader
       );
     }
   };
@@ -142,32 +153,50 @@ const ResetPasswordForm = () => {
               </button>
             </div>
           )}
-
-          {displayPasswordsAreDifferentPopUp && (
-            <PopUps
-              popUpTitle="Erreur sur les mots de passe"
-              popUpText="Les mots de passe saisis ne correspondent pas."
-              setDisplayPopUp={setDisplayPasswordsAreDifferentPopUp}
-            />
-          )}
-
-          {displayIsPasswordSecurePopUp && (
-            <PopUps
-              popUpTitle="Erreur sur le mot de passe"
-              popUpText="La sécurité de votre mot de passe est insuffisante. Il doit contenir au minimum 12 signes mélangeant des majuscules, des minuscules, des chiffres et des caractères spéciaux parmi ! @ # $ % ^ & * ."
-              setDisplayPopUp={setDisplayIsPasswordSecurePopUp}
-            />
-          )}
-
-          {displayCaptchaErrorPopUp && (
-            <PopUps
-              popUpTitle="Erreur de CAPTCHA."
-              popUpText={`Vous devez saisir : ${captcha}`}
-              setDisplayPopUp={setDisplayCaptchaErrorPopUp}
-            />
-          )}
         </form>
       </div>
+
+      {displayPasswordsAreDifferentPopUp && (
+        <PopUps
+          popUpTitle="Erreur sur les mots de passe"
+          popUpText="Les mots de passe saisis ne correspondent pas."
+          setDisplayPopUp={setDisplayPasswordsAreDifferentPopUp}
+        />
+      )}
+
+      {displayIsPasswordSecurePopUp && (
+        <PopUps
+          popUpTitle="Erreur sur le mot de passe"
+          popUpText="La sécurité de votre mot de passe est insuffisante. Il doit contenir au minimum 12 signes mélangeant des majuscules, des minuscules, des chiffres et des caractères spéciaux parmi ! @ # $ % ^ & * ."
+          setDisplayPopUp={setDisplayIsPasswordSecurePopUp}
+        />
+      )}
+
+      {displayCaptchaErrorPopUp && (
+        <PopUps
+          popUpTitle="Erreur de CAPTCHA."
+          popUpText={`Vous devez saisir : ${captcha}`}
+          setDisplayPopUp={setDisplayCaptchaErrorPopUp}
+        />
+      )}
+
+      {displayPasswordResetSuccessfullPopUp && (
+        <PopUps
+          popUpTitle="Féliciations !"
+          popUpText={
+            "Votre mot de passe a bien été réinitialisé. Vous pouvez vous reconnecter."
+          }
+          setDisplayPopUp={setDisplayPasswordResetSuccessfullPopUp}
+        />
+      )}
+
+      {displayPasswordResetErrorPopUp && (
+        <PopUps
+          popUpTitle="Féliciations !"
+          popUpText={passwordResetErrorMessage}
+          setDisplayPopUp={setDisplayPasswordResetErrorPopUp}
+        />
+      )}
     </>
   );
 };

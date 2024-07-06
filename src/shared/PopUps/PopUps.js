@@ -16,13 +16,15 @@ const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
           <div id="pop-up-text-container">
             {popUpText}
 
-            {popUpTitle === "Confirmation d'inscription" && (
+            {(popUpTitle === "Confirmation d'inscription" ||
+              popUpTitle === "Email envoyé !") && (
               <>
                 <div>
                   <button
-                    onClick={() =>
-                      navigate("/sign-up/resend-confirmation-email")
-                    }
+                    onClick={() => {
+                      setDisplayPopUp(false);
+                      navigate("/sign-up/resend-confirmation-email");
+                    }}
                     className="font-dark-blue1 background-color-red"
                   >
                     Je n'ai pas reçu l'email
