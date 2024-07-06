@@ -21,7 +21,7 @@ export const signUp = async (
     if (!response.ok) {
       // console.log(response);
       setSignUpErrorMessage(
-        `Une erreur est survenue : ${response.status} ${response.statusText}`
+        `Une erreur est survenue : ${response.status} ${response.statusText}.\nUn compte existe peut-être déjà avec l'email choisi.\nEn cas de doute, contactez notre assistance.`
       );
       setDisplaySignUpErrorPopUp(true);
       setShowLoader(false);
@@ -38,35 +38,14 @@ export const signUp = async (
   }
 };
 
-// Function to confirm registration
-export const confirmAccount = async (
-  token,
-  setConfirmationResult,
-  setDisplayConfirmationResult
+// Function that send a new confirmation email
+export const resendConfirmationEmail = async (
+  email,
+  setDisplayEmailSentPopUp,
+  setEmailSentErrorMessage,
+  setDisplayEmailSentErrorPopUp,
+  setShowLoader
 ) => {
-  try {
-    const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/users/confirmation?confirmation_token=${token}`
-    );
-
-    if (response.ok) {
-      // Gérer la réponse en cas de succès
-      console.log("Compte confirmé avec succès");
-      setConfirmationResult("confirmed");
-      setDisplayConfirmationResult(true);
-    } else {
-      // Gérer les erreurs
-
-      console.error("Erreur lors de la confirmation du compte");
-      setDisplayConfirmationResult(true);
-    }
-  } catch (error) {
-    console.error("Erreur lors de la confirmation du compte", error);
-  }
-};
-
-// Function that send a new confirmation email, in case of any issue during that process
-export const resendConfirmationEmail = async (email, setShowLoader) => {
   console.log("resendConfirmationmail envoyé sur ", email);
 
   try {
@@ -84,11 +63,15 @@ export const resendConfirmationEmail = async (email, setShowLoader) => {
     if (response.ok) {
       // Gérer la réponse en cas de succès
       console.log("Email envoyé.");
+      setDisplayEmailSentPopUp(true);
       setShowLoader(false);
     } else {
       // Gérer les erreurs
-
       console.error("Erreur lors du renvoi du mail");
+      setEmailSentErrorMessage(
+        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+      );
+      setDisplayEmailSentErrorPopUp(true);
       setShowLoader(false);
     }
   } catch (error) {
@@ -97,12 +80,46 @@ export const resendConfirmationEmail = async (email, setShowLoader) => {
   setShowLoader(false);
 };
 
+// Function to confirm registration
+export const confirmAccount = async (
+  token,
+  setConfirmationResult,
+  setDisplayConfirmationResult,
+  setConfirmationErrorMessage,
+  setShowLoader
+) => {
+  setShowLoader(true);
+
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/users/confirmation?confirmation_token=${token}`
+    );
+
+    if (response.ok) {
+      // Gérer la réponse en cas de succès
+      console.log("Compte confirmé avec succès");
+      setConfirmationResult("confirmed");
+      setDisplayConfirmationResult(true);
+      setShowLoader(false);
+    } else {
+      // Gérer les erreurs
+      console.error("Erreur lors de la confirmation du compte");
+      setConfirmationErrorMessage(
+        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+      );
+      setDisplayConfirmationResult(true);
+      setShowLoader(false);
+    }
+  } catch (error) {
+    console.error("Erreur lors de la confirmation du compte", error);
+  }
+};
+
 // Function to sign in
 export const signIn = async (
   email,
   password,
   setIsUserConnected,
-  // setDisplaySignUpForm,
   setSignInErrorMessage,
   setDisplaySignInErrorPopUp,
   setShowLoader,
@@ -121,8 +138,12 @@ export const signIn = async (
     );
 
     if (!response.ok) {
-      setSignInErrorMessage(`HTTP error! status: ${response.status}`);
+      console.log(response);
+      setSignInErrorMessage(
+        `HTTP error! status: ${response.status}\nVérifier votre saisie ou contactez notre assistance si le problème persiste.\n(Avez-vous bien créé votre compte avant de vous connecter ?)`
+      );
       setDisplaySignInErrorPopUp(true);
+      setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
@@ -156,7 +177,13 @@ export const signIn = async (
 };
 
 // Function to sign out
-export const signOut = async (setIsUserConnected, navigate) => {
+export const signOut = async (
+  setDisplayLogoutSuccessfullPopUp,
+  setLogoutErrorMessage,
+  setDisplayLogoutErrorPopUp,
+  setIsUserConnected,
+  navigate
+) => {
   try {
     // Retrieve the token from the cookies
     const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
@@ -175,6 +202,10 @@ export const signOut = async (setIsUserConnected, navigate) => {
     );
 
     if (!response.ok) {
+      setLogoutErrorMessage(
+        `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
+      );
+      setDisplayLogoutErrorPopUp(true);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
@@ -190,7 +221,8 @@ export const signOut = async (setIsUserConnected, navigate) => {
 
     // Update the state to reflect the user is signed out
     setIsUserConnected(false);
-    navigate("/");
+    setDisplayLogoutSuccessfullPopUp(true);
+    navigate("/login");
 
     // Optionally, redirect to the login page or home page
     // window.location.href = "/login"; // Uncomment this line if you want to redirect the user to the login page after signing out

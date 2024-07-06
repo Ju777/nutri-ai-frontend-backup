@@ -16,6 +16,14 @@ const ResendConfirmationEmail = () => {
 
   const [showLoader, setShowLoader] = useState(false);
 
+  const [displayEmailSentPopUp, setDisplayEmailSentPopUp] = useState(false);
+
+  const [emailSentErrorMessage, setEmailSentErrorMessage] = useState(false);
+
+  const [displayEmailSentErrorPopUp, setDisplayEmailSentErrorPopUp] =
+    useState(false);
+
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -30,7 +38,13 @@ const ResendConfirmationEmail = () => {
     }
 
     if (isCaptchaValid(captchaFromInput, captcha)) {
-      resendConfirmationEmail(email, setShowLoader);
+      resendConfirmationEmail(
+        email,
+        setDisplayEmailSentPopUp,
+        setEmailSentErrorMessage,
+        setDisplayEmailSentErrorPopUp,
+        setShowLoader
+      );
     }
   };
 
@@ -98,6 +112,24 @@ const ResendConfirmationEmail = () => {
           popUpTitle="Erreur de CAPTCHA."
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}
+        />
+      )}
+
+      {displayEmailSentPopUp && (
+        <PopUps
+          popUpTitle="Email envoyé !"
+          popUpText={
+            "Rendez-vous dans votre boîte de réception pour confirmer votre inscription."
+          }
+          setDisplayPopUp={setDisplayEmailSentPopUp}
+        />
+      )}
+
+      {displayEmailSentErrorPopUp && (
+        <PopUps
+          popUpTitle="Erreur lors de l'envoi"
+          popUpText={emailSentErrorMessage}
+          setDisplayPopUp={setDisplayEmailSentErrorPopUp}
         />
       )}
     </>

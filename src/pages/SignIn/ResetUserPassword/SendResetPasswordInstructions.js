@@ -8,26 +8,28 @@ import {
   isCaptchaValid,
 } from "../../../utils/functions/functionsForFormsInputsManagement";
 import { sendResetInstructions } from "../../../utils/functions/functionsForResetUserPassword";
-import { useNavigate } from "react-router-dom";
 
 const SendResetPasswordInstructions = () => {
+  const [captcha, setCaptcha] = useState(null);
+  const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
+    useState(false);
+
+  const [
+    displayResetInstructionsSentPopUp,
+    setDisplayResetInstructionsSentPopUp,
+  ] = useState(false);
+
   const [
     displayRequestResetPasswordErrorPopUp,
-    setDisplayRequestResetPasswordErrorPopUp, // A utiliser en mettant à jour la fonction
-  ] = useState(false);                        // sendResetInstructions pour faire apparaître / disparaître les pop-ups.
-                                              // à la place des "alert" déjà codées.
+    setDisplayRequestResetPasswordErrorPopUp,
+  ] = useState(false);
+
   const [
     requestResetPasswordErrorMessage,
     setRequestResetPasswordErrorMessage,
   ] = useState();
 
-  const [captcha, setCaptcha] = useState(null);
-  const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
-    useState(false);
-
   const [showLoader, setShowLoader] = useState(false);
-
-  const navigate = useNavigate();
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -47,7 +49,13 @@ const SendResetPasswordInstructions = () => {
     }
 
     isCaptchaValid(captchaFromInput, captcha) &&
-      sendResetInstructions(email, navigate);
+      sendResetInstructions(
+        email,
+        setDisplayResetInstructionsSentPopUp,
+        setRequestResetPasswordErrorMessage,
+        setDisplayRequestResetPasswordErrorPopUp,
+        setShowLoader
+      );
   };
 
   return (
@@ -102,27 +110,34 @@ const SendResetPasswordInstructions = () => {
               </button>
             </div>
           )}
-
-          {displayRequestResetPasswordErrorPopUp && (
-            <PopUps
-              popUpTitle="Erreur lors de la demande de réinitialisation de mot de passe."
-              popUpText={
-                requestResetPasswordErrorMessage +
-                " - Contactez l'assistance si le problème persiste."
-              }
-              setDisplayPopUp={displayRequestResetPasswordErrorPopUp}
-            />
-          )}
-
-          {displayCaptchaErrorPopUp && (
-            <PopUps
-              popUpTitle="Erreur de CAPTCHA."
-              popUpText={`Vous devez saisir : ${captcha}`}
-              setDisplayPopUp={setDisplayCaptchaErrorPopUp}
-            />
-          )}
         </form>
       </div>
+
+      {displayCaptchaErrorPopUp && (
+        <PopUps
+          popUpTitle="Erreur de CAPTCHA"
+          popUpText={`Vous devez saisir : ${captcha}`}
+          setDisplayPopUp={setDisplayCaptchaErrorPopUp}
+        />
+      )}
+
+      {displayResetInstructionsSentPopUp && (
+        <PopUps
+          popUpTitle="Instructions envoyées !"
+          popUpText={
+            "Si cette adresse est bien enregistrée chez nous, un email lui a été envoyé contenant les instructions pour ré-initialiser votre mot de passe."
+          }
+          setDisplayPopUp={setDisplayResetInstructionsSentPopUp}
+        />
+      )}
+
+      {displayRequestResetPasswordErrorPopUp && (
+        <PopUps
+          popUpTitle="Erreur"
+          popUpText={requestResetPasswordErrorMessage}
+          setDisplayPopUp={setDisplayRequestResetPasswordErrorPopUp}
+        />
+      )}
     </>
   );
 };

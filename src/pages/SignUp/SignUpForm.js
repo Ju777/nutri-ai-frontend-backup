@@ -223,10 +223,7 @@ const SignUpForm = () => {
       {displaySignUpErrorPopUp && (
         <PopUps
           popUpTitle="Erreur à l'inscription."
-          popUpText={
-            signUpErrorMessage +
-            " - Contactez l'assistance si le problème persiste."
-          }
+          popUpText={signUpErrorMessage}
           setDisplayPopUp={setDisplaySignUpErrorPopUp}
         />
       )}

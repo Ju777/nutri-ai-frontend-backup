@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { confirmAccount } from "../../../utils/functions/functionsForSessionManagement";
 import PopUps from "../../../shared/PopUps/PopUps";
+import ClipLoader from "react-spinners/ClipLoader";
 
 const ConfirmRegistration = () => {
   const token = useParams().token;
@@ -10,6 +11,11 @@ const ConfirmRegistration = () => {
   const [displayConfirmationResult, setDisplayConfirmationResult] =
     useState(false);
 
+  const [confirmationErrorMessage, setConfirmationErrorMessage] =
+    useState(null);
+
+  const [showLoader, setShowLoader] = useState(false);
+
   const navigate = useNavigate();
 
   return (
@@ -17,20 +23,32 @@ const ConfirmRegistration = () => {
       <h1>Page de confirmation de l'inscription</h1>
 
       {confirmationResult !== "confirmed" ? (
-        <div>
-          <button
-            onClick={() =>
-              confirmAccount(
-                token,
-                setConfirmationResult,
-                setDisplayConfirmationResult,
-                navigate
-              )
-            }
-          >
-            Je valide !
-          </button>
-        </div>
+        showLoader ? (
+          <ClipLoader
+            color={"#FFFFFF"}
+            loading={true}
+            // cssOverride={override}
+            size={35}
+            aria-label="Loading Spinner"
+            data-testid="loader"
+          />
+        ) : (
+          <div>
+            <button
+              onClick={() =>
+                confirmAccount(
+                  token,
+                  setConfirmationResult,
+                  setDisplayConfirmationResult,
+                  setConfirmationErrorMessage,
+                  setShowLoader
+                )
+              }
+            >
+              Je valide !
+            </button>
+          </div>
+        )
       ) : (
         <div>
           <button onClick={() => navigate("/login")}>Connexion</button>
@@ -48,7 +66,7 @@ const ConfirmRegistration = () => {
       {confirmationResult === "not confirmed" && displayConfirmationResult && (
         <PopUps
           popUpTitle="Erreur"
-          popUpText="Une erreur s'est produite, écrivez à notre_email@mail.com si le problème persiste."
+          popUpText={confirmationErrorMessage}
           setDisplayPopUp={setDisplayConfirmationResult}
         />
       )}
