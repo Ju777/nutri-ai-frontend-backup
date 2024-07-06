@@ -9,6 +9,7 @@ export const signUp = async (
   setSignUpErrorMessage,
   setDisplaySignUpErrorPopUp,
   setShowLoader,
+  setDisplayValidateYourRegistrationPopUp,
   navigate
 ) => {
   try {
@@ -26,32 +27,61 @@ export const signUp = async (
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    // Store the token in a cookie
-    const expirationDate = new Date();
-    expirationDate.setFullYear(expirationDate.getFullYear() + 1);
+    // // Store the token in a cookie
+    // const expirationDate = new Date();
+    // expirationDate.setFullYear(expirationDate.getFullYear() + 1);
 
-    Cookies.set(
-      process.env.REACT_APP_COOKIES_TOKEN_SESSION,
-      response.headers.get("Authorization"),
-      {
-        expires: expirationDate,
-        sameSite: "None",
-        secure: true,
-      }
-    );
+    // Cookies.set(
+    //   process.env.REACT_APP_COOKIES_TOKEN_SESSION,
+    //   response.headers.get("Authorization"),
+    //   {
+    //     expires: expirationDate,
+    //     sameSite: "None",
+    //     secure: true,
+    //   }
+    // );
 
     // Store data
     const data = await response.json();
 
     // Process actions consecutively to sign up
-    console.log("Account created successfully:", data);
-    setIsUserConnected(true);
+    console.log("Account created successfully, but not confirmed yet:", data);
+    // setIsUserConnected(true);
     setShowLoader(false);
-    navigate("/user-account");
+    setDisplayValidateYourRegistrationPopUp(true);
+    // navigate("/user-account");
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
     // Handle errors (e.g., display error messages to the user)
+  }
+};
+
+// Function to confirm registration
+export const confirmAccount = async (
+  token,
+  setConfirmationResult,
+  setDisplayConfirmationResult,
+  navigate
+) => {
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/users/confirmation?confirmation_token=${token}`
+    );
+
+    if (response.ok) {
+      // Gérer la réponse en cas de succès
+      console.log("Compte confirmé avec succès");
+      setConfirmationResult("confirmed");
+      setDisplayConfirmationResult(true);
+    } else {
+      // Gérer les erreurs
+
+      console.error("Erreur lors de la confirmation du compte");
+      setDisplayConfirmationResult(true);
+    }
+  } catch (error) {
+    console.error("Erreur lors de la confirmation du compte", error);
   }
 };
 

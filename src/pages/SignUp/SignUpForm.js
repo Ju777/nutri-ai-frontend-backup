@@ -37,6 +37,11 @@ const SignUpForm = () => {
   const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
     useState(false);
 
+  const [
+    displayValidateYourRegistrationPopUp,
+    setDisplayValidateYourRegistrationPopUp,
+  ] = useState(false);
+
   const [showLoader, setShowLoader] = useState(false);
 
   const navigate = useNavigate();
@@ -85,7 +90,8 @@ const SignUpForm = () => {
         setSignUpErrorMessage,
         setDisplaySignUpErrorPopUp,
         setShowLoader,
-        navigate
+        setDisplayValidateYourRegistrationPopUp,
+        navigate,
       );
     }
   };
@@ -235,6 +241,16 @@ const SignUpForm = () => {
           popUpTitle="Erreur de CAPTCHA."
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}
+        />
+      )}
+
+      {displayValidateYourRegistrationPopUp && (
+        <PopUps
+          popUpTitle="Vérifier vos emails"
+          popUpText={
+            "Veuillez valider votre inscription depuis le lien envoyé sur votre email."
+          }
+          setDisplayPopUp={setDisplayValidateYourRegistrationPopUp}
         />
       )}
 
