@@ -4,13 +4,10 @@ import Cookies from "js-cookie";
 export const signUp = async (
   email,
   password,
-  setIsUserConnected,
-  // setDisplaySignUpForm,
   setSignUpErrorMessage,
   setDisplaySignUpErrorPopUp,
   setShowLoader,
-  setDisplayValidateYourRegistrationPopUp,
-  navigate
+  setDisplayValidateYourRegistrationPopUp
 ) => {
   try {
     const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users`, {
@@ -22,38 +19,22 @@ export const signUp = async (
     });
 
     if (!response.ok) {
-      setSignUpErrorMessage(`HTTP error! status: ${response.status}`);
+      // console.log(response);
+      setSignUpErrorMessage(
+        `Une erreur est survenue : ${response.status} ${response.statusText}`
+      );
       setDisplaySignUpErrorPopUp(true);
+      setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    // // Store the token in a cookie
-    // const expirationDate = new Date();
-    // expirationDate.setFullYear(expirationDate.getFullYear() + 1);
-
-    // Cookies.set(
-    //   process.env.REACT_APP_COOKIES_TOKEN_SESSION,
-    //   response.headers.get("Authorization"),
-    //   {
-    //     expires: expirationDate,
-    //     sameSite: "None",
-    //     secure: true,
-    //   }
-    // );
-
-    // Store data
-    const data = await response.json();
-
     // Process actions consecutively to sign up
+    const data = await response.json();
     console.log("Account created successfully, but not confirmed yet:", data);
-    // setIsUserConnected(true);
     setShowLoader(false);
     setDisplayValidateYourRegistrationPopUp(true);
-    // navigate("/user-account");
-    // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
-    // Handle errors (e.g., display error messages to the user)
   }
 };
 
@@ -61,8 +42,7 @@ export const signUp = async (
 export const confirmAccount = async (
   token,
   setConfirmationResult,
-  setDisplayConfirmationResult,
-  navigate
+  setDisplayConfirmationResult
 ) => {
   try {
     const response = await fetch(
@@ -83,6 +63,38 @@ export const confirmAccount = async (
   } catch (error) {
     console.error("Erreur lors de la confirmation du compte", error);
   }
+};
+
+// Function that send a new confirmation email, in case of any issue during that process
+export const resendConfirmationEmail = async (email, setShowLoader) => {
+  console.log("resendConfirmationmail envoyé sur ", email);
+
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/resend_confirmation`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: email }),
+      }
+    );
+
+    if (response.ok) {
+      // Gérer la réponse en cas de succès
+      console.log("Email envoyé.");
+      setShowLoader(false);
+    } else {
+      // Gérer les erreurs
+
+      console.error("Erreur lors du renvoi du mail");
+      setShowLoader(false);
+    }
+  } catch (error) {
+    console.error("Erreur lors de la confirmation du compte", error);
+  }
+  setShowLoader(false);
 };
 
 // Function to sign in
