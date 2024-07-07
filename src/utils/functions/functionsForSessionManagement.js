@@ -168,7 +168,7 @@ export const signIn = async (
     console.log("Logged in successfully:", data);
     setIsUserConnected(true);
     setShowLoader(false);
-    navigate("/user-account");
+    navigate("/dashboard");
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
@@ -182,6 +182,7 @@ export const signOut = async (
   setLogoutErrorMessage,
   setDisplayLogoutErrorPopUp,
   setIsUserConnected,
+  setUserData,
   navigate
 ) => {
   try {
@@ -211,7 +212,7 @@ export const signOut = async (
 
     // Store data
     const data = await response.json();
-    console.log("Sign out successfull", data);
+    console.log("Signed out successfull", data);
 
     // Remove the session token from cookies and use data from local storage
     Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
@@ -219,6 +220,7 @@ export const signOut = async (
       secure: true,
     });
     localStorage.removeItem("userData");
+    setUserData(null);
 
     // Update the state to reflect the user is signed out
     setIsUserConnected(false);
@@ -235,4 +237,9 @@ export const isUserConnected = () => {
   return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
     ? true
     : false;
+};
+
+// Function that checks wether a user is an admin or not
+export const isUserAdmin = (role) => {
+  return role === "admin" ? true : false;
 };

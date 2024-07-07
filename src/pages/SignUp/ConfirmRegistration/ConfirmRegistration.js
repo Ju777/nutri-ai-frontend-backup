@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { confirmAccount } from "../../../utils/functions/functionsForSessionManagement";
-import PopUps from "../../../shared/PopUps/PopUps";
 import Loader from "../../../shared/Loader/Loader";
+import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 
 const ConfirmRegistration = () => {
   const token = useParams().token;
@@ -49,15 +49,30 @@ const ConfirmRegistration = () => {
       )}
 
       {confirmationResult === "confirmed" && displayConfirmationResult && (
-        <PopUps
-          popUpTitle="Félicitations !"
-          popUpText="Inscription validée, vous pouvez vous connecter."
-          setDisplayPopUp={setDisplayConfirmationResult}
-        />
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Félicitations !</div>
+            <div id="pop-up-text-container">
+              Inscription validée, vous pouvez vous connecter.
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayConfirmationResult(false);
+                  navigate("/login");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Se connecter
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {confirmationResult === "not confirmed" && displayConfirmationResult && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur"
           popUpText={confirmationErrorMessage}
           setDisplayPopUp={setDisplayConfirmationResult}

@@ -4,12 +4,15 @@ import SharedLayout from "./shared/SharedLayout/SharedLayout";
 import SignUpForm from "./pages/SignUp/SignUpForm";
 import ConfirmRegistration from "./pages/SignUp/ConfirmRegistration/ConfirmRegistration";
 import SignInForm from "./pages/SignIn/SignInForm";
-import UserAccount from "./pages/UserAccount/UserAccount";
-import ProtectedRoutes from "./shared/ProtectedRoutes/ProtectedRoutes";
 import SendResetPasswordInstructions from "./pages/SignIn/ResetUserPassword/SendResetPasswordInstructions";
 import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordForm";
 import ResendConfirmationEmail from "./pages/SignUp/ConfirmRegistration/ResendConfirmationEmail";
-import UserAccountEdition from "./pages/UserAccount/UserAccountEdition";
+import Management from "./pages/Management/Management";
+import Contact from "./pages/Contact/Contact";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import UserInformationsEdition from "./pages/Dashboard/UserInformationsEdition";
+import NeedAuthentication from "./shared/ProtectedRoutes/NeedAuthentication";
+import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 
 function App() {
   return (
@@ -32,13 +35,18 @@ function App() {
             element={<SendResetPasswordInstructions />}
           />
           <Route path="/new_password/:token" element={<ResetPasswordForm />} />
+          <Route path="/contact" element={<Contact />} />
 
-          <Route element={<ProtectedRoutes />}>
-            <Route path="/user-account" element={<UserAccount />} />
+          <Route element={<NeedAuthentication />}>
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route
-              path="/user-account-edition"
-              element={<UserAccountEdition />}
+              path="/user-informations-edition"
+              element={<UserInformationsEdition />}
             />
+
+            <Route element={<NeedAnAdminRole />}>
+              <Route path="/management" element={<Management />} />
+            </Route>
           </Route>
         </Route>
       </Routes>

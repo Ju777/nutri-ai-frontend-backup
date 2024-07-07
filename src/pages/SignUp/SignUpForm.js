@@ -7,10 +7,10 @@ import {
   isCaptchaValid,
   isPasswordSecure,
 } from "../../utils/functions/functionsForFormsInputsManagement";
-import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import Loader from "../../shared/Loader/Loader";
+import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 
 const SignUpForm = () => {
   const [
@@ -198,7 +198,7 @@ const SignUpForm = () => {
       </div>
 
       {displayPasswordsAreDifferentPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur sur les mots de passe"
           popUpText="Les mots de passe saisis ne correspondent pas."
           setDisplayPopUp={setDisplayPasswordsAreDifferentPopUp}
@@ -206,7 +206,7 @@ const SignUpForm = () => {
       )}
 
       {displayIsPasswordSecurePopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur sur le mot de passe"
           popUpText="La sécurité de votre mot de passe est insuffisante. Il doit contenir au minimum 12 signes mélangeant des majuscules, des minuscules, des chiffres et des caractères spéciaux parmi ! @ # $ % ^ & * ."
           setDisplayPopUp={setDisplayIsPasswordSecurePopUp}
@@ -214,7 +214,7 @@ const SignUpForm = () => {
       )}
 
       {displaySignUpErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur à l'inscription."
           popUpText={signUpErrorMessage}
           setDisplayPopUp={setDisplaySignUpErrorPopUp}
@@ -222,45 +222,70 @@ const SignUpForm = () => {
       )}
 
       {displayCaptchaErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de CAPTCHA."
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}
         />
       )}
 
-      {displayValidateYourRegistrationPopUp && (
-        <PopUps
-          popUpTitle="Confirmation d'inscription"
-          popUpText={
-            "Veuillez valider votre inscription depuis le lien envoyé sur votre email."
-          }
-          setDisplayPopUp={setDisplayValidateYourRegistrationPopUp}
-        />
-      )}
-
       {displayCGUPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Conditions générales"
-          popUpText=""
+          popUpText="Dernière mise à jour le 01/01/2024"
           setDisplayPopUp={setDisplayCGUPopUP}
         />
       )}
 
       {displayPrivacyPolicyPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Politique de confidentialité"
-          popUpText=""
+          popUpText="Dernière mise à jour le 01/01/2024"
           setDisplayPopUp={setDisplayPrivacyPolicyPopUp}
         />
       )}
 
       {displayCookiesPolicyPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Politique d’utilisation des cookies"
-          popUpText=""
+          popUpText="Dernière mise à jour le 01/01/2024"
           setDisplayPopUp={setDisplayCookiesPolicyPopUp}
         />
+      )}
+
+      {displayValidateYourRegistrationPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Confirmation d'inscription</div>
+            <div id="pop-up-text-container">
+              Veuillez valider votre inscription depuis le lien envoyé sur votre
+              email.
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayValidateYourRegistrationPopUp(false);
+                  navigate("/sign-up/resend-confirmation-email");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Je n'ai pas reçu l'email
+              </button>
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  navigate("/login");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Se connecter
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </>
   );

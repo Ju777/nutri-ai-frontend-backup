@@ -62,7 +62,7 @@ export const updateUserData = async (
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    navigate("/user-account");
+    navigate("/dashboard");
   } catch (error) {
     console.error("Error getting user informations:", error);
   }

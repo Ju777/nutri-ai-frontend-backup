@@ -7,10 +7,10 @@ import {
   isPasswordSecure,
 } from "../../../utils/functions/functionsForFormsInputsManagement";
 import { IoIosCheckmarkCircle } from "react-icons/io";
-import PopUps from "../../../shared/PopUps/PopUps";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { resetPassword } from "../../../utils/functions/functionsForResetUserPassword";
 import Loader from "../../../shared/Loader/Loader";
+import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 
 const ResetPasswordForm = () => {
   const token = useParams().token;
@@ -38,6 +38,8 @@ const ResetPasswordForm = () => {
 
   const [displayPasswordResetErrorPopUp, setDisplayPasswordResetErrorPopUp] =
     useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -149,7 +151,7 @@ const ResetPasswordForm = () => {
       </div>
 
       {displayPasswordsAreDifferentPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur sur les mots de passe"
           popUpText="Les mots de passe saisis ne correspondent pas."
           setDisplayPopUp={setDisplayPasswordsAreDifferentPopUp}
@@ -157,7 +159,7 @@ const ResetPasswordForm = () => {
       )}
 
       {displayIsPasswordSecurePopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur sur le mot de passe"
           popUpText="La sécurité de votre mot de passe est insuffisante. Il doit contenir au minimum 12 signes mélangeant des majuscules, des minuscules, des chiffres et des caractères spéciaux parmi ! @ # $ % ^ & * ."
           setDisplayPopUp={setDisplayIsPasswordSecurePopUp}
@@ -165,29 +167,43 @@ const ResetPasswordForm = () => {
       )}
 
       {displayCaptchaErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de CAPTCHA."
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}
         />
       )}
 
-      {displayPasswordResetSuccessfullPopUp && (
-        <PopUps
-          popUpTitle="Féliciations !"
-          popUpText={
-            "Votre mot de passe a bien été réinitialisé. Vous pouvez vous reconnecter."
-          }
-          setDisplayPopUp={setDisplayPasswordResetSuccessfullPopUp}
-        />
-      )}
-
       {displayPasswordResetErrorPopUp && (
-        <PopUps
-          popUpTitle="Féliciations !"
+        <PopUpInfo
+          popUpTitle="Erreur"
           popUpText={passwordResetErrorMessage}
           setDisplayPopUp={setDisplayPasswordResetErrorPopUp}
         />
+      )}
+
+      {displayPasswordResetSuccessfullPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Félicitations !</div>
+            <div id="pop-up-text-container">
+              Votre mot de passe a bien été réinitialisé. Vous pouvez vous
+              reconnecter.
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayPasswordResetSuccessfullPopUp(false);
+                  navigate("/login");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Se connecter
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </>
   );
