@@ -50,7 +50,7 @@ export const resendConfirmationEmail = async (
 
   try {
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/resend_confirmation`,
+      `${process.env.REACT_APP_BACKEND_URL}/resend-confirmation`,
       {
         method: "POST",
         headers: {
@@ -213,22 +213,19 @@ export const signOut = async (
     const data = await response.json();
     console.log("Sign out successfull", data);
 
-    // Remove the session token from cookies
+    // Remove the session token from cookies and use data from local storage
     Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
       sameSite: "None",
       secure: true,
     });
+    localStorage.removeItem("userData");
 
     // Update the state to reflect the user is signed out
     setIsUserConnected(false);
     setDisplayLogoutSuccessfullPopUp(true);
     navigate("/login");
-
-    // Optionally, redirect to the login page or home page
-    // window.location.href = "/login"; // Uncomment this line if you want to redirect the user to the login page after signing out
   } catch (error) {
     console.error("Error signing out:", error);
-    // Handle errors (e.g., display error messages to the user)
   }
 };
 

@@ -6,11 +6,11 @@ import {
   isCaptchaValid,
   isPasswordSecure,
 } from "../../../utils/functions/functionsForFormsInputsManagement";
-import ClipLoader from "react-spinners/ClipLoader";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import PopUps from "../../../shared/PopUps/PopUps";
 import { useParams } from "react-router-dom";
 import { resetPassword } from "../../../utils/functions/functionsForResetUserPassword";
+import Loader from "../../../shared/Loader/Loader";
 
 const ResetPasswordForm = () => {
   const token = useParams().token;
@@ -38,7 +38,6 @@ const ResetPasswordForm = () => {
 
   const [displayPasswordResetErrorPopUp, setDisplayPasswordResetErrorPopUp] =
     useState(false);
-
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -138,14 +137,7 @@ const ResetPasswordForm = () => {
           </div>
 
           {showLoader ? (
-            <ClipLoader
-              color={"#FFFFFF"}
-              loading={true}
-              // cssOverride={override}
-              size={35}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
+            <Loader />
           ) : (
             <div>
               <button type="submit">

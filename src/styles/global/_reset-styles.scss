@@ -71,5 +71,9 @@ img {
 
 button {
   all: unset;
-  font-family: inherit;
+  cursor: pointer;
+  // background-color: $air-superiority-blue-full-opacity;
+  font-family: Designosaur, sans-serif;
+  padding: 3px;
+  border-radius: 5px;
 }

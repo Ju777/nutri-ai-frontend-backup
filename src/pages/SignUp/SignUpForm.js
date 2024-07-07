@@ -9,8 +9,8 @@ import {
 } from "../../utils/functions/functionsForFormsInputsManagement";
 import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
-import ClipLoader from "react-spinners/ClipLoader";
 import { useNavigate } from "react-router-dom";
+import Loader from "../../shared/Loader/Loader";
 
 const SignUpForm = () => {
   const [
@@ -157,14 +157,7 @@ const SignUpForm = () => {
           </div>
 
           {showLoader ? (
-            <ClipLoader
-              color={"#FFFFFF"}
-              loading={true}
-              // cssOverride={override}
-              size={35}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
+            <Loader />
           ) : (
             <div>
               <button type="submit">
