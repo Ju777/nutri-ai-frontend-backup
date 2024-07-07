@@ -6,6 +6,8 @@ import { useAtom } from "jotai";
 import { signOut } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
 import PopUps from "../PopUps/PopUps";
+import { IoMdLogOut } from "react-icons/io";
+import { MdOutlineMail } from "react-icons/md";
 
 const Navbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
@@ -22,9 +24,18 @@ const Navbar = () => {
     <>
       <nav>
         <div id="navbar">
+          <div id="logo-container">
+            <img
+              src={logo}
+              alt="logo du site"
+              id="navbar-logo"
+              onClick={() => navigate("/")}
+            ></img>
+          </div>
+
           <div id="connexion-container">
             {isUserConnected ? (
-              <span
+              <button
                 onClick={() =>
                   signOut(
                     setDisplayLogoutSuccessfullPopUp,
@@ -35,24 +46,17 @@ const Navbar = () => {
                   )
                 }
               >
-                LOGOUT
-              </span>
+                <IoMdLogOut className="icon-logout-button-container" />
+              </button>
             ) : (
               <>
-                <span onClick={() => navigate("/sign-up")}>SIGN UP </span>/
-                <span onClick={() => navigate("/login")}> LOGIN</span>
+                <span onClick={() => navigate("/sign-up")} className="cursor-pointer">Inscription</span>
+                <span onClick={() => navigate("/login")} className="cursor-pointer"> Connexion</span>
               </>
             )}
           </div>
-          <div id="logo-container">
-            <img
-              src={logo}
-              alt="logo du site"
-              id="navbar-logo"
-              onClick={() => navigate("/")}
-            ></img>
-          </div>
-          <div id="contact-container">CONTACT</div>
+
+          <MdOutlineMail className="icon-contact-button-container" />
         </div>
       </nav>
 
