@@ -6,7 +6,7 @@ import CookiesPolicy from "../../pages/Policies/CookiesPolicy";
 import { PiSignInBold } from "react-icons/pi";
 import { useNavigate } from "react-router-dom";
 
-const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
+const PopUpInfo = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
   const navigate = useNavigate();
   return (
     <>
@@ -16,29 +16,29 @@ const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
           <div id="pop-up-text-container">
             {popUpText}
 
-            {(popUpTitle === "Confirmation d'inscription" ||
-              popUpTitle === "Email envoyé !") && (
-              <>
-                <div>
-                  <button
-                    onClick={() => {
-                      setDisplayPopUp(false);
-                      navigate("/sign-up/resend-confirmation-email");
-                    }}
-                    className="font-dark-blue1 background-color-red"
-                  >
-                    Je n'ai pas reçu l'email
-                  </button>
-                </div>
-              </>
-            )}
-
             {popUpTitle === "Conditions générales" && <CGU />}
             {popUpTitle === "Politique de confidentialité" && <PrivacyPolicy />}
             {popUpTitle === "Politique d’utilisation des cookies" && (
               <CookiesPolicy />
             )}
           </div>
+
+          {(popUpTitle === "Confirmation d'inscription" ||
+            popUpTitle === "Email envoyé !") && (
+            <>
+              <div>
+                <button
+                  onClick={() => {
+                    setDisplayPopUp(false);
+                    navigate("/sign-up/resend-confirmation-email");
+                  }}
+                  className="font-dark-blue1 background-color-red"
+                >
+                  Je n'ai pas reçu l'email
+                </button>
+              </div>
+            </>
+          )}
 
           {popUpTitle === "Accès non autorisé" ? (
             <>
@@ -63,4 +63,4 @@ const PopUps = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
   );
 };
 
-export default PopUps;
+export default PopUpInfo;

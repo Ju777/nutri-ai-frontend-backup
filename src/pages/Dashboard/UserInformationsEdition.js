@@ -6,9 +6,9 @@ import { updateUserData } from "../../utils/functions/functionsForUserAccount";
 import Cookies from "js-cookie";
 import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../atoms/SessionAtom";
-import PopUps from "../../shared/PopUps/PopUps";
+import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 
-const UserAccountEdition = () => {
+const UserInformationsEdition = () => {
   const userData = useAtomValue(userDataAtom);
   const navigate = useNavigate();
 
@@ -71,14 +71,14 @@ const UserAccountEdition = () => {
           <div>
             <IoIosCloseCircle
               className="icon-close-button-container"
-              onClick={() => navigate("/user-account")}
+              onClick={() => navigate("/dashboard")}
             />
           </div>
         </form>
       </div>
 
       {displayUpdateUserDataErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de récupération des données"
           popUpText={updateUserDataErrorMessage}
           setDisplayPopUp={setDisplayUpdateUserDataErrorPopUp}
@@ -88,4 +88,4 @@ const UserAccountEdition = () => {
   );
 };
 
-export default UserAccountEdition;
+export default UserInformationsEdition;

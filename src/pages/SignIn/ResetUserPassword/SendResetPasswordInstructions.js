@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { IoIosCheckmarkCircle } from "react-icons/io";
-import PopUps from "../../../shared/PopUps/PopUps";
+import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
 import {
   cleanInput,
   generateCaptcha,
@@ -8,6 +7,8 @@ import {
 } from "../../../utils/functions/functionsForFormsInputsManagement";
 import { sendResetInstructions } from "../../../utils/functions/functionsForResetUserPassword";
 import Loader from "../../../shared/Loader/Loader";
+import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
+import { useNavigate } from "react-router-dom";
 
 const SendResetPasswordInstructions = () => {
   const [captcha, setCaptcha] = useState(null);
@@ -30,6 +31,8 @@ const SendResetPasswordInstructions = () => {
   ] = useState();
 
   const [showLoader, setShowLoader] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -107,29 +110,42 @@ const SendResetPasswordInstructions = () => {
       </div>
 
       {displayCaptchaErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de CAPTCHA"
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}
         />
       )}
 
-      {displayResetInstructionsSentPopUp && (
-        <PopUps
-          popUpTitle="Instructions envoyées !"
-          popUpText={
-            "Si cette adresse est bien enregistrée chez nous, un email lui a été envoyé contenant les instructions pour ré-initialiser votre mot de passe."
-          }
-          setDisplayPopUp={setDisplayResetInstructionsSentPopUp}
-        />
-      )}
-
       {displayRequestResetPasswordErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur"
           popUpText={requestResetPasswordErrorMessage}
           setDisplayPopUp={setDisplayRequestResetPasswordErrorPopUp}
         />
+      )}
+
+      {displayResetInstructionsSentPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Instructions envoyées !</div>
+            <div id="pop-up-text-container">
+              Si cette adresse est bien enregistrée chez nous, un email lui a
+              été envoyé contenant les instructions pour réinitialiser votre
+              mot de passe.
+            </div>
+
+            <div>
+              <IoIosCloseCircle
+                className="icon-close-button-container"
+                onClick={() => {
+                  setDisplayResetInstructionsSentPopUp(false);
+                  navigate("/login");
+                }}
+              />
+            </div>
+          </div>
+        </div>
       )}
     </>
   );

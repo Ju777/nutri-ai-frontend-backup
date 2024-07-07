@@ -5,9 +5,10 @@ import {
   generateCaptcha,
   isCaptchaValid,
 } from "../../../utils/functions/functionsForFormsInputsManagement";
-import PopUps from "../../../shared/PopUps/PopUps";
 import { resendConfirmationEmail } from "../../../utils/functions/functionsForSessionManagement";
 import Loader from "../../../shared/Loader/Loader";
+import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
+import { useNavigate } from "react-router-dom";
 
 const ResendConfirmationEmail = () => {
   const [captcha, setCaptcha] = useState(null);
@@ -22,6 +23,8 @@ const ResendConfirmationEmail = () => {
 
   const [displayEmailSentErrorPopUp, setDisplayEmailSentErrorPopUp] =
     useState(false);
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -100,7 +103,7 @@ const ResendConfirmationEmail = () => {
       </div>
 
       {displayCaptchaErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de CAPTCHA."
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}
@@ -108,17 +111,31 @@ const ResendConfirmationEmail = () => {
       )}
 
       {displayEmailSentPopUp && (
-        <PopUps
-          popUpTitle="Email envoyé !"
-          popUpText={
-            "Rendez-vous dans votre boîte de réception pour confirmer votre inscription."
-          }
-          setDisplayPopUp={setDisplayEmailSentPopUp}
-        />
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Email envoyé !</div>
+            <div id="pop-up-text-container">
+              Rendez-vous dans votre boîte de réception pour confirmer votre
+              inscription.
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayEmailSentPopUp(false);
+                  navigate("/login");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Se connecter
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {displayEmailSentErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur lors de l'envoi"
           popUpText={emailSentErrorMessage}
           setDisplayPopUp={setDisplayEmailSentErrorPopUp}

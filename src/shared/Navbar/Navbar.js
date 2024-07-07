@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import logo from "../../images/logo_seul.png";
 import SignUpForm from "../../pages/SignUp/SignUpForm";
-import { isUserConnectedAtom } from "../../atoms/SessionAtom";
+import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import { signOut } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
-import PopUps from "../PopUps/PopUps";
 import { IoMdLogOut } from "react-icons/io";
 import { MdOutlineMail } from "react-icons/md";
+import PopUpInfo from "../PopUps/PopUpInfo";
 
 const Navbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
@@ -19,6 +19,8 @@ const Navbar = () => {
 
   const [displayLogoutErrorPopUp, setDisplayLogoutErrorPopUp] = useState(false);
   const [logoutErrorMessage, setLogoutErrorMessage] = useState(null);
+
+  const [userData, setUserData] = useAtom(userDataAtom);
 
   return (
     <>
@@ -33,30 +35,55 @@ const Navbar = () => {
             ></img>
           </div>
 
-          <div id="connexion-container">
-            {isUserConnected ? (
-              <button
-                onClick={() =>
-                  signOut(
-                    setDisplayLogoutSuccessfullPopUp,
-                    setLogoutErrorMessage,
-                    setDisplayLogoutErrorPopUp,
-                    setIsUserConnected,
-                    navigate
-                  )
-                }
+          {isUserConnected ? (
+            <div
+              onClick={() =>
+                signOut(
+                  setDisplayLogoutSuccessfullPopUp,
+                  setLogoutErrorMessage,
+                  setDisplayLogoutErrorPopUp,
+                  setIsUserConnected,
+                  setUserData,
+                  navigate
+                )
+              }
+              className="cursor-pointer"
+            >
+              <IoMdLogOut className="icon-logout-button-container" />
+            </div>
+          ) : (
+            <>
+              <div
+                onClick={() => navigate("/sign-up")}
+                className="cursor-pointer"
               >
-                <IoMdLogOut className="icon-logout-button-container" />
-              </button>
-            ) : (
-              <>
-                <span onClick={() => navigate("/sign-up")} className="cursor-pointer">Inscription</span>
-                <span onClick={() => navigate("/login")} className="cursor-pointer"> Connexion</span>
-              </>
-            )}
-          </div>
+                Inscription
+              </div>
+              <div
+                onClick={() => navigate("/login")}
+                className="cursor-pointer"
+              >
+                {" "}
+                Connexion
+              </div>
+            </>
+          )}
 
-          <MdOutlineMail className="icon-contact-button-container" />
+          {userData && userData.role === "admin" && (
+            <>
+              <div
+                onClick={() => navigate("/management")}
+                className="cursor-pointer"
+              >
+                {" "}
+                Admin
+              </div>
+            </>
+          )}
+
+          <div onClick={() => navigate("/contact")} className="cursor-pointer">
+            <MdOutlineMail className="icon-contact-button-container" />
+          </div>
         </div>
       </nav>
 
@@ -65,7 +92,7 @@ const Navbar = () => {
       )}
 
       {displayLogoutSuccessfullPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Déconnexion effectuée."
           popUpText={"Vous êtes maintenant déconnecté."}
           setDisplayPopUp={setDisplayLogoutSuccessfullPopUp}
@@ -73,7 +100,7 @@ const Navbar = () => {
       )}
 
       {displayLogoutErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur lors de la déconnexion."
           popUpText={logoutErrorMessage}
           setDisplayPopUp={setDisplayLogoutErrorPopUp}

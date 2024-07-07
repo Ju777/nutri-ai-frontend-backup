@@ -7,10 +7,10 @@ import {
   generateCaptcha,
   isCaptchaValid,
 } from "../../utils/functions/functionsForFormsInputsManagement";
-import PopUps from "../../shared/PopUps/PopUps";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import Loader from "../../shared/Loader/Loader";
+import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 
 const SignInForm = () => {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
@@ -123,7 +123,7 @@ const SignInForm = () => {
       </div>
 
       {displaySignInErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur à la connexion."
           popUpText={signInErrorMessage}
           setDisplayPopUp={setDisplaySignInErrorPopUp}
@@ -131,7 +131,7 @@ const SignInForm = () => {
       )}
 
       {displayCaptchaErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de CAPTCHA."
           popUpText={`Vous devez saisir : ${captcha}`}
           setDisplayPopUp={setDisplayCaptchaErrorPopUp}

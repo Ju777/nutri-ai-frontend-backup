@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { getUserDataFromToken } from "../../utils/functions/functionsForUserAccount";
 import Cookies from "js-cookie";
 import Loader from "../../shared/Loader/Loader";
-import PopUps from "../../shared/PopUps/PopUps";
 import { useNavigate } from "react-router-dom";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
+import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 
-const UserAccount = () => {
+const Dashboard = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
   const [
     getUserDataFromTokenErrorMessage,
@@ -60,7 +60,7 @@ const UserAccount = () => {
             </div>
 
             <div>
-              <button onClick={() => navigate("/user-account-edition")}>
+              <button onClick={() => navigate("/user-informations-edition")}>
                 Modifier
               </button>
             </div>
@@ -73,7 +73,7 @@ const UserAccount = () => {
       )}
 
       {displayGetUserDataFromTokenErrorPopUp && (
-        <PopUps
+        <PopUpInfo
           popUpTitle="Erreur de récupération des données"
           popUpText={getUserDataFromTokenErrorMessage}
           setDisplayPopUp={setDisplayGetUserDataFromTokenErrorPopUp}
@@ -83,4 +83,4 @@ const UserAccount = () => {
   );
 };
 
-export default UserAccount;
+export default Dashboard;
