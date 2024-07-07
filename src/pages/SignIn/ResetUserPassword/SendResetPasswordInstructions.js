@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { IoIosCheckmarkCircle } from "react-icons/io";
-import ClipLoader from "react-spinners/ClipLoader";
 import PopUps from "../../../shared/PopUps/PopUps";
 import {
   cleanInput,
@@ -8,6 +7,7 @@ import {
   isCaptchaValid,
 } from "../../../utils/functions/functionsForFormsInputsManagement";
 import { sendResetInstructions } from "../../../utils/functions/functionsForResetUserPassword";
+import Loader from "../../../shared/Loader/Loader";
 
 const SendResetPasswordInstructions = () => {
   const [captcha, setCaptcha] = useState(null);
@@ -95,14 +95,7 @@ const SendResetPasswordInstructions = () => {
           </div>
 
           {showLoader ? (
-            <ClipLoader
-              color={"#FFFFFF"}
-              loading={true}
-              // cssOverride={override}
-              size={35}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
+            <Loader />
           ) : (
             <div>
               <button type="submit">

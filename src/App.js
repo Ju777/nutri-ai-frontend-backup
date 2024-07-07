@@ -9,6 +9,7 @@ import ProtectedRoutes from "./shared/ProtectedRoutes/ProtectedRoutes";
 import SendResetPasswordInstructions from "./pages/SignIn/ResetUserPassword/SendResetPasswordInstructions";
 import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordForm";
 import ResendConfirmationEmail from "./pages/SignUp/ConfirmRegistration/ResendConfirmationEmail";
+import UserAccountEdition from "./pages/UserAccount/UserAccountEdition";
 
 function App() {
   return (
@@ -34,6 +35,10 @@ function App() {
 
           <Route element={<ProtectedRoutes />}>
             <Route path="/user-account" element={<UserAccount />} />
+            <Route
+              path="/user-account-edition"
+              element={<UserAccountEdition />}
+            />
           </Route>
         </Route>
       </Routes>

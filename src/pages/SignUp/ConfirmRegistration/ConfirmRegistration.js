@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { confirmAccount } from "../../../utils/functions/functionsForSessionManagement";
 import PopUps from "../../../shared/PopUps/PopUps";
-import ClipLoader from "react-spinners/ClipLoader";
+import Loader from "../../../shared/Loader/Loader";
 
 const ConfirmRegistration = () => {
   const token = useParams().token;
@@ -24,14 +24,7 @@ const ConfirmRegistration = () => {
 
       {confirmationResult !== "confirmed" ? (
         showLoader ? (
-          <ClipLoader
-            color={"#FFFFFF"}
-            loading={true}
-            // cssOverride={override}
-            size={35}
-            aria-label="Loading Spinner"
-            data-testid="loader"
-          />
+          <Loader />
         ) : (
           <div>
             <button

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { IoIosCheckmarkCircle } from "react-icons/io";
-import ClipLoader from "react-spinners/ClipLoader";
 import {
   cleanInput,
   generateCaptcha,
@@ -8,6 +7,7 @@ import {
 } from "../../../utils/functions/functionsForFormsInputsManagement";
 import PopUps from "../../../shared/PopUps/PopUps";
 import { resendConfirmationEmail } from "../../../utils/functions/functionsForSessionManagement";
+import Loader from "../../../shared/Loader/Loader";
 
 const ResendConfirmationEmail = () => {
   const [captcha, setCaptcha] = useState(null);
@@ -22,7 +22,6 @@ const ResendConfirmationEmail = () => {
 
   const [displayEmailSentErrorPopUp, setDisplayEmailSentErrorPopUp] =
     useState(false);
-
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -89,14 +88,7 @@ const ResendConfirmationEmail = () => {
           </div>
 
           {showLoader ? (
-            <ClipLoader
-              color={"#FFFFFF"}
-              loading={true}
-              // cssOverride={override}
-              size={35}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
+            <Loader />
           ) : (
             <div>
               <button type="submit">
