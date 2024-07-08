@@ -1,16 +1,16 @@
 import React from "react";
 import Main from "../Main/Main";
 import Footer from "../Footer/Footer";
-import Navbar from "../Navbar/Navbar";
+import GlobalNavbar from "../Navbar/GlobalNavbar";
 
-const SharedLayout = () => {
+const GlobalSharedLayout = () => {
   return (
     <>
-      <Navbar />
+      <GlobalNavbar />
       <Main />
       <Footer />
     </>
   );
 };
 
-export default SharedLayout;
+export default GlobalSharedLayout;
