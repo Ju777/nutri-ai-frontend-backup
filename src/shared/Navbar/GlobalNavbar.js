@@ -72,7 +72,7 @@ const GlobalNavbar = () => {
           {userData && userData.role === "admin" && (
             <>
               <div
-                onClick={() => navigate("/management")}
+                onClick={() => navigate("/management-team")}
                 className="cursor-pointer"
               >
                 {" "}
