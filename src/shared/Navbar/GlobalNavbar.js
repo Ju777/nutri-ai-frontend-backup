@@ -9,7 +9,7 @@ import { IoMdLogOut } from "react-icons/io";
 import { MdOutlineMail } from "react-icons/md";
 import PopUpInfo from "../PopUps/PopUpInfo";
 
-const Navbar = () => {
+const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
   const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
   const navigate = useNavigate();
@@ -110,4 +110,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default GlobalNavbar;

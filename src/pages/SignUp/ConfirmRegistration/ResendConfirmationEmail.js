@@ -127,7 +127,7 @@ const ResendConfirmationEmail = () => {
                 }}
                 className="font-dark-blue1 background-color-red"
               >
-                Se connecter
+                Fermer
               </button>
             </div>
           </div>
