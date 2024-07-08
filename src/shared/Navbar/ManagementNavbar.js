@@ -11,11 +11,11 @@ const ManagementNavbar = () => {
           <h1>Navigation de la gestion des données</h1>
         </div>
 
-        <div onClick={() => navigate("/management/users")}>
+        <div onClick={() => navigate("/management-team/users")}>
           <h2>Utilisateurs</h2>
         </div>
 
-        <div onClick={() => navigate("/management/tests")}>
+        <div onClick={() => navigate("/management-team/tests")}>
           <h2>Tests</h2>
         </div>
       </nav>
