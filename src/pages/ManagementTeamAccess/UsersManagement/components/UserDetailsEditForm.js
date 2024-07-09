@@ -1,0 +1,134 @@
+import { nanoid } from "nanoid";
+import React, { useState } from "react";
+import { IoIosCloseCircleOutline } from "react-icons/io";
+import { CiCircleCheck } from "react-icons/ci";
+import { cleanInput } from "../../../../utils/functions/functionsForFormsInputsManagement";
+import { updateUserDetails } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import Cookies from "js-cookie";
+import { useAtomValue, useSetAtom } from "jotai";
+import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
+import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
+import { userDataAtom } from "../../../../atoms/SessionAtom";
+
+const UserDetailsEditForm = ({
+  user,
+  dateTimeoptions,
+  setDisplayUserDetailsEditForm,
+}) => {
+  const setUsersList = useSetAtom(usersListAtom);
+
+  const [
+    displayUpdateUserDetailsErrorPopUp,
+    setDisplayUpdateUserDetailsErrorPopUp,
+  ] = useState(false);
+
+  const [updateUserDetailsErrorMessage, setUpdateUserDetailsErrorMessage] =
+    useState(null);
+
+  const userData = useAtomValue(userDataAtom);
+
+  const handleEdit = (e) => {
+    e.preventDefault();
+
+    const role =
+      e.target.role.value === "user" ? 0 : e.target.role.value === "admin" && 1;
+
+    const userToBeUpdatedData = {
+      id: user.id,
+      firstname:
+        e.target.firstname.value === ""
+          ? user.firstname
+          : cleanInput(e.target.firstname.value),
+      lastname:
+        e.target.lastname.value === ""
+          ? user.lastname
+          : cleanInput(e.target.lastname.value),
+      role: role,
+    };
+
+    updateUserDetails(
+      Cookies.get("TokenSession"),
+      user.id,
+      userToBeUpdatedData,
+      setDisplayUserDetailsEditForm,
+      setUsersList,
+      setDisplayUpdateUserDetailsErrorPopUp,
+      setUpdateUserDetailsErrorMessage
+    );
+  };
+
+  return (
+    <>
+      <li key={nanoid()}>
+        <form onSubmit={(e) => handleEdit(e)}>
+          <div className="user-details-edition-container">
+            <div>{user.id}</div>
+            <div>{user.email}</div>
+            <div>
+              <input
+                type="text"
+                name="firstname"
+                className="font-black"
+                placeholder={user.firstname}
+              />
+            </div>
+            <div>
+              <input
+                type="text"
+                name="lastname"
+                className="font-black"
+                placeholder={user.lastname}
+              />
+            </div>
+
+            {/* In order to prevent the current admin to disable is own access, here is make not possible for him to edit his own role */}
+            {/* This has to be done by another admin */}
+            {user.id === userData.id ? (
+              <>
+                <div>{user.role}</div>
+              </>
+            ) : (
+              <div>
+                <select
+                  name="role"
+                  id="role"
+                  defaultValue={user.role === "user" ? "user" : "admin"}
+                >
+                  <option value="user">user</option>
+                  <option value="admin">admin</option>
+                </select>
+              </div>
+            )}
+
+            <div>
+              le{" "}
+              {new Date(user.created_at).toLocaleString(
+                "fr-FR",
+                dateTimeoptions
+              )}
+            </div>
+            <div>
+              <IoIosCloseCircleOutline
+                onClick={() => setDisplayUserDetailsEditForm(false)}
+                color="red"
+              />
+              <button>
+                <CiCircleCheck type="submit" color="green" />
+              </button>
+            </div>
+          </div>
+        </form>
+      </li>
+
+      {displayUpdateUserDetailsErrorPopUp && (
+        <PopUpInfo
+          popUpTitle="Erreur à la connexion."
+          popUpText={updateUserDetailsErrorMessage}
+          setDisplayPopUp={setDisplayUpdateUserDetailsErrorPopUp}
+        />
+      )}
+    </>
+  );
+};
+
+export default UserDetailsEditForm;

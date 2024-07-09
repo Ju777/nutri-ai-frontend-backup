@@ -18,18 +18,22 @@ export const signUp = async (
       body: JSON.stringify({ user: { email: email, password: password } }),
     });
 
+    const data = await response.json();
+
     if (!response.ok) {
-      // console.log(response);
-      setSignUpErrorMessage(
-        `Une erreur est survenue : ${response.status} ${response.statusText}.\nUn compte existe peut-être déjà avec l'email choisi.\nEn cas de doute, contactez notre assistance.`
-      );
+      data.errors[0] === "Email has already been taken"
+        ? setSignUpErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}. Cette adresse email ne peut être utilisée pour s'inscrire.`
+          )
+        : setSignUpErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+          );
       setDisplaySignUpErrorPopUp(true);
       setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
     // Process actions consecutively to sign up
-    const data = await response.json();
     console.log("Account created successfully, but not confirmed yet:", data);
     setShowLoader(false);
     setDisplayValidateYourRegistrationPopUp(true);
@@ -60,20 +64,24 @@ export const resendConfirmationEmail = async (
       }
     );
 
-    if (response.ok) {
-      // Gérer la réponse en cas de succès
-      console.log("Email envoyé.");
-      setDisplayEmailSentPopUp(true);
-      setShowLoader(false);
-    } else {
-      // Gérer les erreurs
-      console.error("Erreur lors du renvoi du mail");
-      setEmailSentErrorMessage(
-        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
-      );
+    const data = await response.json();
+
+    if (!response.ok) {
+      data.error === "L'utilisateur a déjà confirmé son email."
+        ? setEmailSentErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
+          )
+        : setEmailSentErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+          );
+
       setDisplayEmailSentErrorPopUp(true);
       setShowLoader(false);
+
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
+    setDisplayEmailSentPopUp(true);
+    setShowLoader(false);
   } catch (error) {
     console.error("Erreur lors de la confirmation du compte", error);
   }
@@ -137,11 +145,16 @@ export const signIn = async (
       }
     );
 
+    const data = await response.json();
+
     if (!response.ok) {
-      console.log(response);
-      setSignInErrorMessage(
-        `HTTP error! status: ${response.status}\nVérifier votre saisie ou contactez notre assistance si le problème persiste.\n(Avez-vous bien créé votre compte avant de vous connecter ?)`
-      );
+      data.message === "Your account is not confirmed."
+        ? setSignInErrorMessage(
+            `HTTP error! status: ${response.status}\nVous devez activez votre compte depuis l'email envoyé sur votre adresse.`
+          )
+        : setSignInErrorMessage(
+            `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
+          );
       setDisplaySignInErrorPopUp(true);
       setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -162,7 +175,7 @@ export const signIn = async (
     );
 
     // Store data
-    const data = await response.json();
+    // const data = await response.json();
 
     // Process actions consecutively to sign up
     console.log("Logged in successfully:", data);

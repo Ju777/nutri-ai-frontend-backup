@@ -1,8 +1,130 @@
 import { nanoid } from "nanoid";
-import React from "react";
+import React, { useState } from "react";
+import { LuPencilLine } from "react-icons/lu";
+import UserDetailsEditForm from "./UserDetailsEditForm";
+import { MdDelete } from "react-icons/md";
+import { deleteUser } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import Cookies from "js-cookie";
+import { useAtomValue, useSetAtom } from "jotai";
+import { userDataAtom } from "../../../../atoms/SessionAtom";
+import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
+import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 
 const UserDetails = ({ user }) => {
-  return <li key={nanoid()}>{user.email}</li>;
+  const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
+    useState(false);
+
+  const userData = useAtomValue(userDataAtom);
+  const setUsersList = useSetAtom(usersListAtom);
+  const [displayDeleteUserWarningPopUp, setDisplayDeleteUserWarningPopUp] =
+    useState(false);
+  const [deleteResultErrorMessage, setDeleteResultErrorMessage] =
+    useState(null);
+  const [displayDeleteResultErrorPopUp, setDisplayDeleteResultErrorPopUp] =
+    useState(false);
+
+  useState(false);
+
+  const dateTimeoptions = {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    // timeZoneName: 'short'
+  };
+
+  return (
+    <>
+      {displayUserDetailsEditForm ? (
+        <>
+          <UserDetailsEditForm
+            user={user}
+            dateTimeoptions={dateTimeoptions}
+            setDisplayUserDetailsEditForm={setDisplayUserDetailsEditForm}
+          />
+        </>
+      ) : (
+        <>
+          <li key={nanoid()}>
+            <div className="user-details-container">
+              <div>{user.id}</div>
+              <div>{user.email}</div>
+              <div>{user.firstname}</div>
+              <div>{user.lastname}</div>
+              <div>{user.role}</div>
+              <div>
+                le{" "}
+                {new Date(user.created_at).toLocaleString(
+                  "fr-FR",
+                  dateTimeoptions
+                )}
+              </div>
+              <div>
+                <LuPencilLine
+                  onClick={() => setDisplayUserDetailsEditForm(true)}
+                />
+
+                {/* This will prevent the current admin to delete his own acount */}
+                {user.id !== userData.id && (
+                  <MdDelete
+                    onClick={() => setDisplayDeleteUserWarningPopUp(true)}
+                  />
+                )}
+              </div>
+            </div>
+          </li>
+
+          {displayDeleteUserWarningPopUp && (
+            <div id="pop-up-modal-container">
+              <div id="pop-up-container">
+                <div id="pop-up-title-container">Attention</div>
+                <div id="pop-up-text-container">
+                  Cette suppression est irréversible. Supprimer quand même ?
+                </div>
+
+                <div>
+                  <button
+                    onClick={() => {
+                      deleteUser(
+                        Cookies.get("TokenSession"),
+                        user.id,
+                        user,
+                        setUsersList,
+                        setDisplayDeleteUserWarningPopUp,
+                        setDeleteResultErrorMessage,
+                        setDisplayDeleteResultErrorPopUp
+                      );
+                    }}
+                    className="font-dark-blue1 background-color-red"
+                  >
+                    OUI
+                  </button>
+                  <button
+                    onClick={() => {
+                      setDisplayDeleteUserWarningPopUp(false);
+                    }}
+                    className="font-dark-blue1 background-color-red"
+                  >
+                    NON
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {displayDeleteResultErrorPopUp && (
+            <PopUpInfo
+              popUpTitle="Impossible de supprimer"
+              popUpText={deleteResultErrorMessage}
+              setDisplayPopUp={setDisplayDeleteResultErrorPopUp}
+            />
+          )}
+        </>
+      )}
+    </>
+  );
 };
 
 export default UserDetails;

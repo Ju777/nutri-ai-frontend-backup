@@ -50,6 +50,7 @@ const GlobalNavbar = () => {
               className="cursor-pointer"
             >
               <IoMdLogOut className="icon-logout-button-container" />
+              <div>{userData && userData.email}</div>
             </div>
           ) : (
             <>
