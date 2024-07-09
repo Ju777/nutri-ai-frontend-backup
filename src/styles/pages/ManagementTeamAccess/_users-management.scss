@@ -1,0 +1,18 @@
+.user-details-container {
+  //   border: 1px solid white;
+  display: grid;
+  grid-template-columns: 5% 15% 15% 15% 15% 20% 15%;
+  justify-items: center;
+}
+
+.user-details-edition-container {
+  //   border: 1px solid white;
+  background-color: $black-half-opacity;
+  display: grid;
+  grid-template-columns: 5% 15% 15% 15% 15% 20% 15%;
+  justify-items: center;
+}
+
+.user-details-container li {
+  background-color: red;
+}
