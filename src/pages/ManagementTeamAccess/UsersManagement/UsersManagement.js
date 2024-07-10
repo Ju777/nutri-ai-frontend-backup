@@ -30,6 +30,7 @@ const UsersManagement = () => {
 
       <div className="user-details-container">
         <div>N°</div>
+        <div>État</div>
         <div>Email</div>
         <div>Prénom</div>
         <div>Nom</div>

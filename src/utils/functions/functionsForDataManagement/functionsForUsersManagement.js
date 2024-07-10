@@ -25,6 +25,7 @@ export const listAllUsers = async (
     }
 
     const data = await response.json();
+    console.log(data);
     setUsersList(data.users_list);
   } catch (error) {
     console.error("Error getting user informations:", error);
@@ -69,6 +70,56 @@ export const updateUserDetails = async (
     console.error("Error updating user informations:", error);
   }
 };
+// Function taht unconform a user account
+export const unconfirmUserAccount = () => {
+  alert("Fonction à réaliser");
+};
+
+// Function that send a new confirmation email
+export const resendConfirmationEmail = async (
+  email,
+  setDisplayEmailSentPopUp,
+  setEmailSentErrorMessage,
+  setDisplayEmailSentErrorPopUp
+  // setShowLoader
+) => {
+  console.log("resendConfirmationmail envoyé sur ", email);
+
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/resend-confirmation`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: email }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      data.error === "L'utilisateur a déjà confirmé son email."
+        ? setEmailSentErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
+          )
+        : setEmailSentErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+          );
+
+      setDisplayEmailSentErrorPopUp(true);
+      // setShowLoader(false);
+
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    setDisplayEmailSentPopUp(true);
+    // setShowLoader(false);
+  } catch (error) {
+    console.error("Erreur lors de la confirmation du compte", error);
+  }
+  // setShowLoader(false);
+};
 
 // Function that delete a user in databse
 export const deleteUser = async (
@@ -78,8 +129,7 @@ export const deleteUser = async (
   setUsersList,
   setDisplayDeleteUserWarningPopUp,
   setDeleteResultErrorMessage,
-  setDisplayDeleteResultErrorPopUp,
-  setDisplayDeleteResultSuccessPopUp
+  setDisplayDeleteResultErrorPopUp
 ) => {
   try {
     const response = await fetch(
@@ -109,7 +159,7 @@ export const deleteUser = async (
     console.log(data);
 
     setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
-  }catch (error) {
+  } catch (error) {
     console.error("Error deleting user informations:", error);
   }
 };

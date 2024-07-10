@@ -5,7 +5,7 @@ import ConfirmRegistration from "./pages/SignUp/ConfirmRegistration/ConfirmRegis
 import SignInForm from "./pages/SignIn/SignInForm";
 import SendResetPasswordInstructions from "./pages/SignIn/ResetUserPassword/SendResetPasswordInstructions";
 import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordForm";
-import ResendConfirmationEmail from "./pages/SignUp/ConfirmRegistration/ResendConfirmationEmail";
+import ResendConfirmationEmail from "./pages/ManagementTeamAccess/UsersManagement/components/ResendConfirmationEmail";
 import Management from "./pages/ManagementTeamAccess/Management";
 import Contact from "./pages/Contact/Contact";
 import Dashboard from "./pages/Dashboard/Dashboard";
@@ -28,10 +28,7 @@ function App() {
             path="sign-up/confirmation/:token"
             element={<ConfirmRegistration />}
           />
-          <Route
-            path="sign-up/resend-confirmation-email"
-            element={<ResendConfirmationEmail />}
-          />
+
           <Route path="login" element={<SignInForm />} />
           <Route
             path="reset-user-password"
@@ -48,7 +45,14 @@ function App() {
             />
 
             <Route element={<NeedAnAdminRole />}>
-              <Route path="management-team" element={<ManagementSharedLayout />}>
+              <Route
+                path="management-team"
+                element={<ManagementSharedLayout />}
+              >
+                <Route
+                  path="resend-confirmation-email"
+                  element={<ResendConfirmationEmail />}
+                />
                 <Route index element={<Management />} />
                 <Route path="users" element={<UsersManagement />} />
                 <Route path="tests" element={<TestsManagement />} />

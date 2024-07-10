@@ -3,12 +3,20 @@ import React, { useState } from "react";
 import { LuPencilLine } from "react-icons/lu";
 import UserDetailsEditForm from "./UserDetailsEditForm";
 import { MdDelete } from "react-icons/md";
-import { deleteUser } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import {
+  deleteUser,
+  unconfirmUserAccount,
+} from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
+import { CiNoWaitingSign } from "react-icons/ci";
+import { FaArrowCircleUp } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
+import ResendConfirmationEmail from "./ResendConfirmationEmail";
 
 const UserDetails = ({ user }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
@@ -23,7 +31,19 @@ const UserDetails = ({ user }) => {
   const [displayDeleteResultErrorPopUp, setDisplayDeleteResultErrorPopUp] =
     useState(false);
 
-  useState(false);
+  const [
+    displayUnconfirmUserWarningPopUp,
+    setDisplayUnconfirmUserWarningPopUp,
+  ] = useState(false);
+
+  const [displayEmailSentPopUp, setDisplayEmailSentPopUp] = useState(false);
+
+  const [emailSentErrorMessage, setEmailSentErrorMessage] = useState(null);
+
+  const [displayEmailSentErrorPopUp, setDisplayEmailSentErrorPopUp] =
+    useState(false);
+
+  const navigate = useNavigate();
 
   const dateTimeoptions = {
     year: "numeric",
@@ -50,6 +70,7 @@ const UserDetails = ({ user }) => {
           <li key={nanoid()}>
             <div className="user-details-container">
               <div>{user.id}</div>
+              <div>{user.confirmed_at ? "actif" : "inactif"}</div>
               <div>{user.email}</div>
               <div>{user.firstname}</div>
               <div>{user.lastname}</div>
@@ -68,13 +89,66 @@ const UserDetails = ({ user }) => {
 
                 {/* This will prevent the current admin to delete his own acount */}
                 {user.id !== userData.id && (
-                  <MdDelete
-                    onClick={() => setDisplayDeleteUserWarningPopUp(true)}
-                  />
+                  <>
+                    {user.confirmed_at ? (
+                      <CiNoWaitingSign
+                        onClick={() =>
+                          setDisplayUnconfirmUserWarningPopUp(true)
+                        }
+                      />
+                    ) : (
+                      <FaArrowCircleUp
+                        onClick={() =>
+                          ResendConfirmationEmail(
+                            user.email,
+                            setDisplayEmailSentPopUp,
+                            setEmailSentErrorMessage,
+                            setDisplayEmailSentErrorPopUp
+                            // setShowLoader
+                          )
+                        }
+                      />
+                    )}
+
+                    <MdDelete
+                      onClick={() => setDisplayDeleteUserWarningPopUp(true)}
+                    />
+                  </>
                 )}
               </div>
             </div>
           </li>
+
+          {displayUnconfirmUserWarningPopUp && (
+            <div id="pop-up-modal-container">
+              <div id="pop-up-container">
+                <div id="pop-up-title-container">Attention</div>
+                <div id="pop-up-text-container">
+                  Pour réactiver ce compte ultérieurement, vous devrez renvoyer
+                  l'email de confirmation de compte. Poursuivre ?
+                </div>
+
+                <div>
+                  <button
+                    onClick={() => {
+                      unconfirmUserAccount();
+                    }}
+                    className="font-dark-blue1 background-color-red"
+                  >
+                    OUI
+                  </button>
+                  <button
+                    onClick={() => {
+                      setDisplayUnconfirmUserWarningPopUp(false);
+                    }}
+                    className="font-dark-blue1 background-color-red"
+                  >
+                    NON
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {displayDeleteUserWarningPopUp && (
             <div id="pop-up-modal-container">
@@ -112,6 +186,39 @@ const UserDetails = ({ user }) => {
                 </div>
               </div>
             </div>
+          )}
+
+          {displayEmailSentPopUp && (
+            <div id="pop-up-modal-container">
+              <div id="pop-up-container">
+                <div id="pop-up-title-container">Email envoyé !</div>
+                <div id="pop-up-text-container">
+                  S'il n'apparaît pas dans la boîte de réception de
+                  l'utilisateur, lui rappeler de vérifier ses messages
+                  indésirables..
+                </div>
+
+                <div>
+                  <button
+                    onClick={() => {
+                      setDisplayEmailSentPopUp(false);
+                      navigate("/management-team/users");
+                    }}
+                    className="font-dark-blue1 background-color-red"
+                  >
+                    Fermer
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {displayEmailSentErrorPopUp && (
+            <PopUpInfo
+              popUpTitle="Erreur lors de l'envoi"
+              popUpText={emailSentErrorMessage}
+              setDisplayPopUp={setDisplayEmailSentErrorPopUp}
+            />
           )}
 
           {displayDeleteResultErrorPopUp && (
