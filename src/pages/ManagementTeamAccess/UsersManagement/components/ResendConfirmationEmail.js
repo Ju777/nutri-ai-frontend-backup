@@ -4,10 +4,10 @@ import {
   cleanInput,
   generateCaptcha,
   isCaptchaValid,
-} from "../../../utils/functions/functionsForFormsInputsManagement";
-import { resendConfirmationEmail } from "../../../utils/functions/functionsForSessionManagement";
-import Loader from "../../../shared/Loader/Loader";
-import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
+} from "../../../../utils/functions/functionsForFormsInputsManagement";
+import { resendConfirmationEmail } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import Loader from "../../../../shared/Loader/Loader";
+import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 
 const ResendConfirmationEmail = () => {
@@ -19,7 +19,7 @@ const ResendConfirmationEmail = () => {
 
   const [displayEmailSentPopUp, setDisplayEmailSentPopUp] = useState(false);
 
-  const [emailSentErrorMessage, setEmailSentErrorMessage] = useState(false);
+  const [emailSentErrorMessage, setEmailSentErrorMessage] = useState(null);
 
   const [displayEmailSentErrorPopUp, setDisplayEmailSentErrorPopUp] =
     useState(false);
@@ -60,7 +60,7 @@ const ResendConfirmationEmail = () => {
         <form onSubmit={(e) => handleSubmit(e)}>
           <div className="form-title-container">
             <h1>Où renvoyer l'email de confirmation d'inscription ?</h1>
-            <h2>Merci d'indique l'adresse utilisée pour vous inscrire.</h2>
+            <h2>Merci d'indiquer l'adresse utilisée pour l'inscription.</h2>
           </div>
           <div>
             <div>
@@ -115,15 +115,14 @@ const ResendConfirmationEmail = () => {
           <div id="pop-up-container">
             <div id="pop-up-title-container">Email envoyé !</div>
             <div id="pop-up-text-container">
-              Rendez-vous dans votre boîte de réception pour confirmer votre
-              inscription.
+              S'il n'apparaît pas dans la boîte de réception de l'utilisateur, lui rappeler de vérifier ses messages indésirables..
             </div>
 
             <div>
               <button
                 onClick={() => {
                   setDisplayEmailSentPopUp(false);
-                  navigate("/login");
+                  navigate("/management-team/users");
                 }}
                 className="font-dark-blue1 background-color-red"
               >

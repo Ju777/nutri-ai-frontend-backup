@@ -259,7 +259,7 @@ const SignUpForm = () => {
             <div id="pop-up-title-container">Confirmation d'inscription</div>
             <div id="pop-up-text-container">
               Veuillez valider votre inscription depuis le lien envoyé sur votre
-              email.
+              email (vérifiez les messages indésirables). Si vous ne recevez pas cette email, merci de prendre contact avec notre assistance via la page Contact.
             </div>
 
             <div>
