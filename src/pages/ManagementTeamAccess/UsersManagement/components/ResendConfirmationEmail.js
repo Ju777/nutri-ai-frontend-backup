@@ -115,7 +115,8 @@ const ResendConfirmationEmail = () => {
           <div id="pop-up-container">
             <div id="pop-up-title-container">Email envoyé !</div>
             <div id="pop-up-text-container">
-              S'il n'apparaît pas dans la boîte de réception de l'utilisateur, lui rappeler de vérifier ses messages indésirables..
+              S'il n'apparaît pas dans la boîte de réception de l'utilisateur,
+              lui rappeler de vérifier ses messages indésirables..
             </div>
 
             <div>

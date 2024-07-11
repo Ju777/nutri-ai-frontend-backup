@@ -5,6 +5,7 @@ import UserDetailsEditForm from "./UserDetailsEditForm";
 import { MdDelete } from "react-icons/md";
 import {
   deleteUser,
+  resendConfirmationEmail,
   unconfirmUserAccount,
 } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
 import Cookies from "js-cookie";
@@ -15,8 +16,6 @@ import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { CiNoWaitingSign } from "react-icons/ci";
 import { FaArrowCircleUp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
-import ResendConfirmationEmail from "./ResendConfirmationEmail";
 
 const UserDetails = ({ user }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
@@ -42,6 +41,11 @@ const UserDetails = ({ user }) => {
 
   const [displayEmailSentErrorPopUp, setDisplayEmailSentErrorPopUp] =
     useState(false);
+
+  const [displayUnconfirmUserErrorPopUp, setDisplayUnconfirmUserErrorPopUp] =
+    useState(null);
+
+  const [unconfirmUserErrorMessage, setUnconfirmUserErrorMessage] = useState(false);
 
   const navigate = useNavigate();
 
@@ -99,7 +103,7 @@ const UserDetails = ({ user }) => {
                     ) : (
                       <FaArrowCircleUp
                         onClick={() =>
-                          ResendConfirmationEmail(
+                          resendConfirmationEmail(
                             user.email,
                             setDisplayEmailSentPopUp,
                             setEmailSentErrorMessage,
@@ -131,7 +135,14 @@ const UserDetails = ({ user }) => {
                 <div>
                   <button
                     onClick={() => {
-                      unconfirmUserAccount();
+                      unconfirmUserAccount(
+                        Cookies.get("TokenSession"),
+                        user,
+                        setUsersList,
+                        setDisplayUnconfirmUserWarningPopUp,
+                        setDisplayUnconfirmUserErrorPopUp,
+                        setUnconfirmUserErrorMessage
+                      );
                     }}
                     className="font-dark-blue1 background-color-red"
                   >
@@ -195,7 +206,7 @@ const UserDetails = ({ user }) => {
                 <div id="pop-up-text-container">
                   S'il n'apparaît pas dans la boîte de réception de
                   l'utilisateur, lui rappeler de vérifier ses messages
-                  indésirables..
+                  indésirables.
                 </div>
 
                 <div>
@@ -218,6 +229,14 @@ const UserDetails = ({ user }) => {
               popUpTitle="Erreur lors de l'envoi"
               popUpText={emailSentErrorMessage}
               setDisplayPopUp={setDisplayEmailSentErrorPopUp}
+            />
+          )}
+
+          {displayUnconfirmUserErrorPopUp && (
+            <PopUpInfo
+              popUpTitle="Erreur lors de la désactivation"
+              popUpText={unconfirmUserErrorMessage}
+              setDisplayPopUp={setDisplayUnconfirmUserErrorPopUp}
             />
           )}
 
