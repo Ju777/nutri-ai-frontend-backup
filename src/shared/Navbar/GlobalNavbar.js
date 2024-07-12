@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { IoMdLogOut } from "react-icons/io";
 import { MdOutlineMail } from "react-icons/md";
 import PopUpInfo from "../PopUps/PopUpInfo";
+import { RiAccountPinCircleLine } from "react-icons/ri";
 
 const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
@@ -36,22 +37,32 @@ const GlobalNavbar = () => {
           </div>
 
           {isUserConnected ? (
-            <div
-              onClick={() =>
-                signOut(
-                  setDisplayLogoutSuccessfullPopUp,
-                  setLogoutErrorMessage,
-                  setDisplayLogoutErrorPopUp,
-                  setIsUserConnected,
-                  setUserData,
-                  navigate
-                )
-              }
-              className="cursor-pointer"
-            >
-              <IoMdLogOut className="icon-logout-button-container" />
-              <div>{userData && userData.email}</div>
-            </div>
+            <>
+              <div
+                onClick={() =>
+                  signOut(
+                    setDisplayLogoutSuccessfullPopUp,
+                    setLogoutErrorMessage,
+                    setDisplayLogoutErrorPopUp,
+                    setIsUserConnected,
+                    setUserData,
+                    navigate
+                  )
+                }
+                className="cursor-pointer"
+              >
+                <IoMdLogOut className="icon-logout-button-container" />
+                <div>{userData && userData.email}</div>
+              </div>
+
+              <div>
+                {" "}
+                <RiAccountPinCircleLine
+                  onClick={() => navigate("/dashboard")}
+                  className="icon-contact-button-container"
+                />
+              </div>
+            </>
           ) : (
             <>
               <div
