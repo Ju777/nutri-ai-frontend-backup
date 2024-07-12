@@ -21,10 +21,20 @@ const UserInformationsEdition = () => {
   const handleUpdate = (e) => {
     e.preventDefault();
 
+    const firstname =
+      e.target.firstname.value === ""
+        ? userData.firstname
+        : cleanInput(e.target.firstname.value);
+
+    const lastname =
+      e.target.lastname.value === ""
+        ? userData.lastname
+        : cleanInput(e.target.lastname.value);
+
     const newUserData = {
       user: {
-        firstname: cleanInput(e.target.firstname.value),
-        lastname: cleanInput(e.target.lastname.value),
+        firstname: firstname,
+        lastname: lastname,
       },
     };
 
@@ -50,7 +60,12 @@ const UserInformationsEdition = () => {
               <label>Prénom</label>
             </div>
             <div>
-              <input type="text" name="firstname" className="text-input" />
+              <input
+                type="text"
+                name="firstname"
+                className="text-input"
+                placeholder={userData.firstname}
+              />
             </div>
           </div>
 
@@ -59,7 +74,12 @@ const UserInformationsEdition = () => {
               <label>Nom</label>
             </div>
             <div>
-              <input type="text" name="lastname" className="text-input" />
+              <input
+                type="text"
+                name="lastname"
+                className="text-input"
+                placeholder={userData.lastname}
+              />
             </div>
           </div>
 
