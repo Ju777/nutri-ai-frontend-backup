@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { confirmAccount } from "../../../utils/functions/functionsForSessionManagement";
 import Loader from "../../../shared/Loader/Loader";
@@ -7,7 +7,7 @@ import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 const ConfirmRegistration = () => {
   const token = useParams().token;
 
-  const [confirmationResult, setConfirmationResult] = useState("not confirmed");
+  const [confirmationResult, setConfirmationResult] = useState(null);
   const [displayConfirmationResult, setDisplayConfirmationResult] =
     useState(false);
 
@@ -18,66 +18,56 @@ const ConfirmRegistration = () => {
 
   const navigate = useNavigate();
 
+  useEffect(() => {
+    confirmAccount(
+      token,
+      setConfirmationResult,
+      setDisplayConfirmationResult,
+      setConfirmationErrorMessage,
+      setShowLoader
+    );
+  }, [token]);
+
   return (
     <>
-      <h1>Page de confirmation de l'inscription</h1>
+      <h1>Activation de votre compte</h1>
 
-      {confirmationResult !== "confirmed" ? (
-        showLoader ? (
-          <Loader />
-        ) : (
-          <div>
-            <button
-              onClick={() =>
-                confirmAccount(
-                  token,
-                  setConfirmationResult,
-                  setDisplayConfirmationResult,
-                  setConfirmationErrorMessage,
-                  setShowLoader
-                )
-              }
-            >
-              Je valide !
-            </button>
-          </div>
-        )
-      ) : (
-        <div>
-          <button onClick={() => navigate("/login")}>Connexion</button>
-        </div>
-      )}
+      {showLoader && <Loader />}
 
-      {confirmationResult === "confirmed" && displayConfirmationResult && (
-        <div id="pop-up-modal-container">
-          <div id="pop-up-container">
-            <div id="pop-up-title-container">Félicitations !</div>
-            <div id="pop-up-text-container">
-              Inscription validée, vous pouvez vous connecter.
-            </div>
+      {confirmationResult &&
+        confirmationResult === "confirmed" &&
+        displayConfirmationResult && (
+          <div id="pop-up-modal-container">
+            <div id="pop-up-container">
+              <div id="pop-up-title-container">Félicitations !</div>
+              <div id="pop-up-text-container">
+                Inscription validée, vous pouvez vous connecter.
+              </div>
 
-            <div>
-              <button
-                onClick={() => {
-                  setDisplayConfirmationResult(false);
-                  navigate("/login");
-                }}
-                className="font-dark-blue1 background-color-red"
-              >
-                Se connecter
-              </button>
+              <div>
+                <button
+                  onClick={() => {
+                    setDisplayConfirmationResult(false);
+                    navigate("/login");
+                  }}
+                  className="font-dark-blue1 background-color-red"
+                >
+                  Se connecter
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {confirmationResult === "not confirmed" && displayConfirmationResult && (
-        <PopUpInfo
-          popUpTitle="Erreur"
-          popUpText={confirmationErrorMessage}
-          setDisplayPopUp={setDisplayConfirmationResult}
-        />
-      )}
+      {confirmationResult &&
+        confirmationResult === "not confirmed" &&
+        displayConfirmationResult && (
+          <PopUpInfo
+            popUpTitle="Erreur"
+            popUpText={confirmationErrorMessage}
+            setDisplayPopUp={setDisplayConfirmationResult}
+          />
+        )}
     </>
   );
 };
