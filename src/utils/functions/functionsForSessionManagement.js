@@ -69,6 +69,7 @@ export const confirmAccount = async (
       setConfirmationErrorMessage(
         `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
       );
+      setConfirmationResult("not confirmed");
       setDisplayConfirmationResult(true);
       setShowLoader(false);
     }
