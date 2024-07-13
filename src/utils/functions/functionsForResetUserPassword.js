@@ -20,9 +20,6 @@ export const sendResetInstructions = (
         setDisplayResetInstructionsSentPopUp(true);
         setShowLoader(false);
       } else {
-        // alert(
-        //   `Opération non réalisée : écrivez à ${process.env.REACT_APP_ADMIN_EMAIL} si le problème persiste.`
-        // );
         setRequestResetPasswordErrorMessage(
           `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
         );
@@ -59,20 +56,9 @@ export const resetPassword = (
   })
     .then(async (response) => {
       if (response.ok) {
-        // alert("Le mot de passe vient d'être changé :) . Reconnectez-vous.");
         setDisplayPasswordResetSuccessfullPopUp(true);
         setShowLoader(false);
-        // navigate("/login");
       } else {
-        // const errorData = await response.json();
-        // alert(
-        //   `Opération non réalisée : ${
-        //     // errorData.error ||
-        //     "écrivez à " +
-        //     process.env.REACT_APP_ADMIN_EMAIL +
-        //     " si le problème persiste."
-        //   }`
-        // );
         setPasswordResetErrorMessage(
           `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
         );

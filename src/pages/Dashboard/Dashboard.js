@@ -29,6 +29,7 @@ const Dashboard = () => {
       setDisplayGetUserDataFromTokenErrorPopUp
     );
   }, [setUserData]);
+  
 
   return (
     <>
@@ -60,7 +61,7 @@ const Dashboard = () => {
             </div>
 
             <div>
-              <button onClick={() => navigate("/user-details-edition")}>
+              <button onClick={() => navigate("/user-informations-edition")}>
                 Modifier
               </button>
             </div>

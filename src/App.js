@@ -41,7 +41,7 @@ function App() {
             path="resend-confirmation-email"
             element={<ResendConfirmationEmail />}
           />
-          
+
           <Route element={<NeedAuthentication />}>
             <Route path="dashboard" element={<Dashboard />} />
             <Route
