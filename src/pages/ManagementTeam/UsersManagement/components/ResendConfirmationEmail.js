@@ -5,10 +5,10 @@ import {
   generateCaptcha,
   isCaptchaValid,
 } from "../../../../utils/functions/functionsForFormsInputsManagement";
-import { resendConfirmationEmail } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Loader from "../../../../shared/Loader/Loader";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
+import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
 
 const ResendConfirmationEmail = () => {
   const [captcha, setCaptcha] = useState(null);
@@ -26,10 +26,13 @@ const ResendConfirmationEmail = () => {
 
   const navigate = useNavigate();
 
+  const [userEmail, setUserEmail] = useState(null);
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const email = cleanInput(e.target.email.value);
+    setUserEmail(email);
     const captchaFromInput = cleanInput(e.target.captcha.value);
 
     setShowLoader(true);
@@ -60,7 +63,6 @@ const ResendConfirmationEmail = () => {
         <form onSubmit={(e) => handleSubmit(e)}>
           <div className="form-title-container">
             <h1>Où renvoyer l'email de confirmation d'inscription ?</h1>
-            <h2>Merci d'indiquer l'adresse utilisée pour l'inscription.</h2>
           </div>
           <div>
             <div>
@@ -113,17 +115,17 @@ const ResendConfirmationEmail = () => {
       {displayEmailSentPopUp && (
         <div id="pop-up-modal-container">
           <div id="pop-up-container">
-            <div id="pop-up-title-container">Email envoyé !</div>
+            <div id="pop-up-title-container">Email envoyé à {userEmail}</div>
             <div id="pop-up-text-container">
-              S'il n'apparaît pas dans la boîte de réception de l'utilisateur,
-              lui rappeler de vérifier ses messages indésirables..
+              S'il n'apparaît pas dans la boîte de réception pensez à vérifier
+              les messages indésirables.
             </div>
 
             <div>
               <button
                 onClick={() => {
                   setDisplayEmailSentPopUp(false);
-                  navigate("/management-team/users");
+                  navigate("/login");
                 }}
                 className="font-dark-blue1 background-color-red"
               >

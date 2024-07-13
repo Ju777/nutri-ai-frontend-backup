@@ -37,6 +37,11 @@ function App() {
           <Route path="new_password/:token" element={<ResetPasswordForm />} />
           <Route path="contact" element={<Contact />} />
 
+          <Route
+            path="resend-confirmation-email"
+            element={<ResendConfirmationEmail />}
+          />
+          
           <Route element={<NeedAuthentication />}>
             <Route path="dashboard" element={<Dashboard />} />
             <Route
@@ -49,10 +54,6 @@ function App() {
                 path="management-team"
                 element={<ManagementSharedLayout />}
               >
-                <Route
-                  path="resend-confirmation-email"
-                  element={<ResendConfirmationEmail />}
-                />
                 <Route index element={<Management />} />
                 <Route path="users" element={<UsersManagement />} />
                 <Route path="tests" element={<TestsManagement />} />

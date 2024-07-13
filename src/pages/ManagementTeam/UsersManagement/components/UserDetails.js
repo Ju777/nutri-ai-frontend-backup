@@ -5,7 +5,6 @@ import UserDetailsEditFormByAdmin from "./UserDetailsEditFormByAdmin";
 import { MdDelete } from "react-icons/md";
 import {
   deleteUser,
-  resendConfirmationEmail,
   unconfirmUserAccount,
 } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
@@ -16,6 +15,7 @@ import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { CiNoWaitingSign } from "react-icons/ci";
 import { FaArrowCircleUp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
 
 const UserDetails = ({ user }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
@@ -110,7 +110,6 @@ const UserDetails = ({ user }) => {
                             setDisplayEmailSentPopUp,
                             setEmailSentErrorMessage,
                             setDisplayEmailSentErrorPopUp
-                            // setShowLoader
                           )
                         }
                       />

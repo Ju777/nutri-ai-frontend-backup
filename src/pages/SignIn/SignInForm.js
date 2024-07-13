@@ -120,7 +120,6 @@ const SignInForm = () => {
           Mot de passe perdu ?
         </div>
         <div onClick={() => navigate("/sign-up")}>Créer un compte ?</div>
-        {/* <div onClick={() => navigate("/sign-up/resend-confirmation-email")}>Renvoyer l'email d'activation ?</div> */}
       </div>
 
       {displaySignInErrorPopUp && (

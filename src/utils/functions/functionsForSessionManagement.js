@@ -42,6 +42,56 @@ export const signUp = async (
   }
 };
 
+// Function that send a new confirmation email
+export const resendConfirmationEmail = async (
+  // token,
+  email,
+  setDisplayEmailSentPopUp,
+  setEmailSentErrorMessage,
+  setDisplayEmailSentErrorPopUp,
+  setShowLoader
+) => {
+  console.log("resendConfirmationmail envoyé sur ", email);
+
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/resend-confirmation`,
+      {
+        method: "POST",
+        headers: {
+          // Authorization: token,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ user: { email: email } }),
+      }
+    );
+
+    const data = await response.json();
+
+    console.log(response);
+    console.log(data);
+
+    if (!response.ok) {
+      data.error === "User is already confirmed."
+        ? setEmailSentErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
+          )
+        : setEmailSentErrorMessage(
+            `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+          );
+
+      setDisplayEmailSentErrorPopUp(true);
+      setShowLoader(false);
+
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    setDisplayEmailSentPopUp(true);
+    setShowLoader(false);
+  } catch (error) {
+    console.error("Erreur lors de la confirmation du compte", error);
+  }
+};
+
 // Function to confirm registration
 export const confirmAccount = async (
   token,
