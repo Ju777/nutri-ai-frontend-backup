@@ -60,7 +60,7 @@ const Dashboard = () => {
             </div>
 
             <div>
-              <button onClick={() => navigate("/user-informations-edition")}>
+              <button onClick={() => navigate("/user-details-edition")}>
                 Modifier
               </button>
             </div>

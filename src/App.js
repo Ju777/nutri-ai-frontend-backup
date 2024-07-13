@@ -9,13 +9,13 @@ import ResendConfirmationEmail from "./pages/ManagementTeamAccess/UsersManagemen
 import Management from "./pages/ManagementTeamAccess/Management";
 import Contact from "./pages/Contact/Contact";
 import Dashboard from "./pages/Dashboard/Dashboard";
-import UserInformationsEdition from "./pages/Dashboard/UserInformationsEdition";
 import NeedAuthentication from "./shared/ProtectedRoutes/NeedAuthentication";
 import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
 import UsersManagement from "./pages/ManagementTeamAccess/UsersManagement/UsersManagement";
 import TestsManagement from "./pages/ManagementTeamAccess/TestsManagement/TestsManagement";
+import UserDetailsEditForm from "./pages/Dashboard/UserDetailsEditForm";
 
 function App() {
   return (
@@ -40,8 +40,8 @@ function App() {
           <Route element={<NeedAuthentication />}>
             <Route path="dashboard" element={<Dashboard />} />
             <Route
-              path="user-informations-edition"
-              element={<UserInformationsEdition />}
+              path="user-details-edition"
+              element={<UserDetailsEditForm />}
             />
 
             <Route element={<NeedAnAdminRole />}>

@@ -10,9 +10,14 @@
   align-items: center;
 }
 
+.navbar-menu-container {
+  cursor: pointer;
+  margin-left: 20px;
+}
+
 #logo-container {
-  border: 1px solid white;
-  margin-right: 30px;
+  // border: 1px solid white;
+  // margin-right: 30px;
 }
 
 #navbar-logo {

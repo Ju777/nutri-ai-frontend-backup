@@ -10,7 +10,7 @@ import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 
-const UserDetailsEditForm = ({
+const UserDetailsEditFormByAdmin = ({
   user,
   dateTimeoptions,
   setDisplayUserDetailsEditForm,
@@ -131,4 +131,4 @@ const UserDetailsEditForm = ({
   );
 };
 
-export default UserDetailsEditForm;
+export default UserDetailsEditFormByAdmin;
