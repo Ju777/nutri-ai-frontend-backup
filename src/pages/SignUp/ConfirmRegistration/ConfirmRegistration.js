@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { confirmAccount } from "../../../utils/functions/functionsForSessionManagement";
 import Loader from "../../../shared/Loader/Loader";
@@ -18,19 +18,23 @@ const ConfirmRegistration = () => {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    confirmAccount(
-      token,
-      setConfirmationResult,
-      setDisplayConfirmationResult,
-      setConfirmationErrorMessage,
-      setShowLoader
-    );
-  }, [token]);
-
   return (
     <>
       <h1>Activation de votre compte</h1>
+
+      <div
+        onClick={() =>
+          confirmAccount(
+            token,
+            setConfirmationResult,
+            setDisplayConfirmationResult,
+            setConfirmationErrorMessage,
+            setShowLoader
+          )
+        }
+      >
+        <button>Je valide !</button>
+      </div>
 
       {showLoader && <Loader />}
 

@@ -33,7 +33,7 @@ export const getUserDataFromToken = async (
 };
 
 // Function that get the connected user information from token
-export const updateUserData = async (
+export const updateUserDetails = async (
   token,
   userId,
   data,

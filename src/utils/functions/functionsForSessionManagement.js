@@ -50,7 +50,7 @@ export const confirmAccount = async (
   setConfirmationErrorMessage,
   setShowLoader
 ) => {
-  setShowLoader(true);
+  // setShowLoader(true);
 
   try {
     const response = await fetch(

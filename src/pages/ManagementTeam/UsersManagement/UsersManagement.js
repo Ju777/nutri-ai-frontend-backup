@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { listAllUsers } from "../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import { listAllUsers } from "../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import UserDetails from "./components/UserDetails";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
@@ -40,7 +40,7 @@ const UsersManagement = () => {
       </div>
 
       <ul>
-        {usersList.map((user) => (
+        {usersList && usersList.map((user) => (
           <>
             <UserDetails user={user} key={nanoid()} />
           </>

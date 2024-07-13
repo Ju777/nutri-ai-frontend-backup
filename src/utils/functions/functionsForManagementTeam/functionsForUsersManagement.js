@@ -7,7 +7,7 @@ export const listAllUsers = async (
 ) => {
   try {
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/members`,
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users`,
       {
         headers: {
           Authorization: token,
@@ -33,7 +33,7 @@ export const listAllUsers = async (
 };
 
 // Function that update user details in backend
-export const updateUserDetails = async (
+export const updateUserDetailsByAdmin = async (
   token,
   userId,
   userToBeUpdatedData,
@@ -44,7 +44,7 @@ export const updateUserDetails = async (
 ) => {
   try {
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/members/${userId}`,
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userId}`,
       {
         method: "PATCH",
         headers: {
@@ -70,6 +70,7 @@ export const updateUserDetails = async (
     console.error("Error updating user informations:", error);
   }
 };
+
 // Function taht unconform a user account
 export const unconfirmUserAccount = async (
   token,
@@ -114,6 +115,7 @@ export const unconfirmUserAccount = async (
 
 // Function that send a new confirmation email
 export const resendConfirmationEmail = async (
+  token,
   email,
   setDisplayEmailSentPopUp,
   setEmailSentErrorMessage,
@@ -128,6 +130,7 @@ export const resendConfirmationEmail = async (
       {
         method: "POST",
         headers: {
+          Authorization: token,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ email: email }),
@@ -135,9 +138,10 @@ export const resendConfirmationEmail = async (
     );
 
     const data = await response.json();
-
+    console.log(response);
+    console.log(data);
     if (!response.ok) {
-      data.error === "L'utilisateur a déjà confirmé son email."
+      data.error === "User is already confirmed."
         ? setEmailSentErrorMessage(
             `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
           )
@@ -161,16 +165,17 @@ export const resendConfirmationEmail = async (
 // Function that delete a user in databse
 export const deleteUser = async (
   token,
-  userId,
   userToBeDeleted,
   setUsersList,
   setDisplayDeleteUserWarningPopUp,
   setDeleteResultErrorMessage,
   setDisplayDeleteResultErrorPopUp
 ) => {
+
+  // console.log(userToBeDeleted)
   try {
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/members/${userId}`,
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userToBeDeleted.id.toString()}`,
       {
         method: "DELETE",
         headers: {
@@ -190,7 +195,7 @@ export const deleteUser = async (
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    console.log(response);
+    // console.log(response);
     const data = await response.json();
 
     console.log(data);

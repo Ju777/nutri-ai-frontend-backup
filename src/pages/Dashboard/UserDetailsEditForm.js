@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
 import { cleanInput } from "../../utils/functions/functionsForFormsInputsManagement";
 import { useNavigate } from "react-router-dom";
-import { updateUserData } from "../../utils/functions/functionsForUserAccount";
+import { updateUserDetails } from "../../utils/functions/functionsForUserAccount";
 import Cookies from "js-cookie";
 import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../atoms/SessionAtom";
@@ -38,7 +38,7 @@ const UserDetailsEditForm = () => {
       },
     };
 
-    updateUserData(
+    updateUserDetails(
       Cookies.get("TokenSession"),
       userData.id,
       newUserData,

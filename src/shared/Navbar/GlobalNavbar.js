@@ -5,10 +5,7 @@ import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import { signOut } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
-import { IoMdLogOut } from "react-icons/io";
-import { MdOutlineMail } from "react-icons/md";
 import PopUpInfo from "../PopUps/PopUpInfo";
-import { RiAccountPinCircleLine } from "react-icons/ri";
 
 const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
