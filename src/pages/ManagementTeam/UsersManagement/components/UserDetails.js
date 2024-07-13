@@ -105,7 +105,6 @@ const UserDetails = ({ user }) => {
                       <FaArrowCircleUp
                         onClick={() =>
                           resendConfirmationEmail(
-                            Cookies.get("TokenSession"),
                             user.email,
                             setDisplayEmailSentPopUp,
                             setEmailSentErrorMessage,
