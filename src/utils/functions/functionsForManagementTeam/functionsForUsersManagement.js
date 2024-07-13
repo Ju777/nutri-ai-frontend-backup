@@ -26,7 +26,7 @@ export const listAllUsers = async (
 
     const data = await response.json();
     console.log(data);
-    setUsersList(data.users_list);
+    setUsersList(data);
   } catch (error) {
     console.error("Error getting user informations:", error);
   }
