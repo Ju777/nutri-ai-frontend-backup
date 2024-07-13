@@ -7,7 +7,7 @@ import {
   deleteUser,
   resendConfirmationEmail,
   unconfirmUserAccount,
-} from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+} from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
@@ -45,7 +45,8 @@ const UserDetails = ({ user }) => {
   const [displayUnconfirmUserErrorPopUp, setDisplayUnconfirmUserErrorPopUp] =
     useState(null);
 
-  const [unconfirmUserErrorMessage, setUnconfirmUserErrorMessage] = useState(false);
+  const [unconfirmUserErrorMessage, setUnconfirmUserErrorMessage] =
+    useState(false);
 
   const navigate = useNavigate();
 
@@ -104,6 +105,7 @@ const UserDetails = ({ user }) => {
                       <FaArrowCircleUp
                         onClick={() =>
                           resendConfirmationEmail(
+                            Cookies.get("TokenSession"),
                             user.email,
                             setDisplayEmailSentPopUp,
                             setEmailSentErrorMessage,
@@ -174,7 +176,6 @@ const UserDetails = ({ user }) => {
                     onClick={() => {
                       deleteUser(
                         Cookies.get("TokenSession"),
-                        user.id,
                         user,
                         setUsersList,
                         setDisplayDeleteUserWarningPopUp,

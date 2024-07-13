@@ -5,16 +5,16 @@ import ConfirmRegistration from "./pages/SignUp/ConfirmRegistration/ConfirmRegis
 import SignInForm from "./pages/SignIn/SignInForm";
 import SendResetPasswordInstructions from "./pages/SignIn/ResetUserPassword/SendResetPasswordInstructions";
 import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordForm";
-import ResendConfirmationEmail from "./pages/ManagementTeamAccess/UsersManagement/components/ResendConfirmationEmail";
-import Management from "./pages/ManagementTeamAccess/Management";
+import ResendConfirmationEmail from "./pages/ManagementTeam/UsersManagement/components/ResendConfirmationEmail";
+import Management from "./pages/ManagementTeam/Management";
 import Contact from "./pages/Contact/Contact";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import NeedAuthentication from "./shared/ProtectedRoutes/NeedAuthentication";
 import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
-import UsersManagement from "./pages/ManagementTeamAccess/UsersManagement/UsersManagement";
-import TestsManagement from "./pages/ManagementTeamAccess/TestsManagement/TestsManagement";
+import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
+import TestsManagement from "./pages/ManagementTeam/TestsManagement/TestsManagement";
 import UserDetailsEditForm from "./pages/Dashboard/UserDetailsEditForm";
 
 function App() {

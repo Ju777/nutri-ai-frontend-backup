@@ -5,7 +5,7 @@ import {
   generateCaptcha,
   isCaptchaValid,
 } from "../../../../utils/functions/functionsForFormsInputsManagement";
-import { resendConfirmationEmail } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import { resendConfirmationEmail } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Loader from "../../../../shared/Loader/Loader";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";

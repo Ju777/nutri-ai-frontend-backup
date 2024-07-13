@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CiCircleCheck } from "react-icons/ci";
 import { cleanInput } from "../../../../utils/functions/functionsForFormsInputsManagement";
-import { updateUserDetails } from "../../../../utils/functions/functionsForDataManagement/functionsForUsersManagement";
+import { updateUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
@@ -30,8 +30,17 @@ const UserDetailsEditFormByAdmin = ({
   const handleEdit = (e) => {
     e.preventDefault();
 
-    const role =
-      e.target.role.value === "user" ? 0 : e.target.role.value === "admin" && 1;
+    let role;
+
+    if (e.target.role && e.target.role.value === "user") {
+      role = 0;
+    }
+    if (e.target.role && e.target.role.value === "admin") {
+      role = 1;
+    }
+    if (!e.target.role) {
+      role = user.role;
+    }
 
     const userToBeUpdatedData = {
       id: user.id,
@@ -46,7 +55,7 @@ const UserDetailsEditFormByAdmin = ({
       role: role,
     };
 
-    updateUserDetails(
+    updateUserDetailsByAdmin(
       Cookies.get("TokenSession"),
       user.id,
       userToBeUpdatedData,
