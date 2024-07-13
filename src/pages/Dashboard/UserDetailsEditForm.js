@@ -8,7 +8,7 @@ import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 
-const UserInformationsEdition = () => {
+const UserDetailsEditForm = () => {
   const userData = useAtomValue(userDataAtom);
   const navigate = useNavigate();
 
@@ -108,4 +108,4 @@ const UserInformationsEdition = () => {
   );
 };
 
-export default UserInformationsEdition;
+export default UserDetailsEditForm;

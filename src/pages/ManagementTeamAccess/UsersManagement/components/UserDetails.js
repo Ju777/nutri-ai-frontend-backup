@@ -1,7 +1,7 @@
 import { nanoid } from "nanoid";
 import React, { useState } from "react";
 import { LuPencilLine } from "react-icons/lu";
-import UserDetailsEditForm from "./UserDetailsEditForm";
+import UserDetailsEditFormByAdmin from "./UserDetailsEditFormByAdmin";
 import { MdDelete } from "react-icons/md";
 import {
   deleteUser,
@@ -63,7 +63,7 @@ const UserDetails = ({ user }) => {
     <>
       {displayUserDetailsEditForm ? (
         <>
-          <UserDetailsEditForm
+          <UserDetailsEditFormByAdmin
             user={user}
             dateTimeoptions={dateTimeoptions}
             setDisplayUserDetailsEditForm={setDisplayUserDetailsEditForm}

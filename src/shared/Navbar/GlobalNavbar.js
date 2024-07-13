@@ -49,31 +49,30 @@ const GlobalNavbar = () => {
                     navigate
                   )
                 }
-                className="cursor-pointer"
+                className="navbar-menu-container"
               >
-                <IoMdLogOut className="icon-logout-button-container" />
-                <div>{userData && userData.email}</div>
+                {/* <IoMdLogOut className="icon-logout-button-container" /> */}
+                Déconnexion
               </div>
 
-              <div>
-                {" "}
-                <RiAccountPinCircleLine
-                  onClick={() => navigate("/dashboard")}
-                  className="icon-contact-button-container"
-                />
+              <div
+                className="navbar-menu-container"
+                onClick={() => navigate("/dashboard")}
+              >
+                {userData && userData.email}
               </div>
             </>
           ) : (
             <>
               <div
                 onClick={() => navigate("/sign-up")}
-                className="cursor-pointer"
+                className="navbar-menu-container"
               >
                 Inscription
               </div>
               <div
                 onClick={() => navigate("/login")}
-                className="cursor-pointer"
+                className="navbar-menu-container"
               >
                 {" "}
                 Connexion
@@ -85,7 +84,7 @@ const GlobalNavbar = () => {
             <>
               <div
                 onClick={() => navigate("/management-team")}
-                className="cursor-pointer"
+                className="navbar-menu-container"
               >
                 {" "}
                 Admin
@@ -93,8 +92,12 @@ const GlobalNavbar = () => {
             </>
           )}
 
-          <div onClick={() => navigate("/contact")} className="cursor-pointer">
-            <MdOutlineMail className="icon-contact-button-container" />
+          <div
+            onClick={() => navigate("/contact")}
+            className="navbar-menu-container"
+          >
+            {/* <MdOutlineMail className="icon-contact-button-container" /> */}
+            Contact
           </div>
         </div>
       </nav>

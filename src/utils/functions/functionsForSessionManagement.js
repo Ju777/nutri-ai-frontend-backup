@@ -101,15 +101,17 @@ export const signIn = async (
     );
 
     const data = await response.json();
+    console.log(data);
 
     if (!response.ok) {
-      data.message === "Your account is not confirmed."
+      data.message === "No account or not confirmed."
         ? setSignInErrorMessage(
-            `HTTP error! status: ${response.status}\nVous devez activez votre compte depuis l'email envoyé sur votre adresse.`
+            `HTTP error! status: ${response.status}\nPas de compte avec cet email ou pas activé.`
           )
         : setSignInErrorMessage(
             `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
           );
+
       setDisplaySignInErrorPopUp(true);
       setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
