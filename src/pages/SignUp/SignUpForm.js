@@ -168,6 +168,9 @@ const SignUpForm = () => {
         </form>
 
         <div onClick={() => navigate("/login")}>Déjà inscrit ?</div>
+        <div onClick={() => navigate("/resend-confirmation-email")}>
+          Renvoyer l'email d'activation ?
+        </div>
 
         <div id="policies-disclaimer-container">
           En vous inscrivant, vous acceptez nos{" "}
@@ -259,14 +262,16 @@ const SignUpForm = () => {
             <div id="pop-up-title-container">Confirmation d'inscription</div>
             <div id="pop-up-text-container">
               Veuillez valider votre inscription depuis le lien envoyé sur votre
-              email (vérifiez les messages indésirables). Si vous ne recevez pas cette email, merci de prendre contact avec notre assistance via la page Contact.
+              email (vérifiez les messages indésirables). Si vous ne recevez pas
+              cette email, merci de prendre contact avec notre assistance via la
+              page Contact.
             </div>
 
             <div>
               <button
                 onClick={() => {
                   setDisplayValidateYourRegistrationPopUp(false);
-                  navigate("/sign-up/resend-confirmation-email");
+                  navigate("/resend-confirmation-email");
                 }}
                 className="font-dark-blue1 background-color-red"
               >
