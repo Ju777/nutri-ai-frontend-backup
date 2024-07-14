@@ -24,7 +24,7 @@ const NeedAnAdminRole = () => {
               <div>
                 <button
                   onClick={() => {
-                    navigate("/dashboard");
+                    navigate("/user-details");
                   }}
                   className="font-dark-blue1 background-color-red"
                 >

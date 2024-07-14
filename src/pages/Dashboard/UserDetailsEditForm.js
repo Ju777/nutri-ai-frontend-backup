@@ -94,7 +94,7 @@ const UserDetailsEditForm = () => {
           <div>
             <IoIosCloseCircle
               className="icon-close-button-container"
-              onClick={() => navigate("/dashboard")}
+              onClick={() => navigate("/user-details")}
             />
           </div>
         </form>

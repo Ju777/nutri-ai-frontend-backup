@@ -36,7 +36,7 @@ const UpdateAvatarForm = () => {
       setUpdateUserAvatarErrorMessage
     );
 
-    navigate("/dashboard");
+    navigate("/user-details");
   };
 
   const handleFileInputChange = (e) => {
