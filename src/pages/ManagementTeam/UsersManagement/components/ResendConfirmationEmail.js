@@ -60,7 +60,7 @@ const ResendConfirmationEmail = () => {
   return (
     <>
       <div className="form-container">
-        <form onSubmit={(e) => handleSubmit(e)}>
+        <form onSubmit={handleSubmit}>
           <div className="form-title-container">
             <h1>Où renvoyer l'email de confirmation d'inscription ?</h1>
           </div>

@@ -69,3 +69,40 @@ export const updateUserDetails = async (
     console.error("Error getting user informations:", error);
   }
 };
+
+// Function that add / update an avatar for the current user
+export const updateUserAvatar = async (
+  token,
+  user,
+  avatar,
+  setDisplayUpdateUserAvatarErrorPopUp,
+  setUpdateUserAvatarErrorMessage
+) => {
+  console.log("On est dans updateAvatarForUser : ", user);
+
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/members/${user.id}/avatars`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: token,
+          // "Content-Type": "application/json",
+        },
+        body: avatar,
+      }
+    );
+
+    console.log(response);
+    const data = await response.json();
+    console.log(data);
+
+    if (!response.ok) {
+      setUpdateUserAvatarErrorMessage(`HTTP error! status: ${response.status}`);
+      setDisplayUpdateUserAvatarErrorPopUp(true);
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+  } catch (error) {
+    console.error("Error updating user avatar:", error);
+  }
+};

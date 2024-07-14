@@ -91,7 +91,7 @@ const ResetPasswordForm = () => {
   return (
     <>
       <div className="form-container">
-        <form onSubmit={(e) => handleSubmit(e)}>
+        <form onSubmit={handleSubmit}>
           <div className="title-container">
             <h1>NOUVEAU MOT DE PASSE</h1>
             {/* <h2>Vous recevrez les instructions par email.</h2> */}

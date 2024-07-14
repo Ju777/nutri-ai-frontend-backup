@@ -94,7 +94,7 @@ const SignUpForm = () => {
   return (
     <>
       <div className="form-container">
-        <form onSubmit={(e) => handleSignUp(e)}>
+        <form onSubmit={handleSignUp}>
           <div className="form-title-container">
             <h1>INSCRIPTION</h1>
           </div>

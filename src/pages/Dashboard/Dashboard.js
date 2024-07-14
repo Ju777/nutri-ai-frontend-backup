@@ -29,7 +29,6 @@ const Dashboard = () => {
       setDisplayGetUserDataFromTokenErrorPopUp
     );
   }, [setUserData]);
-  
 
   return (
     <>
@@ -38,6 +37,10 @@ const Dashboard = () => {
           <div className="form-container">
             <div className="title-container">
               <h1>Vos informations</h1>
+            </div>
+            <div>
+              <img src={process.env.REACT_APP_BACKEND_URL + userData.avatar_url} alt="avatar" />
+              
             </div>
             <div>
               <div>

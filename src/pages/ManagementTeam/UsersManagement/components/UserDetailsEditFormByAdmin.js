@@ -69,7 +69,7 @@ const UserDetailsEditFormByAdmin = ({
   return (
     <>
       <li key={nanoid()}>
-        <form onSubmit={(e) => handleEdit(e)}>
+        <form onSubmit={handleEdit}>
           <div className="user-details-edition-container">
             <div>{user.id}</div>
             <div>{user.email}</div>
