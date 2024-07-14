@@ -16,6 +16,7 @@ import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout
 import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
 import TestsManagement from "./pages/ManagementTeam/TestsManagement/TestsManagement";
 import UserDetailsEditForm from "./pages/Dashboard/UserDetailsEditForm";
+import UpdateAvatarForm from "./pages/Dashboard/components/UpdateAvatarForm";
 
 function App() {
   return (
@@ -47,6 +48,10 @@ function App() {
             <Route
               path="user-details-edition"
               element={<UserDetailsEditForm />}
+            />
+            <Route
+              path="user-details-edition/avatar"
+              element={<UpdateAvatarForm />}
             />
 
             <Route element={<NeedAnAdminRole />}>

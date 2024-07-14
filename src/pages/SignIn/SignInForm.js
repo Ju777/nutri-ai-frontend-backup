@@ -60,7 +60,7 @@ const SignInForm = () => {
   return (
     <>
       <div className="form-container">
-        <form onSubmit={(e) => handleSignIn(e)}>
+        <form onSubmit={handleSignIn}>
           <div className="title-container">
             <h1>CONNEXION</h1>
           </div>

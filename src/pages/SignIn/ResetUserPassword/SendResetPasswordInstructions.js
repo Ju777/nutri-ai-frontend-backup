@@ -64,7 +64,7 @@ const SendResetPasswordInstructions = () => {
   return (
     <>
       <div className="form-container">
-        <form onSubmit={(e) => handleSubmit(e)}>
+        <form onSubmit={handleSubmit}>
           <div className="title-container">
             <h1>RÉINITIALISATION DE MOT DE PASSE</h1>
             <h2>Vous recevrez les instructions par email.</h2>
@@ -131,8 +131,8 @@ const SendResetPasswordInstructions = () => {
             <div id="pop-up-title-container">Instructions envoyées !</div>
             <div id="pop-up-text-container">
               Si cette adresse est bien enregistrée chez nous, un email lui a
-              été envoyé contenant les instructions pour réinitialiser votre
-              mot de passe.
+              été envoyé contenant les instructions pour réinitialiser votre mot
+              de passe.
             </div>
 
             <div>

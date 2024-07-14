@@ -51,9 +51,12 @@ const UserDetailsEditForm = () => {
   return (
     <>
       <div className="form-container">
-        <form onSubmit={(e) => handleUpdate(e)}>
+        <form onSubmit={handleUpdate}>
           <div className="title-container">
             <h1>Mise à jour de vos informations</h1>
+          </div>
+          <div onClick={() => navigate("/user-details-edition/avatar")}>
+            <button>Mise à jour photo</button>
           </div>
           <div>
             <div>
