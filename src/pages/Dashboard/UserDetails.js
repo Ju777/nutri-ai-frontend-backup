@@ -7,7 +7,7 @@ import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 
-const Dashboard = () => {
+const UserDetails = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
   const [
     getUserDataFromTokenErrorMessage,
@@ -22,6 +22,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    console.log("Rendu userDetails")
     getUserDataFromToken(
       Cookies.get("TokenSession"),
       setUserData,
@@ -87,4 +88,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default UserDetails;

@@ -8,7 +8,6 @@ import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordFor
 import ResendConfirmationEmail from "./pages/ManagementTeam/UsersManagement/components/ResendConfirmationEmail";
 import Management from "./pages/ManagementTeam/Management";
 import Contact from "./pages/Contact/Contact";
-import Dashboard from "./pages/Dashboard/Dashboard";
 import NeedAuthentication from "./shared/ProtectedRoutes/NeedAuthentication";
 import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
@@ -17,6 +16,7 @@ import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagem
 import TestsManagement from "./pages/ManagementTeam/TestsManagement/TestsManagement";
 import UserDetailsEditForm from "./pages/Dashboard/UserDetailsEditForm";
 import UpdateAvatarForm from "./pages/Dashboard/components/UpdateAvatarForm";
+import UserDetails from "./pages/Dashboard/UserDetails";
 
 function App() {
   return (
@@ -44,7 +44,7 @@ function App() {
           />
 
           <Route element={<NeedAuthentication />}>
-            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="user-details" element={<UserDetails />} />
             <Route
               path="user-details-edition"
               element={<UserDetailsEditForm />}

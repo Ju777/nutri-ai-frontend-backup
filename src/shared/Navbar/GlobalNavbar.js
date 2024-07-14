@@ -54,7 +54,7 @@ const GlobalNavbar = () => {
 
               <div
                 className="navbar-menu-container"
-                onClick={() => navigate("/dashboard")}
+                onClick={() => navigate("/user-details")}
               >
                 {userData && userData.email}
               </div>

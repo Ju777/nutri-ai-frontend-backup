@@ -188,7 +188,7 @@ export const signIn = async (
     console.log("Logged in successfully:", data);
     setIsUserConnected(true);
     setShowLoader(false);
-    navigate("/dashboard");
+    navigate("/user-details");
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
