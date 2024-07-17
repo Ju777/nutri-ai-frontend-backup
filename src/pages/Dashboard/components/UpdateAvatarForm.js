@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { updateUserAvatar } from "../../../utils/functions/functionsForUserAccount";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import Cookies from "js-cookie";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
@@ -37,8 +37,6 @@ const UpdateAvatarForm = () => {
       setUpdateUserAvatarErrorMessage,
       navigate
     );
-
-    navigate("/user-details");
   };
 
   const handleFileInputChange = (e) => {

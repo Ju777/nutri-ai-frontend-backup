@@ -77,7 +77,8 @@ export const updateUserAvatar = async (
   avatar,
   setUserData,
   setDisplayUpdateUserAvatarErrorPopUp,
-  setUpdateUserAvatarErrorMessage
+  setUpdateUserAvatarErrorMessage,
+  navigate
 ) => {
   console.log("On est dans updateAvatarForUser : ", user);
 
@@ -105,6 +106,7 @@ export const updateUserAvatar = async (
     }
 
     setUserData(data.user);
+    navigate("/user-details");
   } catch (error) {
     console.error("Error updating user avatar:", error);
   }
