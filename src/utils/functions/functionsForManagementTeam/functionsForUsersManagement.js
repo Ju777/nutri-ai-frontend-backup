@@ -33,7 +33,7 @@ export const listAllUsers = async (
 };
 
 // Function that update user details in backend
-export const updateUserDetailsByAdmin = async (
+export const editUserDetailsByAdmin = async (
   token,
   userId,
   userToBeUpdatedData,
