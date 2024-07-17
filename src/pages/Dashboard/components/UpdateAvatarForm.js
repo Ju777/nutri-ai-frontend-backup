@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { updateUserAvatar } from "../../../utils/functions/functionsForUserAccount";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import Cookies from "js-cookie";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 
 const UpdateAvatarForm = () => {
-  const userData = useAtomValue(userDataAtom);
+  const [userData, setUserData] = useAtom(userDataAtom);
 
   const [selectedImage, setSelectedImage] = useState(null);
   const [previewSource, setPreviewSource] = useState("");
@@ -32,8 +32,10 @@ const UpdateAvatarForm = () => {
       Cookies.get("TokenSession"),
       userData,
       formData,
+      setUserData,
       setDisplayUpdateUserAvatarErrorPopUp,
-      setUpdateUserAvatarErrorMessage
+      setUpdateUserAvatarErrorMessage,
+      navigate
     );
 
     navigate("/user-details");
