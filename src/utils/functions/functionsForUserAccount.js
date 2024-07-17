@@ -75,6 +75,7 @@ export const updateUserAvatar = async (
   token,
   user,
   avatar,
+  setUserData,
   setDisplayUpdateUserAvatarErrorPopUp,
   setUpdateUserAvatarErrorMessage
 ) => {
@@ -102,6 +103,8 @@ export const updateUserAvatar = async (
       setDisplayUpdateUserAvatarErrorPopUp(true);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
+
+    setUserData(data.user);
   } catch (error) {
     console.error("Error updating user avatar:", error);
   }

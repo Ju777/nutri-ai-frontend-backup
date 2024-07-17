@@ -22,7 +22,8 @@ const UserDetails = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log("Rendu userDetails")
+    console.log("Rendu userDetails : ")
+
     getUserDataFromToken(
       Cookies.get("TokenSession"),
       setUserData,
@@ -40,7 +41,7 @@ const UserDetails = () => {
               <h1>Vos informations</h1>
             </div>
             <div>
-              <img src={process.env.REACT_APP_BACKEND_URL + userData.avatar_url} alt="avatar" />
+              <img src={userData.avatar_url} alt="avatar" />
               
             </div>
             <div>
