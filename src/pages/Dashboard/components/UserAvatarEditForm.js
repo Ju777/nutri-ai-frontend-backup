@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import { updateUserAvatar } from "../../../utils/functions/functionsForUserAccount";
+import { editUserAvatar } from "../../../utils/functions/functionsForUserAccount";
 import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import Cookies from "js-cookie";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 
-const UpdateAvatarForm = () => {
+const UserAvatarEditForm = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
 
   const [selectedImage, setSelectedImage] = useState(null);
@@ -22,13 +22,13 @@ const UpdateAvatarForm = () => {
 
   const navigate = useNavigate();
 
-  const handleUpdateAvatar = (e) => {
+  const handleEditAvatar = (e) => {
     e.preventDefault();
     if (!selectedImage) return;
     const formData = new FormData();
     formData.append("avatar", selectedImage);
 
-    updateUserAvatar(
+    editUserAvatar(
       Cookies.get("TokenSession"),
       userData,
       formData,
@@ -56,7 +56,7 @@ const UpdateAvatarForm = () => {
   return (
     <>
       <h1>Ajout d'avatar</h1>
-      <form onSubmit={handleUpdateAvatar}>
+      <form onSubmit={handleEditAvatar}>
         <input
           type="file"
           name="avatar"
@@ -88,4 +88,4 @@ const UpdateAvatarForm = () => {
   );
 };
 
-export default UpdateAvatarForm;
+export default UserAvatarEditForm;

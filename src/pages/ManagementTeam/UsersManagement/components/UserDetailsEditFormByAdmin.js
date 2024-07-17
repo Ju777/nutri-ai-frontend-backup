@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CiCircleCheck } from "react-icons/ci";
 import { cleanInput } from "../../../../utils/functions/functionsForFormsInputsManagement";
-import { updateUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
+import { editUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
@@ -22,7 +22,7 @@ const UserDetailsEditFormByAdmin = ({
     setDisplayUpdateUserDetailsErrorPopUp,
   ] = useState(false);
 
-  const [updateUserDetailsErrorMessage, setUpdateUserDetailsErrorMessage] =
+  const [editUserDetailsErrorMessage, setUpdateUserDetailsErrorMessage] =
     useState(null);
 
   const userData = useAtomValue(userDataAtom);
@@ -55,7 +55,7 @@ const UserDetailsEditFormByAdmin = ({
       role: role,
     };
 
-    updateUserDetailsByAdmin(
+    editUserDetailsByAdmin(
       Cookies.get("TokenSession"),
       user.id,
       userToBeUpdatedData,
@@ -132,7 +132,7 @@ const UserDetailsEditFormByAdmin = ({
       {displayUpdateUserDetailsErrorPopUp && (
         <PopUpInfo
           popUpTitle="Erreur à la connexion."
-          popUpText={updateUserDetailsErrorMessage}
+          popUpText={editUserDetailsErrorMessage}
           setDisplayPopUp={setDisplayUpdateUserDetailsErrorPopUp}
         />
       )}

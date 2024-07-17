@@ -33,7 +33,7 @@ export const getUserDataFromToken = async (
 };
 
 // Function that get the connected user information from token
-export const updateUserDetails = async (
+export const editUserDetails = async (
   token,
   userId,
   data,
@@ -71,7 +71,7 @@ export const updateUserDetails = async (
 };
 
 // Function that add / update an avatar for the current user
-export const updateUserAvatar = async (
+export const editUserAvatar = async (
   token,
   user,
   avatar,
