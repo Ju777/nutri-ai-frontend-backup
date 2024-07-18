@@ -41,18 +41,25 @@ const UserDetails = () => {
               <h1>Vos informations</h1>
             </div>
             <div>
-              {/* We use a local storage in development */}
-              {process.env.NODE_ENV === "development" && (
-                <img
-                  src={process.env.REACT_APP_BACKEND_URL + userData.avatar_url}
-                  alt="avatar"
-                />
-              )}
+              <div>
+                {/* We use a local storage in development */}
+                {process.env.NODE_ENV === "development" && (
+                  <img
+                    src={
+                      process.env.REACT_APP_BACKEND_URL + userData.avatar_url
+                    }
+                    alt="avatar"
+                  />
+                )}
 
-              {/* We use a cloud storage in production */}
-              {process.env.NODE_ENV === "production" && (
-                <img src={userData.avatar_url} alt="avatar" />
-              )}
+                {/* We use a cloud storage in production */}
+                {process.env.NODE_ENV === "production" && (
+                  <img src={userData.avatar_url} alt="avatar" />
+                )}
+              </div>
+              <div onClick={() => navigate("/user-details-edition/avatar")}>
+                Changer la photo
+              </div>
             </div>
             <div>
               <div>
