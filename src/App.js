@@ -14,7 +14,7 @@ import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
 import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
 import TestsManagement from "./pages/ManagementTeam/TestsManagement/TestsManagement";
-import UserDetailsEditForm from "./pages/Dashboard/UserDetailsEditForm";
+import UserDetailsEditForm from "./pages/Dashboard/components/UserDetailsEditForm";
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import UserDetails from "./pages/Dashboard/UserDetails";
 

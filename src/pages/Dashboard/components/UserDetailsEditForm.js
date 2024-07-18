@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
-import { cleanInput } from "../../utils/functions/functionsForFormsInputsManagement";
+import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
 import { useNavigate } from "react-router-dom";
-import { editUserDetails } from "../../utils/functions/functionsForUserAccount";
+import { editUserDetails } from "../../../utils/functions/functionsForUserAccount";
 import Cookies from "js-cookie";
 import { useAtomValue } from "jotai";
-import { userDataAtom } from "../../atoms/SessionAtom";
-import PopUpInfo from "../../shared/PopUps/PopUpInfo";
+import { userDataAtom } from "../../../atoms/SessionAtom";
+import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 
 const UserDetailsEditForm = () => {
   const userData = useAtomValue(userDataAtom);
@@ -55,9 +55,7 @@ const UserDetailsEditForm = () => {
           <div className="title-container">
             <h1>Mise à jour de vos informations</h1>
           </div>
-          <div onClick={() => navigate("/user-details-edition/avatar")}>
-            <button>Mise à jour photo</button>
-          </div>
+
           <div>
             <div>
               <label>Prénom</label>
