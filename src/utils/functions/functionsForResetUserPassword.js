@@ -14,9 +14,6 @@ export const sendResetInstructions = (
   })
     .then((response) => {
       if (response.ok) {
-        // alert(
-        //   `Si ${email} fait partie de nos utilisateurs, un lien de réinitialisation du mot de passe lui a été envoyé par mail.`
-        // );
         setDisplayResetInstructionsSentPopUp(true);
         setShowLoader(false);
       } else {

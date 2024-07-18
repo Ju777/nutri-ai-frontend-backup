@@ -65,6 +65,7 @@ const UserDetailsEditForm = () => {
                 type="text"
                 name="firstname"
                 className="text-input"
+                maxLength={50}
                 placeholder={userData.firstname}
               />
             </div>
@@ -79,6 +80,7 @@ const UserDetailsEditForm = () => {
                 type="text"
                 name="lastname"
                 className="text-input"
+                maxLength={50}
                 placeholder={userData.lastname}
               />
             </div>
