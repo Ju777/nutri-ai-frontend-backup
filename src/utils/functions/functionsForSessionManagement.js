@@ -226,6 +226,12 @@ export const signOut = async (
       setLogoutErrorMessage(
         `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
       );
+      Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
+        sameSite: "None",
+        secure: true,
+      });
+      localStorage.removeItem("userData");
+      setUserData(null);
       setDisplayLogoutErrorPopUp(true);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
