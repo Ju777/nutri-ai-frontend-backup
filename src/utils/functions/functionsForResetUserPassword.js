@@ -3,7 +3,7 @@ export const sendResetInstructions = (
   setDisplayResetInstructionsSentPopUp,
   setRequestResetPasswordErrorMessage,
   setDisplayRequestResetPasswordErrorPopUp,
-  setShowLoader
+  setDisplayLoader
 ) => {
   fetch(`${process.env.REACT_APP_BACKEND_URL}/users/password`, {
     method: "POST",
@@ -15,19 +15,20 @@ export const sendResetInstructions = (
     .then((response) => {
       if (response.ok) {
         setDisplayResetInstructionsSentPopUp(true);
-        setShowLoader(false);
       } else {
         setRequestResetPasswordErrorMessage(
           `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
         );
         setDisplayRequestResetPasswordErrorPopUp(true);
-        setShowLoader(false);
       }
 
       // return response.json();
     })
     .catch((error) => {
       console.error("sendResetInstructions -> ERROR:", error.message);
+    })
+    .finally(() => {
+      setDisplayLoader(false);
     });
 };
 
@@ -37,7 +38,7 @@ export const resetPassword = (
   setDisplayPasswordResetSuccessfullPopUp,
   setPasswordResetErrorMessage,
   setDisplayPasswordResetErrorPopUp,
-  setShowLoader
+  setDisplayLoader
 ) => {
   fetch(`${process.env.REACT_APP_BACKEND_URL}/users/password`, {
     method: "PATCH",
@@ -54,17 +55,18 @@ export const resetPassword = (
     .then(async (response) => {
       if (response.ok) {
         setDisplayPasswordResetSuccessfullPopUp(true);
-        setShowLoader(false);
       } else {
         setPasswordResetErrorMessage(
           `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
         );
         setDisplayPasswordResetErrorPopUp(true);
-        setShowLoader(false);
       }
       // return response.json();
     })
     .catch((error) => {
       console.error("resetPassword -> ERROR:", error.message);
+    })
+    .finally(() => {
+      setDisplayLoader(false);
     });
 };

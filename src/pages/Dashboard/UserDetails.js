@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { getUserDataFromToken } from "../../utils/functions/functionsForUserAccount";
 import Cookies from "js-cookie";
-import Loader from "../../shared/Loader/Loader";
+// import Loader from "../../shared/Loader/Loader";
 import { useNavigate } from "react-router-dom";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";

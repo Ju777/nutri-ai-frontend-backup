@@ -7,6 +7,7 @@ import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 import imageCompression from "browser-image-compression";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
+import ModalLoader from "../../../shared/Loader/ModalLoader";
 
 const UserAvatarEditForm = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
@@ -27,6 +28,8 @@ const UserAvatarEditForm = () => {
 
   const [displayFileTypeNotValidPopUp, setDisplayFileTypeNotValidPopUp] =
     useState(false);
+
+  const [displayLoader, setDisplayLoader] = useState(false);
 
   const navigate = useNavigate();
 
@@ -49,7 +52,6 @@ const UserAvatarEditForm = () => {
   };
 
   const compressAndResizeFile = async (file) => {
-
     const options = {
       maxSizeMB: maxFileSize,
       maxWidthOrHeight: 150,
@@ -83,6 +85,8 @@ const UserAvatarEditForm = () => {
   const handleEditAvatar = (e) => {
     e.preventDefault();
 
+    setDisplayLoader(true);
+
     const formData = new FormData();
     formData.append("avatar", selectedImage);
 
@@ -99,43 +103,47 @@ const UserAvatarEditForm = () => {
 
   return (
     <>
-      <div className="form-container">
-        <div className="title-container">
-          <h1>Changer la photo de profil</h1>
-        </div>
-        <form onSubmit={handleEditAvatar}>
-          <input
-            type="file"
-            name="avatar"
-            onChange={handleFileInputChange}
-            accept="image/*"
-            required
-          />
-          <div className="image-preview">
-            {previewSource ? (
-              <img
-                src={previewSource}
-                alt="chosen"
-                style={{ display: "block" }}
-              />
-            ) : (
-              <span>No image selected</span>
-            )}
+      {displayLoader ? (
+        <ModalLoader />
+      ) : (
+        <div className="form-container">
+          <div className="title-container">
+            <h1>Changer la photo de profil</h1>
           </div>
-
-          <div>
-            <button type="submit">
-              <IoIosCheckmarkCircle className="icon-ok-button-container" />
-            </button>
-          </div>
-          <div>
-            <IoIosCloseCircle
-              className="icon-close-button-container"
-              onClick={() => navigate("/user-details")}
+          <form onSubmit={handleEditAvatar}>
+            <input
+              type="file"
+              name="avatar"
+              onChange={handleFileInputChange}
+              accept="image/*"
+              required
             />
-          </div>
-        </form>
-      </div>
+            <div className="image-preview">
+              {previewSource ? (
+                <img
+                  src={previewSource}
+                  alt="chosen"
+                  style={{ display: "block" }}
+                />
+              ) : (
+                <span>No image selected</span>
+              )}
+            </div>
+
+            <div>
+              <button type="submit">
+                <IoIosCheckmarkCircle className="icon-ok-button-container" />
+              </button>
+            </div>
+            <div>
+              <IoIosCloseCircle
+                className="icon-close-button-container"
+                onClick={() => navigate("/user-details")}
+              />
+            </div>
+          </form>
+        </div>
+      )}
 
       {displayUpdateUserAvatarErrorPopUp && (
         <PopUpInfo

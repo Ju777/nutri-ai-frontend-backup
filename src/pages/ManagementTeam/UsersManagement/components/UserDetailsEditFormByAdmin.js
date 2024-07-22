@@ -9,6 +9,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
+import ModalLoader from "../../../../shared/Loader/ModalLoader";
 
 const UserDetailsEditFormByAdmin = ({
   user,
@@ -27,8 +28,12 @@ const UserDetailsEditFormByAdmin = ({
 
   const userData = useAtomValue(userDataAtom);
 
+  const [displayLoader, setDisplayLoader] = useState(false);
+
   const handleEdit = (e) => {
     e.preventDefault();
+
+    setDisplayLoader(true);
 
     let role;
 
@@ -62,72 +67,79 @@ const UserDetailsEditFormByAdmin = ({
       setDisplayUserDetailsEditForm,
       setUsersList,
       setDisplayUpdateUserDetailsErrorPopUp,
-      setUpdateUserDetailsErrorMessage
+      setUpdateUserDetailsErrorMessage,
+      setDisplayLoader
     );
   };
 
   return (
     <>
-      <li key={nanoid()}>
-        <form onSubmit={handleEdit}>
-          <div className="user-details-edition-container">
-            <div>{user.id}</div>
-            <div>{user.email}</div>
-            <div>
-              <input
-                type="text"
-                name="firstname"
-                className="font-black"
-                placeholder={user.firstname}
-              />
-            </div>
-            <div>
-              <input
-                type="text"
-                name="lastname"
-                className="font-black"
-                placeholder={user.lastname}
-              />
-            </div>
+      {displayLoader ? (
+        <ModalLoader />
+      ) : (
+        <>
+          <li key={nanoid()}>
+            <form onSubmit={handleEdit}>
+              <div className="user-details-edition-container">
+                <div>{user.id}</div>
+                <div>{user.email}</div>
+                <div>
+                  <input
+                    type="text"
+                    name="firstname"
+                    className="font-black"
+                    placeholder={user.firstname}
+                  />
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    name="lastname"
+                    className="font-black"
+                    placeholder={user.lastname}
+                  />
+                </div>
 
-            {/* In order to prevent the current admin to disable is own access, here is make not possible for him to edit his own role */}
-            {/* This has to be done by another admin */}
-            {user.id === userData.id ? (
-              <>
-                <div>{user.role}</div>
-              </>
-            ) : (
-              <div>
-                <select
-                  name="role"
-                  id="role"
-                  defaultValue={user.role === "user" ? "user" : "admin"}
-                >
-                  <option value="user">user</option>
-                  <option value="admin">admin</option>
-                </select>
+                {/* In order to prevent the current admin to disable is own access, here is make not possible for him to edit his own role */}
+                {/* This has to be done by another admin */}
+                {user.id === userData.id ? (
+                  <>
+                    <div>{user.role}</div>
+                  </>
+                ) : (
+                  <div>
+                    <select
+                      name="role"
+                      id="role"
+                      defaultValue={user.role === "user" ? "user" : "admin"}
+                    >
+                      <option value="user">user</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </div>
+                )}
+
+                <div>
+                  le{" "}
+                  {new Date(user.created_at).toLocaleString(
+                    "fr-FR",
+                    dateTimeoptions
+                  )}
+                </div>
+                <div>
+                  <IoIosCloseCircleOutline
+                    onClick={() => setDisplayUserDetailsEditForm(false)}
+                    color="red"
+                  />
+                  <button>
+                    <CiCircleCheck type="submit" color="green" />
+                  </button>
+                </div>
               </div>
-            )}
-
-            <div>
-              le{" "}
-              {new Date(user.created_at).toLocaleString(
-                "fr-FR",
-                dateTimeoptions
-              )}
-            </div>
-            <div>
-              <IoIosCloseCircleOutline
-                onClick={() => setDisplayUserDetailsEditForm(false)}
-                color="red"
-              />
-              <button>
-                <CiCircleCheck type="submit" color="green" />
-              </button>
-            </div>
-          </div>
-        </form>
-      </li>
+            </form>
+          </li>
+        </>
+      )}
 
       {displayUpdateUserDetailsErrorPopUp && (
         <PopUpInfo
