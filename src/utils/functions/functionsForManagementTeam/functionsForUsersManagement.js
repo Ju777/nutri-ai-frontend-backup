@@ -3,7 +3,8 @@ export const listAllUsers = async (
   token,
   setUsersList,
   setLoadingErrorMessage,
-  setDisplayLoadingDataErrorPopUp
+  setDisplayLoadingDataErrorPopUp,
+  setDisplayLoader
 ) => {
   try {
     const response = await fetch(
@@ -29,6 +30,8 @@ export const listAllUsers = async (
     setUsersList(data);
   } catch (error) {
     console.error("Error getting user informations:", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
 
@@ -40,7 +43,8 @@ export const editUserDetailsByAdmin = async (
   setDisplayUserDetailsEditForm,
   setUsersList,
   setDisplayUpdateUserDetailsErrorPopUp,
-  setUpdateUserDetailsErrorMessage
+  setUpdateUserDetailsErrorMessage,
+  setDisplayLoader
 ) => {
   try {
     const response = await fetch(
@@ -68,6 +72,8 @@ export const editUserDetailsByAdmin = async (
     setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
   } catch (error) {
     console.error("Error updating user informations:", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
 

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { confirmAccount } from "../../../utils/functions/functionsForSessionManagement";
-import Loader from "../../../shared/Loader/Loader";
+// import Loader from "../../../shared/Loader/Loader";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
+import ModalLoader from "../../../shared/Loader/ModalLoader";
 
 const ConfirmRegistration = () => {
   const token = useParams().token;
@@ -14,29 +15,30 @@ const ConfirmRegistration = () => {
   const [confirmationErrorMessage, setConfirmationErrorMessage] =
     useState(null);
 
-  const [showLoader, setShowLoader] = useState(false);
+  // const [showLoader, setShowLoader] = useState(false);
+  const [displayLoader, setDisplayLoader] = useState(false);
 
   const navigate = useNavigate();
 
   return (
     <>
+      {displayLoader && <ModalLoader />}
       <h1>Activation de votre compte</h1>
 
       <div
-        onClick={() =>
+        onClick={() => {
+          setDisplayLoader(true);
           confirmAccount(
             token,
             setConfirmationResult,
             setDisplayConfirmationResult,
             setConfirmationErrorMessage,
-            setShowLoader
-          )
-        }
+            setDisplayLoader
+          );
+        }}
       >
         <button>Je valide !</button>
       </div>
-
-      {showLoader && <Loader />}
 
       {confirmationResult &&
         confirmationResult === "confirmed" &&

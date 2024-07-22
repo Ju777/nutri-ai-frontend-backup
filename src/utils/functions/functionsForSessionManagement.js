@@ -6,7 +6,7 @@ export const signUp = async (
   password,
   setSignUpErrorMessage,
   setDisplaySignUpErrorPopUp,
-  setShowLoader,
+  setDisplayLoader,
   setDisplayValidateYourRegistrationPopUp
 ) => {
   try {
@@ -19,26 +19,25 @@ export const signUp = async (
     });
 
     const data = await response.json();
-
+    console.log(data);
     if (!response.ok) {
-      data.errors[0] === "Email has already been taken"
-        ? setSignUpErrorMessage(
-            `Une erreur est survenue : ${response.status} ${response.statusText}. Cette adresse email ne peut être utilisée pour s'inscrire.`
-          )
-        : setSignUpErrorMessage(
-            `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
-          );
+      setSignUpErrorMessage(
+        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+      );
+
       setDisplaySignUpErrorPopUp(true);
-      setShowLoader(false);
+
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
     // Process actions consecutively to sign up
     console.log("Account created successfully, but not confirmed yet:", data);
-    setShowLoader(false);
+
     setDisplayValidateYourRegistrationPopUp(true);
   } catch (error) {
     console.error("Error creating account:", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
 
@@ -49,7 +48,7 @@ export const resendConfirmationEmail = async (
   setDisplayEmailSentPopUp,
   setEmailSentErrorMessage,
   setDisplayEmailSentErrorPopUp,
-  setShowLoader
+  setDisplayLoader
 ) => {
   console.log("resendConfirmationmail envoyé sur ", email);
 
@@ -81,14 +80,14 @@ export const resendConfirmationEmail = async (
           );
 
       setDisplayEmailSentErrorPopUp(true);
-      setShowLoader(false);
 
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     setDisplayEmailSentPopUp(true);
-    setShowLoader(false);
   } catch (error) {
     console.error("Erreur lors de la confirmation du compte", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
 
@@ -98,7 +97,7 @@ export const confirmAccount = async (
   setConfirmationResult,
   setDisplayConfirmationResult,
   setConfirmationErrorMessage,
-  setShowLoader
+  setDisplayLoader
 ) => {
   // setShowLoader(true);
 
@@ -112,7 +111,6 @@ export const confirmAccount = async (
       console.log("Compte confirmé avec succès");
       setConfirmationResult("confirmed");
       setDisplayConfirmationResult(true);
-      setShowLoader(false);
     } else {
       // Gérer les erreurs
       console.error("Erreur lors de la confirmation du compte");
@@ -121,10 +119,11 @@ export const confirmAccount = async (
       );
       setConfirmationResult("not confirmed");
       setDisplayConfirmationResult(true);
-      setShowLoader(false);
     }
   } catch (error) {
     console.error("Erreur lors de la confirmation du compte", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
 
@@ -135,7 +134,7 @@ export const signIn = async (
   setIsUserConnected,
   setSignInErrorMessage,
   setDisplaySignInErrorPopUp,
-  setShowLoader,
+  setDisplayLoader,
   navigate
 ) => {
   try {
@@ -163,7 +162,7 @@ export const signIn = async (
           );
 
       setDisplaySignInErrorPopUp(true);
-      setShowLoader(false);
+      // setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
@@ -187,12 +186,14 @@ export const signIn = async (
     // Process actions consecutively to sign up
     console.log("Logged in successfully:", data);
     setIsUserConnected(true);
-    setShowLoader(false);
+    // setShowLoader(false);
     navigate("/user-details");
     // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
     // Handle errors (e.g., display error messages to the user)
+  } finally {
+    setDisplayLoader(false);
   }
 };
 
@@ -203,6 +204,7 @@ export const signOut = async (
   setDisplayLogoutErrorPopUp,
   setIsUserConnected,
   setUserData,
+  setDisplayLoader,
   navigate
 ) => {
   try {
@@ -249,6 +251,7 @@ export const signOut = async (
     setUserData(null);
     setIsUserConnected(false);
     navigate("/login");
+    setDisplayLoader(false);
   }
 };
 

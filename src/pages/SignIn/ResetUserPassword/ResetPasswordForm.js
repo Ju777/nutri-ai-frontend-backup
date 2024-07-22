@@ -9,8 +9,9 @@ import {
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { useNavigate, useParams } from "react-router-dom";
 import { resetPassword } from "../../../utils/functions/functionsForResetUserPassword";
-import Loader from "../../../shared/Loader/Loader";
+// import Loader from "../../../shared/Loader/Loader";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
+import ModalLoader from "../../../shared/Loader/ModalLoader";
 
 const ResetPasswordForm = () => {
   const token = useParams().token;
@@ -18,7 +19,7 @@ const ResetPasswordForm = () => {
   const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
     useState(false);
 
-  const [showLoader, setShowLoader] = useState(false);
+  // const [showLoader, setShowLoader] = useState(false);
 
   const [
     displayPasswordsAreDifferentPopUp,
@@ -41,6 +42,8 @@ const ResetPasswordForm = () => {
 
   const navigate = useNavigate();
 
+  const [display, setDisplayLoader] = useState(false);
+
   useEffect(() => {
     setCaptcha(generateCaptcha());
   }, []);
@@ -48,15 +51,18 @@ const ResetPasswordForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    setDisplayLoader(true);
+
     const password = cleanInput(e.target.password.value);
     const confirmedPassword = cleanInput(e.target.confirmed.value);
     const captchaFromInput = cleanInput(e.target.captcha.value);
 
-    setShowLoader(true);
+    // setShowLoader(true);
 
     if (!doPasswordsMatch(password, confirmedPassword)) {
       setDisplayPasswordsAreDifferentPopUp(true);
-      setShowLoader(false);
+      // setShowLoader(false);
+      setDisplayLoader(false);
     }
 
     if (
@@ -64,12 +70,14 @@ const ResetPasswordForm = () => {
       !isPasswordSecure(password)
     ) {
       setDisplayIsPasswordSecurePopUp(true);
-      setShowLoader(false);
+      // setShowLoader(false);
+      setDisplayLoader(false);
     }
 
     if (!isCaptchaValid(captchaFromInput, captcha)) {
       setDisplayCaptchaErrorPopUp(true);
-      setShowLoader(false);
+      // setShowLoader(false);
+      setDisplayLoader(false);
     }
 
     if (
@@ -83,72 +91,78 @@ const ResetPasswordForm = () => {
         setDisplayPasswordResetSuccessfullPopUp,
         setPasswordResetErrorMessage,
         setDisplayPasswordResetErrorPopUp,
-        setShowLoader
+        setDisplayLoader
       );
     }
   };
 
   return (
     <>
-      <div className="form-container">
-        <form onSubmit={handleSubmit}>
-          <div className="title-container">
-            <h1>NOUVEAU MOT DE PASSE</h1>
-            {/* <h2>Vous recevrez les instructions par email.</h2> */}
-          </div>
-          <div>
-            <div>
-              <label>nouveau mot de passe</label>
-            </div>
-            <div>
-              <input
-                type="password"
-                name="password"
-                className="text-input"
-                required
-              />
-            </div>
-          </div>
+      {display ? (
+        <ModalLoader />
+      ) : (
+        <>
+          <div className="form-container">
+            <form onSubmit={handleSubmit}>
+              <div className="title-container">
+                <h1>NOUVEAU MOT DE PASSE</h1>
+                {/* <h2>Vous recevrez les instructions par email.</h2> */}
+              </div>
+              <div>
+                <div>
+                  <label>nouveau mot de passe</label>
+                </div>
+                <div>
+                  <input
+                    type="password"
+                    name="password"
+                    className="text-input"
+                    required
+                  />
+                </div>
+              </div>
 
-          <div>
-            <div>
-              <label>confirmer le mot de passe</label>
-            </div>
-            <div>
-              <input
-                type="password"
-                name="confirmed"
-                className="text-input"
-                required
-              />
-            </div>
-          </div>
+              <div>
+                <div>
+                  <label>confirmer le mot de passe</label>
+                </div>
+                <div>
+                  <input
+                    type="password"
+                    name="confirmed"
+                    className="text-input"
+                    required
+                  />
+                </div>
+              </div>
 
-          <div>
-            <div>
-              <label>CAPTCHA / {captcha}</label>
-            </div>
-            <div>
-              <input
-                type="text"
-                name="captcha"
-                className="text-input"
-                required
-              />
-            </div>
+              <div>
+                <div>
+                  <label>CAPTCHA / {captcha}</label>
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    name="captcha"
+                    className="text-input"
+                    required
+                  />
+                </div>
+              </div>
+{/* 
+              {showLoader ? (
+                <Loader />
+              ) : ( */}
+                <div>
+                  <button type="submit">
+                    <IoIosCheckmarkCircle className="icon-ok-button-container" />
+                  </button>
+                </div>
+              {/* )} */}
+            </form>
           </div>
-
-          {showLoader ? (
-            <Loader />
-          ) : (
-            <div>
-              <button type="submit">
-                <IoIosCheckmarkCircle className="icon-ok-button-container" />
-              </button>
-            </div>
-          )}
-        </form>
-      </div>
+        </>
+      )}
 
       {displayPasswordsAreDifferentPopUp && (
         <PopUpInfo

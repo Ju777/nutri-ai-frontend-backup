@@ -17,7 +17,7 @@ import { FaArrowCircleUp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
 
-const UserDetails = ({ user }) => {
+const UserDetails = ({ user, setDisplayLoader }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
     useState(false);
 
@@ -103,14 +103,15 @@ const UserDetails = ({ user }) => {
                       />
                     ) : (
                       <FaArrowCircleUp
-                        onClick={() =>
+                        onClick={() => {
                           resendConfirmationEmail(
                             user.email,
                             setDisplayEmailSentPopUp,
                             setEmailSentErrorMessage,
-                            setDisplayEmailSentErrorPopUp
-                          )
-                        }
+                            setDisplayEmailSentErrorPopUp,
+                            setDisplayLoader
+                          );
+                        }}
                       />
                     )}
 
