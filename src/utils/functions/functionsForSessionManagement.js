@@ -226,13 +226,9 @@ export const signOut = async (
       setLogoutErrorMessage(
         `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
       );
-      Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
-        sameSite: "None",
-        secure: true,
-      });
-      localStorage.removeItem("userData");
-      setUserData(null);
+
       setDisplayLogoutErrorPopUp(true);
+
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
@@ -240,20 +236,19 @@ export const signOut = async (
     const data = await response.json();
     console.log("Signed out successfull", data);
 
-    // Remove the session token from cookies and use data from local storage
+    setDisplayLogoutSuccessfullPopUp(true);
+  } catch (error) {
+    console.error("Error signing out:", error);
+  } finally {
+    // Remove all session datas
     Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
       sameSite: "None",
       secure: true,
     });
     localStorage.removeItem("userData");
     setUserData(null);
-
-    // Update the state to reflect the user is signed out
     setIsUserConnected(false);
-    setDisplayLogoutSuccessfullPopUp(true);
     navigate("/login");
-  } catch (error) {
-    console.error("Error signing out:", error);
   }
 };
 

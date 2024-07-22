@@ -6,6 +6,7 @@ import { useAtom } from "jotai";
 import { signOut } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
 import PopUpInfo from "../PopUps/PopUpInfo";
+import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
 
 const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
@@ -19,6 +20,22 @@ const GlobalNavbar = () => {
   const [logoutErrorMessage, setLogoutErrorMessage] = useState(null);
 
   const [userData, setUserData] = useAtom(userDataAtom);
+
+  const [displaySignOutConfirmationPopUp, setDisplaySignOutConfirmationPopUp] =
+    useState(false);
+
+  const handleSignOut = () => {
+    console.log("lkjlkjlkj");
+    setDisplaySignOutConfirmationPopUp(false);
+    signOut(
+      setDisplayLogoutSuccessfullPopUp,
+      setLogoutErrorMessage,
+      setDisplayLogoutErrorPopUp,
+      setIsUserConnected,
+      setUserData,
+      navigate
+    );
+  };
 
   return (
     <>
@@ -36,19 +53,9 @@ const GlobalNavbar = () => {
           {isUserConnected ? (
             <>
               <div
-                onClick={() =>
-                  signOut(
-                    setDisplayLogoutSuccessfullPopUp,
-                    setLogoutErrorMessage,
-                    setDisplayLogoutErrorPopUp,
-                    setIsUserConnected,
-                    setUserData,
-                    navigate
-                  )
-                }
+                onClick={() => setDisplaySignOutConfirmationPopUp(true)}
                 className="navbar-menu-container"
               >
-                {/* <IoMdLogOut className="icon-logout-button-container" /> */}
                 Déconnexion
               </div>
 
@@ -117,6 +124,28 @@ const GlobalNavbar = () => {
           popUpText={logoutErrorMessage}
           setDisplayPopUp={setDisplayLogoutErrorPopUp}
         />
+      )}
+
+      {displaySignOutConfirmationPopUp && (
+        <>
+          <div id="pop-up-modal-container">
+            <div id="pop-up-container">
+              <div id="pop-up-title-container">Vous allez être déconnecté</div>
+              <div id="pop-up-text-container">Poursuivre ?</div>
+
+              <div
+                onClick={() => {
+                  handleSignOut();
+                }}
+              >
+                <IoIosCheckmarkCircle className="icon-ok-button-container" />
+              </div>
+              <div onClick={() => setDisplaySignOutConfirmationPopUp(false)}>
+                <IoIosCloseCircle className="icon-close-button-container" />
+              </div>
+            </div>
+          </div>
+        </>
       )}
     </>
   );
