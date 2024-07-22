@@ -91,11 +91,8 @@ const UserDetailsEditForm = () => {
               <IoIosCheckmarkCircle className="icon-ok-button-container" />
             </button>
           </div>
-          <div>
-            <IoIosCloseCircle
-              className="icon-close-button-container"
-              onClick={() => navigate("/user-details")}
-            />
+          <div onClick={() => navigate("/user-details")}>
+            <IoIosCloseCircle className="icon-close-button-container" />
           </div>
         </form>
       </div>
