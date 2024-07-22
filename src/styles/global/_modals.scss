@@ -1,0 +1,26 @@
+#modal-loader-container {
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(248, 0, 0, 0.7);
+  }
+  
+  #loader-container {
+    // border: 1px solid red;
+    background-color: $white-full-opacity;
+    width: fit-content;
+    max-width: 40vw;
+    height: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10vh;
+    padding: 30px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }

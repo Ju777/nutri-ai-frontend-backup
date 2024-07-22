@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
+import ModalLoader from "../../shared/Loader/ModalLoader";
 
 const UserDetails = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
@@ -91,7 +92,8 @@ const UserDetails = () => {
         </>
       ) : (
         <>
-          <Loader />
+          {/* <Loader /> */}
+          <ModalLoader />
         </>
       )}
 
