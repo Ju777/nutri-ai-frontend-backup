@@ -69,13 +69,6 @@ const CookiesPolicy = () => {
         Veuillez noter que la suppression ou le blocage des cookies peut
         affecter votre expérience utilisateur et certaines parties de notre site
         peuvent ne plus être entièrement fonctionnelles.
-      </p>
-      <p className="font-weight-bold">Gestion des cookies</p>
-      <p>
-        Vous pouvez contrôler et gérer les cookies de différentes manières.
-        Veuillez noter que la suppression ou le blocage des cookies peut
-        affecter votre expérience utilisateur et certaines parties de notre site
-        peuvent ne plus être entièrement fonctionnelles.
         <ul>
           <li>
             Paramètres du navigateur : La plupart des navigateurs vous
