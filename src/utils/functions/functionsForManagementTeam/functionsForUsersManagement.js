@@ -84,7 +84,8 @@ export const unconfirmUserAccount = async (
   setUsersList,
   setDisplayUnconfirmUserWarningPopUp,
   setDisplayUnconfirmUserErrorPopUp,
-  setUnconfirmUserErrorMessage
+  setUnconfirmUserErrorMessage,
+  setDisplayLoader
 ) => {
   // alert("Fonction à réaliser");
 
@@ -114,9 +115,10 @@ export const unconfirmUserAccount = async (
     setUsersList(data.users_list);
   } catch (error) {
     console.error("Error unconfirming user account :", error);
+  } finally {
+    setDisplayUnconfirmUserWarningPopUp(false);
+    setDisplayLoader(false);
   }
-
-  setDisplayUnconfirmUserWarningPopUp(false);
 };
 
 // Function that delete a user in databse
@@ -126,7 +128,8 @@ export const deleteUser = async (
   setUsersList,
   setDisplayDeleteUserWarningPopUp,
   setDeleteResultErrorMessage,
-  setDisplayDeleteResultErrorPopUp
+  setDisplayDeleteResultErrorPopUp,
+  setDisplayLoader
 ) => {
   // console.log(userToBeDeleted)
   try {
@@ -161,5 +164,7 @@ export const deleteUser = async (
     setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
   } catch (error) {
     console.error("Error deleting user informations:", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
