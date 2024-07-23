@@ -30,38 +30,35 @@ const UsersManagement = () => {
 
   return (
     <>
-      {displayLoader ? (
-        <ModalLoader />
-      ) : (
-        <>
-          {" "}
-          <div className="page-title-container">
-            <h1>Gestion des utilisateurs</h1>
-          </div>
-          <div className="user-details-container">
-            <div>N°</div>
-            <div>État</div>
-            <div>Email</div>
-            <div>Prénom</div>
-            <div>Nom</div>
-            <div>Rôle</div>
-            <div>Inscription </div>
-            <div></div>
-          </div>
-          <ul>
-            {usersList &&
-              usersList.map((user) => (
-                <>
-                  <UserDetails
-                    user={user}
-                    key={nanoid()}
-                    // setDisplayLoader={setDisplayLoader}
-                  />
-                </>
-              ))}
-          </ul>
-        </>
-      )}
+      {displayLoader && <ModalLoader />}
+      
+      <>
+        <div className="page-title-container">
+          <h1>Gestion des utilisateurs</h1>
+        </div>
+        <div className="user-details-container">
+          <div>N°</div>
+          <div>État</div>
+          <div>Email</div>
+          <div>Prénom</div>
+          <div>Nom</div>
+          <div>Rôle</div>
+          <div>Inscription </div>
+          <div></div>
+        </div>
+        <ul>
+          {usersList &&
+            usersList.map((user) => (
+              <>
+                <UserDetails
+                  user={user}
+                  key={nanoid()}
+                  // setDisplayLoader={setDisplayLoader}
+                />
+              </>
+            ))}
+        </ul>
+      </>
 
       {displayLoadingDataErrorPopUp && (
         <PopUpInfo

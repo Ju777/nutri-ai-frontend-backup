@@ -6,11 +6,12 @@ const ModalLoader = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
     <>
       <div id="modal-loader-container">
         <div id="loader-container">
+          <div id="loader-text">Un instant ...</div>
           <ClipLoader
             color={"#FFFFFF"}
             loading={true}
             // cssOverride={override}
-            size={35}
+            size={75}
             aria-label="Loading Spinner"
             data-testid="loader"
           />

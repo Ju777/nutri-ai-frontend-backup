@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { getUserDataFromToken } from "../../utils/functions/functionsForUserAccount";
 import Cookies from "js-cookie";
-// import Loader from "../../shared/Loader/Loader";
 import { useNavigate } from "react-router-dom";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
@@ -20,22 +19,27 @@ const UserDetails = () => {
     setDisplayGetUserDataFromTokenErrorPopUp,
   ] = useState(false);
 
+  const [displayLoader, setDisplayLoader] = useState(false);
+
   const navigate = useNavigate();
 
   useEffect(() => {
     console.log("Rendu userDetails : ");
-
+    setDisplayLoader(true);
     getUserDataFromToken(
       Cookies.get("TokenSession"),
       setUserData,
       setGetUserDataFromTokenErrorMessage,
-      setDisplayGetUserDataFromTokenErrorPopUp
+      setDisplayGetUserDataFromTokenErrorPopUp,
+      setDisplayLoader
     );
   }, [setUserData]);
 
   return (
     <>
-      {userData ? (
+      {displayLoader && <ModalLoader />}
+
+      {userData && (
         <>
           <div className="form-container">
             <div className="title-container">
@@ -43,7 +47,7 @@ const UserDetails = () => {
             </div>
             <div>
               <div>
-                {/* We use a local storage in development */}
+                {/* Use a local storage in development */}
                 {process.env.NODE_ENV === "development" && (
                   <img
                     src={
@@ -53,7 +57,7 @@ const UserDetails = () => {
                   />
                 )}
 
-                {/* We use a cloud storage in production */}
+                {/* Use a cloud storage in production */}
                 {process.env.NODE_ENV === "production" && (
                   <img src={userData.avatar_url} alt="avatar" />
                 )}
@@ -89,11 +93,6 @@ const UserDetails = () => {
               </button>
             </div>
           </div>
-        </>
-      ) : (
-        <>
-          {/* <Loader /> */}
-          <ModalLoader />
         </>
       )}
 

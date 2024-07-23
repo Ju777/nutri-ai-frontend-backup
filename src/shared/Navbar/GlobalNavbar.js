@@ -43,76 +43,74 @@ const GlobalNavbar = () => {
 
   return (
     <>
-      {displayLoader ? (
-        <ModalLoader />
-      ) : (
-        <nav>
-          <div id="navbar">
-            <div id="logo-container">
-              <img
-                src={logo}
-                alt="logo du site"
-                id="navbar-logo"
-                onClick={() => navigate("/")}
-              ></img>
-            </div>
+      {displayLoader && <ModalLoader />}
 
-            {isUserConnected ? (
-              <>
-                <div
-                  onClick={() => setDisplaySignOutConfirmationPopUp(true)}
-                  className="navbar-menu-container"
-                >
-                  Déconnexion
-                </div>
-
-                <div
-                  className="navbar-menu-container"
-                  onClick={() => navigate("/user-details")}
-                >
-                  {userData && userData.email}
-                </div>
-              </>
-            ) : (
-              <>
-                <div
-                  onClick={() => navigate("/sign-up")}
-                  className="navbar-menu-container"
-                >
-                  Inscription
-                </div>
-                <div
-                  onClick={() => navigate("/login")}
-                  className="navbar-menu-container"
-                >
-                  {" "}
-                  Connexion
-                </div>
-              </>
-            )}
-
-            {userData && userData.role === "admin" && (
-              <>
-                <div
-                  onClick={() => navigate("/management-team")}
-                  className="navbar-menu-container"
-                >
-                  {" "}
-                  Admin
-                </div>
-              </>
-            )}
-
-            <div
-              onClick={() => navigate("/contact")}
-              className="navbar-menu-container"
-            >
-              {/* <MdOutlineMail className="icon-contact-button-container" /> */}
-              Contact
-            </div>
+      <nav>
+        <div id="navbar">
+          <div id="logo-container">
+            <img
+              src={logo}
+              alt="logo du site"
+              id="navbar-logo"
+              onClick={() => navigate("/")}
+            ></img>
           </div>
-        </nav>
-      )}
+
+          {isUserConnected ? (
+            <>
+              <div
+                onClick={() => setDisplaySignOutConfirmationPopUp(true)}
+                className="navbar-menu-container"
+              >
+                Déconnexion
+              </div>
+
+              <div
+                className="navbar-menu-container"
+                onClick={() => navigate("/user-details")}
+              >
+                {userData && userData.email}
+              </div>
+            </>
+          ) : (
+            <>
+              <div
+                onClick={() => navigate("/sign-up")}
+                className="navbar-menu-container"
+              >
+                Inscription
+              </div>
+              <div
+                onClick={() => navigate("/login")}
+                className="navbar-menu-container"
+              >
+                {" "}
+                Connexion
+              </div>
+            </>
+          )}
+
+          {userData && userData.role === "admin" && (
+            <>
+              <div
+                onClick={() => navigate("/management-team")}
+                className="navbar-menu-container"
+              >
+                {" "}
+                Admin
+              </div>
+            </>
+          )}
+
+          <div
+            onClick={() => navigate("/contact")}
+            className="navbar-menu-container"
+          >
+            {/* <MdOutlineMail className="icon-contact-button-container" /> */}
+            Contact
+          </div>
+        </div>
+      </nav>
 
       {displaySignUpForm && (
         <SignUpForm setDisplaySignUpForm={setDisplaySignUpForm} />

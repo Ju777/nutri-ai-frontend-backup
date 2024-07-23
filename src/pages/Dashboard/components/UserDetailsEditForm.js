@@ -54,56 +54,54 @@ const UserDetailsEditForm = () => {
 
   return (
     <>
-      {displayLoader ? (
-        <ModalLoader />
-      ) : (
-        <div className="form-container">
-          <form onSubmit={handleUpdate}>
-            <div className="title-container">
-              <h1>Mise à jour de vos informations</h1>
-            </div>
+      {displayLoader && <ModalLoader />}
 
-            <div>
-              <div>
-                <label>Prénom</label>
-              </div>
-              <div>
-                <input
-                  type="text"
-                  name="firstname"
-                  className="text-input"
-                  maxLength={50}
-                  placeholder={userData.firstname}
-                />
-              </div>
-            </div>
+      <div className="form-container">
+        <form onSubmit={handleUpdate}>
+          <div className="title-container">
+            <h1>Mise à jour de vos informations</h1>
+          </div>
 
+          <div>
             <div>
-              <div>
-                <label>Nom</label>
-              </div>
-              <div>
-                <input
-                  type="text"
-                  name="lastname"
-                  className="text-input"
-                  maxLength={50}
-                  placeholder={userData.lastname}
-                />
-              </div>
+              <label>Prénom</label>
             </div>
+            <div>
+              <input
+                type="text"
+                name="firstname"
+                className="text-input"
+                maxLength={50}
+                placeholder={userData.firstname}
+              />
+            </div>
+          </div>
 
+          <div>
             <div>
-              <button type="submit">
-                <IoIosCheckmarkCircle className="icon-ok-button-container" />
-              </button>
+              <label>Nom</label>
             </div>
-            <div onClick={() => navigate("/user-details")}>
-              <IoIosCloseCircle className="icon-close-button-container" />
+            <div>
+              <input
+                type="text"
+                name="lastname"
+                className="text-input"
+                maxLength={50}
+                placeholder={userData.lastname}
+              />
             </div>
-          </form>
-        </div>
-      )}
+          </div>
+
+          <div>
+            <button type="submit">
+              <IoIosCheckmarkCircle className="icon-ok-button-container" />
+            </button>
+          </div>
+          <div onClick={() => navigate("/user-details")}>
+            <IoIosCloseCircle className="icon-close-button-container" />
+          </div>
+        </form>
+      </div>
 
       {displayUpdateUserDataErrorPopUp && (
         <PopUpInfo

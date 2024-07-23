@@ -6,7 +6,6 @@ import {
   isCaptchaValid,
 } from "../../../utils/functions/functionsForFormsInputsManagement";
 import { sendResetInstructions } from "../../../utils/functions/functionsForResetUserPassword";
-// import Loader from "../../../shared/Loader/Loader";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 import ModalLoader from "../../../shared/Loader/ModalLoader";
@@ -31,7 +30,6 @@ const SendResetPasswordInstructions = () => {
     setRequestResetPasswordErrorMessage,
   ] = useState();
 
-  // const [showLoader, setShowLoader] = useState(false);
   const [displayLoader, setDisplayLoader] = useState(false);
 
   const navigate = useNavigate();
@@ -65,57 +63,49 @@ const SendResetPasswordInstructions = () => {
 
   return (
     <>
-      {displayLoader ? (
-        <ModalLoader />
-      ) : (
-        <>
-          <div className="form-container">
-            <form onSubmit={handleSubmit}>
-              <div className="title-container">
-                <h1>RÉINITIALISATION DE MOT DE PASSE</h1>
-                <h2>Vous recevrez les instructions par email.</h2>
-              </div>
-              <div>
-                <div>
-                  <label>votre email</label>
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    name="email"
-                    className="text-input"
-                    required
-                  />
-                </div>
-              </div>
+      {displayLoader && <ModalLoader />}
 
-              <div>
-                <div>
-                  <label>CAPTCHA / {captcha}</label>
-                </div>
-                <div>
-                  <input
-                    type="text"
-                    name="captcha"
-                    className="text-input"
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* {showLoader ? (
-                <Loader />
-              ) : ( */}
-              <div>
-                <button type="submit">
-                  <IoIosCheckmarkCircle className="icon-ok-button-container" />
-                </button>
-              </div>
-              {/* )} */}
-            </form>
+      <div className="form-container">
+        <form onSubmit={handleSubmit}>
+          <div className="title-container">
+            <h1>RÉINITIALISATION DE MOT DE PASSE</h1>
+            <h2>Vous recevrez les instructions par email.</h2>
           </div>
-        </>
-      )}
+          <div>
+            <div>
+              <label>votre email</label>
+            </div>
+            <div>
+              <input
+                type="email"
+                name="email"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <div>
+              <label>CAPTCHA / {captcha}</label>
+            </div>
+            <div>
+              <input
+                type="text"
+                name="captcha"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <button type="submit">
+              <IoIosCheckmarkCircle className="icon-ok-button-container" />
+            </button>
+          </div>
+        </form>
+      </div>
 
       {displayCaptchaErrorPopUp && (
         <PopUpInfo
