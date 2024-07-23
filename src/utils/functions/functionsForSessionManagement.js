@@ -71,11 +71,12 @@ export const resendConfirmationEmail = async (
     console.log(data);
 
     if (!response.ok) {
-      data.error === "User is already confirmed."
-        ? setEmailSentErrorMessage(
-            `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
-          )
-        : setEmailSentErrorMessage(
+      // data.error === "User is already confirmed."
+      //   ? setEmailSentErrorMessage(
+      //       `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
+      //     )
+      //   : 
+        setEmailSentErrorMessage(
             `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
           );
 
@@ -84,6 +85,7 @@ export const resendConfirmationEmail = async (
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     setDisplayEmailSentPopUp(true);
+    
   } catch (error) {
     console.error("Erreur lors de la confirmation du compte", error);
   } finally {

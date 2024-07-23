@@ -13,7 +13,7 @@ import ModalLoader from "../../../../shared/Loader/ModalLoader";
 
 const UserDetailsEditFormByAdmin = ({
   user,
-  dateTimeoptions,
+  dateTimeOptions,
   setDisplayUserDetailsEditForm,
 }) => {
   const setUsersList = useSetAtom(usersListAtom);
@@ -123,7 +123,7 @@ const UserDetailsEditFormByAdmin = ({
                   le{" "}
                   {new Date(user.created_at).toLocaleString(
                     "fr-FR",
-                    dateTimeoptions
+                    dateTimeOptions
                   )}
                 </div>
                 <div>

@@ -16,8 +16,9 @@ import { CiNoWaitingSign } from "react-icons/ci";
 import { FaArrowCircleUp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
+import ModalLoader from "../../../../shared/Loader/ModalLoader";
 
-const UserDetails = ({ user, setDisplayLoader }) => {
+const UserDetails = ({ user }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
     useState(false);
 
@@ -48,9 +49,11 @@ const UserDetails = ({ user, setDisplayLoader }) => {
   const [unconfirmUserErrorMessage, setUnconfirmUserErrorMessage] =
     useState(false);
 
+  const [displayLoader, setDisplayLoader] = useState(false);
+
   const navigate = useNavigate();
 
-  const dateTimeoptions = {
+  const dateTimeOptions = {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -62,11 +65,13 @@ const UserDetails = ({ user, setDisplayLoader }) => {
 
   return (
     <>
+      {displayLoader && <ModalLoader />}
+
       {displayUserDetailsEditForm ? (
         <>
           <UserDetailsEditFormByAdmin
             user={user}
-            dateTimeoptions={dateTimeoptions}
+            dateTimeOptions={dateTimeOptions}
             setDisplayUserDetailsEditForm={setDisplayUserDetailsEditForm}
           />
         </>
@@ -84,7 +89,7 @@ const UserDetails = ({ user, setDisplayLoader }) => {
                 le{" "}
                 {new Date(user.created_at).toLocaleString(
                   "fr-FR",
-                  dateTimeoptions
+                  dateTimeOptions
                 )}
               </div>
               <div>
@@ -104,6 +109,7 @@ const UserDetails = ({ user, setDisplayLoader }) => {
                     ) : (
                       <FaArrowCircleUp
                         onClick={() => {
+                          setDisplayLoader(true);
                           resendConfirmationEmail(
                             user.email,
                             setDisplayEmailSentPopUp,
@@ -123,131 +129,134 @@ const UserDetails = ({ user, setDisplayLoader }) => {
               </div>
             </div>
           </li>
-
-          {displayUnconfirmUserWarningPopUp && (
-            <div id="pop-up-modal-container">
-              <div id="pop-up-container">
-                <div id="pop-up-title-container">Attention</div>
-                <div id="pop-up-text-container">
-                  Pour réactiver ce compte ultérieurement, vous devrez renvoyer
-                  l'email de confirmation de compte. Poursuivre ?
-                </div>
-
-                <div>
-                  <button
-                    onClick={() => {
-                      unconfirmUserAccount(
-                        Cookies.get("TokenSession"),
-                        user,
-                        setUsersList,
-                        setDisplayUnconfirmUserWarningPopUp,
-                        setDisplayUnconfirmUserErrorPopUp,
-                        setUnconfirmUserErrorMessage
-                      );
-                    }}
-                    className="font-dark-blue1 background-color-red"
-                  >
-                    OUI
-                  </button>
-                  <button
-                    onClick={() => {
-                      setDisplayUnconfirmUserWarningPopUp(false);
-                    }}
-                    className="font-dark-blue1 background-color-red"
-                  >
-                    NON
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {displayDeleteUserWarningPopUp && (
-            <div id="pop-up-modal-container">
-              <div id="pop-up-container">
-                <div id="pop-up-title-container">Attention</div>
-                <div id="pop-up-text-container">
-                  Cette suppression est irréversible. Supprimer quand même ?
-                </div>
-
-                <div>
-                  <button
-                    onClick={() => {
-                      deleteUser(
-                        Cookies.get("TokenSession"),
-                        user,
-                        setUsersList,
-                        setDisplayDeleteUserWarningPopUp,
-                        setDeleteResultErrorMessage,
-                        setDisplayDeleteResultErrorPopUp
-                      );
-                    }}
-                    className="font-dark-blue1 background-color-red"
-                  >
-                    OUI
-                  </button>
-                  <button
-                    onClick={() => {
-                      setDisplayDeleteUserWarningPopUp(false);
-                    }}
-                    className="font-dark-blue1 background-color-red"
-                  >
-                    NON
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {displayEmailSentPopUp && (
-            <div id="pop-up-modal-container">
-              <div id="pop-up-container">
-                <div id="pop-up-title-container">Email envoyé !</div>
-                <div id="pop-up-text-container">
-                  S'il n'apparaît pas dans la boîte de réception de
-                  l'utilisateur, lui rappeler de vérifier ses messages
-                  indésirables.
-                </div>
-
-                <div>
-                  <button
-                    onClick={() => {
-                      setDisplayEmailSentPopUp(false);
-                      navigate("/management-team/users");
-                    }}
-                    className="font-dark-blue1 background-color-red"
-                  >
-                    Fermer
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {displayEmailSentErrorPopUp && (
-            <PopUpInfo
-              popUpTitle="Erreur lors de l'envoi"
-              popUpText={emailSentErrorMessage}
-              setDisplayPopUp={setDisplayEmailSentErrorPopUp}
-            />
-          )}
-
-          {displayUnconfirmUserErrorPopUp && (
-            <PopUpInfo
-              popUpTitle="Erreur lors de la désactivation"
-              popUpText={unconfirmUserErrorMessage}
-              setDisplayPopUp={setDisplayUnconfirmUserErrorPopUp}
-            />
-          )}
-
-          {displayDeleteResultErrorPopUp && (
-            <PopUpInfo
-              popUpTitle="Impossible de supprimer"
-              popUpText={deleteResultErrorMessage}
-              setDisplayPopUp={setDisplayDeleteResultErrorPopUp}
-            />
-          )}
         </>
+      )}
+
+      {displayUnconfirmUserWarningPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Attention</div>
+            <div id="pop-up-text-container">
+              Pour réactiver ce compte ultérieurement, vous devrez renvoyer
+              l'email de confirmation de compte. Poursuivre ?
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayLoader(true);
+                  unconfirmUserAccount(
+                    Cookies.get("TokenSession"),
+                    user,
+                    setUsersList,
+                    setDisplayUnconfirmUserWarningPopUp,
+                    setDisplayUnconfirmUserErrorPopUp,
+                    setUnconfirmUserErrorMessage,
+                    setDisplayLoader
+                  );
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                OUI
+              </button>
+              <button
+                onClick={() => {
+                  setDisplayUnconfirmUserWarningPopUp(false);
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                NON
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {displayDeleteUserWarningPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Attention</div>
+            <div id="pop-up-text-container">
+              Cette suppression est irréversible. Poursuivre ?
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayLoader(true);
+                  deleteUser(
+                    Cookies.get("TokenSession"),
+                    user,
+                    setUsersList,
+                    setDisplayDeleteUserWarningPopUp,
+                    setDeleteResultErrorMessage,
+                    setDisplayDeleteResultErrorPopUp,
+                    setDisplayLoader
+                  );
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                OUI
+              </button>
+              <button
+                onClick={() => {
+                  setDisplayDeleteUserWarningPopUp(false);
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                NON
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {displayEmailSentPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Email envoyé !</div>
+            <div id="pop-up-text-container">
+              S'il n'apparaît pas dans la boîte de réception de l'utilisateur,
+              lui rappeler de vérifier ses messages indésirables.
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayEmailSentPopUp(false);
+                  navigate("/management-team/users");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {displayEmailSentErrorPopUp && (
+        <PopUpInfo
+          popUpTitle="Erreur lors de l'envoi"
+          popUpText={emailSentErrorMessage}
+          setDisplayPopUp={setDisplayEmailSentErrorPopUp}
+        />
+      )}
+
+      {displayUnconfirmUserErrorPopUp && (
+        <PopUpInfo
+          popUpTitle="Erreur lors de la désactivation"
+          popUpText={unconfirmUserErrorMessage}
+          setDisplayPopUp={setDisplayUnconfirmUserErrorPopUp}
+        />
+      )}
+
+      {displayDeleteResultErrorPopUp && (
+        <PopUpInfo
+          popUpTitle="Impossible de supprimer"
+          popUpText={deleteResultErrorMessage}
+          setDisplayPopUp={setDisplayDeleteResultErrorPopUp}
+        />
       )}
     </>
   );

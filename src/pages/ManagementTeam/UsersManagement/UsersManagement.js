@@ -55,7 +55,7 @@ const UsersManagement = () => {
                   <UserDetails
                     user={user}
                     key={nanoid()}
-                    setDisplayLoader={setDisplayLoader}
+                    // setDisplayLoader={setDisplayLoader}
                   />
                 </>
               ))}
