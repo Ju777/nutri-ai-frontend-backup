@@ -14,8 +14,8 @@ const GlobalNavbar = () => {
   const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
   const navigate = useNavigate();
 
-  const [displayLogoutSuccessfullPopUp, setDisplayLogoutSuccessfullPopUp] =
-    useState(false);
+  // const [displayLogoutSuccessfullPopUp, setDisplayLogoutSuccessfullPopUp] =
+  //   useState(false);
 
   const [displayLogoutErrorPopUp, setDisplayLogoutErrorPopUp] = useState(false);
   const [logoutErrorMessage, setLogoutErrorMessage] = useState(null);
@@ -31,7 +31,7 @@ const GlobalNavbar = () => {
     setDisplaySignOutConfirmationPopUp(false);
     setDisplayLoader(true);
     signOut(
-      setDisplayLogoutSuccessfullPopUp,
+      // setDisplayLogoutSuccessfullPopUp,
       setLogoutErrorMessage,
       setDisplayLogoutErrorPopUp,
       setIsUserConnected,
@@ -115,14 +115,14 @@ const GlobalNavbar = () => {
       {displaySignUpForm && (
         <SignUpForm setDisplaySignUpForm={setDisplaySignUpForm} />
       )}
-
+{/* 
       {displayLogoutSuccessfullPopUp && (
         <PopUpInfo
           popUpTitle="Déconnexion effectuée."
           popUpText={"Vous êtes maintenant déconnecté."}
           setDisplayPopUp={setDisplayLogoutSuccessfullPopUp}
         />
-      )}
+      )} */}
 
       {displayLogoutErrorPopUp && (
         <PopUpInfo

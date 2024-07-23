@@ -201,7 +201,7 @@ export const signIn = async (
 
 // Function to sign out
 export const signOut = async (
-  setDisplayLogoutSuccessfullPopUp,
+  // setDisplayLogoutSuccessfullPopUp,
   setLogoutErrorMessage,
   setDisplayLogoutErrorPopUp,
   setIsUserConnected,
@@ -240,7 +240,7 @@ export const signOut = async (
     const data = await response.json();
     console.log("Signed out successfull", data);
 
-    setDisplayLogoutSuccessfullPopUp(true);
+    // setDisplayLogoutSuccessfullPopUp(true);
   } catch (error) {
     console.error("Error signing out:", error);
   } finally {
