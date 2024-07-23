@@ -3,7 +3,8 @@ export const getUserDataFromToken = async (
   token,
   setUserData,
   setGetUserDataFromTokenErrorMessage,
-  setDisplayGetUserDataFromTokenErrorPopUp
+  setDisplayGetUserDataFromTokenErrorPopUp,
+  setDisplayLoader
 ) => {
   try {
     const response = await fetch(
@@ -29,6 +30,8 @@ export const getUserDataFromToken = async (
     setUserData(data.user);
   } catch (error) {
     console.error("Error getting user informations:", error);
+  } finally {
+    setDisplayLoader(false);
   }
 };
 

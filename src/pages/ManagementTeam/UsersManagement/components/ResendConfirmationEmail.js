@@ -61,56 +61,48 @@ const ResendConfirmationEmail = () => {
 
   return (
     <>
-      {displayLoader ? (
-        <ModalLoader />
-      ) : (
-        <>
-          <div className="form-container">
-            <form onSubmit={handleSubmit}>
-              <div className="form-title-container">
-                <h1>Où renvoyer l'email de confirmation d'inscription ?</h1>
-              </div>
-              <div>
-                <div>
-                  <label>email</label>
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    name="email"
-                    className="text-input"
-                    required
-                  />
-                </div>
-              </div>
+      {displayLoader && <ModalLoader />}
 
-              <div>
-                <div>
-                  <label>CAPTCHA / {captcha}</label>
-                </div>
-                <div>
-                  <input
-                    type="text"
-                    name="captcha"
-                    className="text-input"
-                    required
-                  />
-                </div>
-              </div>
-              {/* 
-              {showLoader ? (
-                <Loader />
-              ) : ( */}
-              <div>
-                <button type="submit">
-                  <IoIosCheckmarkCircle className="icon-ok-button-container" />
-                </button>
-              </div>
-              {/* )} */}
-            </form>
+      <div className="form-container">
+        <form onSubmit={handleSubmit}>
+          <div className="form-title-container">
+            <h1>Où renvoyer l'email de confirmation d'inscription ?</h1>
           </div>
-        </>
-      )}
+          <div>
+            <div>
+              <label>email</label>
+            </div>
+            <div>
+              <input
+                type="email"
+                name="email"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <div>
+              <label>CAPTCHA / {captcha}</label>
+            </div>
+            <div>
+              <input
+                type="text"
+                name="captcha"
+                className="text-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <button type="submit">
+              <IoIosCheckmarkCircle className="icon-ok-button-container" />
+            </button>
+          </div>
+        </form>
+      </div>
 
       {displayCaptchaErrorPopUp && (
         <PopUpInfo

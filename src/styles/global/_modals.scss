@@ -1,26 +1,32 @@
 #modal-loader-container {
     position: fixed;
-    z-index: 1;
+    z-index: 2; // The value due make sure the modal will be displayed over pop ups
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(248, 0, 0, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
   }
   
   #loader-container {
     // border: 1px solid red;
-    background-color: $white-full-opacity;
+    // background-color: $white-half-opacity;  
     width: fit-content;
     max-width: 40vw;
     height: fit-content;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 10vh;
+    margin-top: 25vh;
     padding: 30px;
     border-radius: 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  #loader-text{
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: bold;
   }

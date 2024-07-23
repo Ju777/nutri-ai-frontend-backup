@@ -103,47 +103,45 @@ const UserAvatarEditForm = () => {
 
   return (
     <>
-      {displayLoader ? (
-        <ModalLoader />
-      ) : (
-        <div className="form-container">
-          <div className="title-container">
-            <h1>Changer la photo de profil</h1>
-          </div>
-          <form onSubmit={handleEditAvatar}>
-            <input
-              type="file"
-              name="avatar"
-              onChange={handleFileInputChange}
-              accept="image/*"
-              required
-            />
-            <div className="image-preview">
-              {previewSource ? (
-                <img
-                  src={previewSource}
-                  alt="chosen"
-                  style={{ display: "block" }}
-                />
-              ) : (
-                <span>No image selected</span>
-              )}
-            </div>
+      {displayLoader && <ModalLoader />}
 
-            <div>
-              <button type="submit">
-                <IoIosCheckmarkCircle className="icon-ok-button-container" />
-              </button>
-            </div>
-            <div>
-              <IoIosCloseCircle
-                className="icon-close-button-container"
-                onClick={() => navigate("/user-details")}
-              />
-            </div>
-          </form>
+      <div className="form-container">
+        <div className="title-container">
+          <h1>Changer la photo de profil</h1>
         </div>
-      )}
+        <form onSubmit={handleEditAvatar}>
+          <input
+            type="file"
+            name="avatar"
+            onChange={handleFileInputChange}
+            accept="image/*"
+            required
+          />
+          <div className="image-preview">
+            {previewSource ? (
+              <img
+                src={previewSource}
+                alt="chosen"
+                style={{ display: "block" }}
+              />
+            ) : (
+              <span>No image selected</span>
+            )}
+          </div>
+
+          <div>
+            <button type="submit">
+              <IoIosCheckmarkCircle className="icon-ok-button-container" />
+            </button>
+          </div>
+          <div>
+            <IoIosCloseCircle
+              className="icon-close-button-container"
+              onClick={() => navigate("/user-details")}
+            />
+          </div>
+        </form>
+      </div>
 
       {displayUpdateUserAvatarErrorPopUp && (
         <PopUpInfo
@@ -152,7 +150,6 @@ const UserAvatarEditForm = () => {
           setDisplayPopUp={setDisplayUpdateUserAvatarErrorPopUp}
         />
       )}
-
       {displayFileSizeExceededPopUp && (
         <PopUpInfo
           popUpTitle="Fichier trop volumineux"
@@ -162,7 +159,6 @@ const UserAvatarEditForm = () => {
           setDisplayPopUp={setDisplayFileSizeExceededPopUp}
         />
       )}
-
       {displayFileTypeNotValidPopUp && (
         <PopUpInfo
           popUpTitle="Erreur de fichier"
