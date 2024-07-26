@@ -17,6 +17,7 @@ import TestsManagement from "./pages/ManagementTeam/TestsManagement/TestsManagem
 import UserDetailsEditForm from "./pages/Dashboard/components/UserDetailsEditForm";
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import UserDetails from "./pages/Dashboard/UserDetails";
+import Payment from "./pages/Payment/Payment";
 
 function App() {
   return (
@@ -53,6 +54,8 @@ function App() {
               path="user-details-edition/avatar"
               element={<UserAvatarEditForm />}
             />
+
+            <Route path="payment" element={<Payment />} />
 
             <Route element={<NeedAnAdminRole />}>
               <Route
