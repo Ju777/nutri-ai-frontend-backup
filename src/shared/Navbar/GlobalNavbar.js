@@ -99,6 +99,14 @@ const GlobalNavbar = () => {
                 {" "}
                 Admin
               </div>
+
+              <div
+                onClick={() => navigate("/payment")}
+                className="navbar-menu-container"
+              >
+                {" "}
+                Paiement
+              </div>
             </>
           )}
 
