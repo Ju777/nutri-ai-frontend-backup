@@ -51,7 +51,7 @@ const PaymentForm = () => {
       elements,
       confirmParams: {
         return_url:
-          process.env.REACT_APP_FRONTEND_URL + "payment/payment-successfull",
+          process.env.REACT_APP_FRONTEND_URL + "/payment/payment-successfull",
       },
     });
     if (error.type === "card_error" || error.type === "validation_error") {

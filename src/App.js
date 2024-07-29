@@ -18,6 +18,7 @@ import UserDetailsEditForm from "./pages/Dashboard/components/UserDetailsEditFor
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import UserDetails from "./pages/Dashboard/UserDetails";
 import Payment from "./pages/Payment/Payment";
+import PaymentSuccessfull from "./pages/Payment/components/PaymentSuccessfull";
 
 function App() {
   return (
@@ -56,6 +57,7 @@ function App() {
             />
 
             <Route path="payment" element={<Payment />} />
+            <Route path="payment/payment-successfull" element={<PaymentSuccessfull />} />
 
             <Route element={<NeedAnAdminRole />}>
               <Route
