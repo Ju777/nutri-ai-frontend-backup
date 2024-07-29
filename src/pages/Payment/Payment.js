@@ -44,14 +44,14 @@ const Payement = () => {
     },
   };
 
-  const options = {
-    clientSecret,
-    appearance,
-  };
+  // const options = {
+  //   clientSecret,
+  //   appearance,
+  // };
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    // Creation of the payment intent through the backend 
+    // Creation of the payment intent through the backend
 
     // console.log("CHECK 1");
     if (userData) {
@@ -80,10 +80,6 @@ const Payement = () => {
           console.error("ERREUR DE CHARGES =>\n", error.message)
         );
     }
-    // } else {
-    //   // console.log("CHECK 5");
-    //   redirect("/login");
-    // }
   }, [userData, redirect]);
 
   return (
@@ -97,10 +93,12 @@ const Payement = () => {
         </div>
 
         <div id="payement-form-container">
-          {/* <span>clientSecret : {clientSecret}</span> */}
           {clientSecret ? (
             <>
-              <Elements options={options} stripe={stripeTestPromise}>
+              <Elements
+                options={{ clientSecret, appearance }}
+                stripe={stripeTestPromise}
+              >
                 <PaymentForm />
               </Elements>
             </>
