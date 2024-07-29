@@ -36,8 +36,8 @@ const Payement = () => {
     rules: {
       ".Tab": {
         border: "1px solid #E0E6EB",
-        display: "none",
-        visibility: "hidden",
+        // display: "none",
+        // visibility: "hidden",
         boxShadow:
           "0px 1px 1px rgba(0, 0, 0, 0.03), 0px 3px 6px rgba(18, 42, 66, 0.02)",
       },
@@ -63,7 +63,7 @@ const Payement = () => {
           Authorization: Cookies.get("TokenSession"),
         },
         body: JSON.stringify({
-          amount: 150 * 100,
+          amount: 149 * 100,
           currency: "eur",
           requester: userData,
         }),
