@@ -93,6 +93,16 @@ const UserDetails = ({ user }) => {
                 )}
               </div>
               <div>
+              {
+                user.confirmed_at ? <>le{" "}
+                {new Date(user.confirmed_at).toLocaleString(
+                  "fr-FR",
+                  dateTimeOptions
+                )}</> : <>non confirmé</>
+              }
+                
+              </div>
+              <div>
                 <LuPencilLine
                   onClick={() => setDisplayUserDetailsEditForm(true)}
                 />

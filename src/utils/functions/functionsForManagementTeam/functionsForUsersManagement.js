@@ -1,21 +1,29 @@
 // Function that list all entries in users table
 export const listAllUsers = async (
   token,
+  usersListSortingType,
+  usersListSortingDirection,
   setUsersList,
   setLoadingErrorMessage,
   setDisplayLoadingDataErrorPopUp,
   setDisplayLoader
 ) => {
+  // console.log(usersListSortingType);
   try {
-    const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/management_team/users`,
-      {
-        headers: {
-          Authorization: token,
-          "Content-Type": "application/json",
-        },
-      }
+    // const usersListSortingType = "id";
+    // const usersListSortingDirection = "desc";
+    const url = new URL(
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users`
     );
+    url.searchParams.append("sort_by", usersListSortingType);
+    url.searchParams.append("sort_direction", usersListSortingDirection);
+
+    const response = await fetch(url, {
+      headers: {
+        Authorization: token,
+        "Content-Type": "application/json",
+      },
+    });
 
     if (!response.ok) {
       setLoadingErrorMessage(
@@ -42,22 +50,26 @@ export const editUserDetailsByAdmin = async (
   userToBeUpdatedData,
   setDisplayUserDetailsEditForm,
   setUsersList,
+  usersListSortingType,
+  usersListSortingDirection,
   setDisplayUpdateUserDetailsErrorPopUp,
   setUpdateUserDetailsErrorMessage,
   setDisplayLoader
 ) => {
+  const url = new URL(
+    `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userId}`
+  );
+  url.searchParams.append("sort_by", usersListSortingType);
+  url.searchParams.append("sort_direction", usersListSortingDirection);
   try {
-    const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userId}`,
-      {
-        method: "PATCH",
-        headers: {
-          Authorization: token,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ user: userToBeUpdatedData }),
-      }
-    );
+    const response = await fetch(url, {
+      method: "PATCH",
+      headers: {
+        Authorization: token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ user: userToBeUpdatedData }),
+    });
 
     if (!response.ok) {
       setUpdateUserDetailsErrorMessage(
