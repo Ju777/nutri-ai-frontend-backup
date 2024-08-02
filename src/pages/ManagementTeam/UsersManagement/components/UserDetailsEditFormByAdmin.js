@@ -6,7 +6,11 @@ import { cleanInput } from "../../../../utils/functions/functionsForFormsInputsM
 import { editUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
-import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
+import {
+  usersListAtom,
+  usersListSortingDirectionAtom,
+  usersListSortingTypeAtom,
+} from "../../../../atoms/UsersManagementAtom";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
@@ -29,6 +33,9 @@ const UserDetailsEditFormByAdmin = ({
   const userData = useAtomValue(userDataAtom);
 
   const [displayLoader, setDisplayLoader] = useState(false);
+
+  const usersListSortingType = useAtomValue(usersListSortingTypeAtom);
+  const usersListSortingDirection = useAtomValue(usersListSortingDirectionAtom);
 
   const handleEdit = (e) => {
     e.preventDefault();
@@ -66,6 +73,8 @@ const UserDetailsEditFormByAdmin = ({
       userToBeUpdatedData,
       setDisplayUserDetailsEditForm,
       setUsersList,
+      usersListSortingType,
+      usersListSortingDirection,
       setDisplayUpdateUserDetailsErrorPopUp,
       setUpdateUserDetailsErrorMessage,
       setDisplayLoader
@@ -80,6 +89,7 @@ const UserDetailsEditFormByAdmin = ({
         <form onSubmit={handleEdit}>
           <div className="user-details-edition-container">
             <div>{user.id}</div>
+            <div>{user.confirmed_at ? "actif" : "inactif"}</div>
             <div>{user.email}</div>
             <div>
               <input
@@ -120,6 +130,13 @@ const UserDetailsEditFormByAdmin = ({
             <div>
               le{" "}
               {new Date(user.created_at).toLocaleString(
+                "fr-FR",
+                dateTimeOptions
+              )}
+            </div>
+            <div>
+              le{" "}
+              {new Date(user.confirmed_at).toLocaleString(
                 "fr-FR",
                 dateTimeOptions
               )}

@@ -3,10 +3,18 @@ import { listAllUsers } from "../../../utils/functions/functionsForManagementTea
 import Cookies from "js-cookie";
 import UserDetails from "./components/UserDetails";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
-import { nanoid } from "nanoid";
+// import { nanoid } from "nanoid";
 import { useAtom } from "jotai";
-import { usersListAtom } from "../../../atoms/UsersManagementAtom";
+import {
+  usersListAtom,
+  usersListSortingDirectionAtom,
+  usersListSortingTypeAtom,
+} from "../../../atoms/UsersManagementAtom";
 import ModalLoader from "../../../shared/Loader/ModalLoader";
+import {
+  IoIosArrowDropdownCircle,
+  IoIosArrowDropupCircle,
+} from "react-icons/io";
 
 const UsersManagement = () => {
   const [usersList, setUsersList] = useAtom(usersListAtom);
@@ -16,35 +24,131 @@ const UsersManagement = () => {
 
   const [displayLoader, setDisplayLoader] = useState(false);
 
+  const [usersListSortingType, setUsersListSortingType] = useAtom(
+    usersListSortingTypeAtom
+  );
+  const [usersListSortingDirection, setUsersListSortingDirection] = useAtom(
+    usersListSortingDirectionAtom
+  );
+
   useEffect(() => {
     setDisplayLoader(true);
 
     listAllUsers(
       Cookies.get("TokenSession"),
+      usersListSortingType,
+      usersListSortingDirection,
       setUsersList,
       setLoadingErrorMessage,
       setDisplayLoadingDataErrorPopUp,
       setDisplayLoader
     );
-  }, [setUsersList]);
+  }, [setUsersList, usersListSortingType, usersListSortingDirection]);
+
+  const handleUsersListSorting = (column, sortDirection) => {
+    setUsersListSortingType(column);
+    setUsersListSortingDirection(sortDirection);
+  };
 
   return (
     <>
       {displayLoader && <ModalLoader />}
-      
+
       <>
         <div className="page-title-container">
           <h1>Gestion des utilisateurs</h1>
         </div>
         <div className="user-details-container">
-          <div>N°</div>
-          <div>État</div>
-          <div>Email</div>
-          <div>Prénom</div>
-          <div>Nom</div>
-          <div>Rôle</div>
-          <div>Inscription </div>
-          <div></div>
+          <div>
+            N°{" "}
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("id", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("id", "desc")}
+              />
+            </div>
+          </div>
+          <div>
+            État{" "}
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("confirmed_at", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("confirmed_at", "desc")}
+              />
+            </div>
+          </div>
+          <div>
+            Email
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("email", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("email", "desc")}
+              />
+            </div>
+          </div>
+          <div>
+            Prénom
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("firstname", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("firstname", "desc")}
+              />
+            </div>
+          </div>
+          <div>
+            Nom
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("lastname", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("lastname", "desc")}
+              />
+            </div>
+          </div>
+          <div>
+            Rôle
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("role", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("role", "desc")}
+              />
+            </div>
+          </div>
+          <div>
+            Inscription{" "}
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("created_at", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("created_at", "desc")}
+              />{" "}
+            </div>
+          </div>
+          <div>
+            {" "}
+            Validation{" "}
+            <div>
+              <IoIosArrowDropupCircle
+                onClick={() => handleUsersListSorting("confirmed_at", "asc")}
+              />{" "}
+              <IoIosArrowDropdownCircle
+                onClick={() => handleUsersListSorting("confirmed_at", "desc")}
+              />{" "}
+            </div>
+          </div>
+          <div>Actions</div>
         </div>
         <ul>
           {usersList &&
@@ -52,7 +156,7 @@ const UsersManagement = () => {
               <>
                 <UserDetails
                   user={user}
-                  key={nanoid()}
+                  // key={nanoid()}
                   // setDisplayLoader={setDisplayLoader}
                 />
               </>
