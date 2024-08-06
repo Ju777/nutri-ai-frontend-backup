@@ -59,8 +59,8 @@ export const editUserDetailsByAdmin = async (
   const url = new URL(
     `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userId}`
   );
-  url.searchParams.append("sort_by", usersListSortingType);
-  url.searchParams.append("sort_direction", usersListSortingDirection);
+  // url.searchParams.append("sort_by", usersListSortingType);
+  // url.searchParams.append("sort_direction", usersListSortingDirection);
   try {
     const response = await fetch(url, {
       method: "PATCH",
@@ -68,7 +68,11 @@ export const editUserDetailsByAdmin = async (
         Authorization: token,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ user: userToBeUpdatedData }),
+      body: JSON.stringify({
+        user: userToBeUpdatedData,
+        sort_by: usersListSortingType,
+        sort_direction: usersListSortingDirection,
+      }),
     });
 
     if (!response.ok) {
@@ -89,18 +93,18 @@ export const editUserDetailsByAdmin = async (
   }
 };
 
-// Function taht unconform a user account
+// Function taht unconfirm a user account
 export const unconfirmUserAccount = async (
   token,
   userToBeUnconfirmed,
   setUsersList,
+  usersListSortingType,
+  usersListSortingDirection,
   setDisplayUnconfirmUserWarningPopUp,
   setDisplayUnconfirmUserErrorPopUp,
   setUnconfirmUserErrorMessage,
   setDisplayLoader
 ) => {
-  // alert("Fonction à réaliser");
-
   try {
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/unconfirm-user`,
@@ -110,7 +114,11 @@ export const unconfirmUserAccount = async (
           Authorization: token,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ user: userToBeUnconfirmed }),
+        body: JSON.stringify({
+          user: userToBeUnconfirmed,
+          sort_by: usersListSortingType,
+          sort_direction: usersListSortingDirection,
+        }),
       }
     );
 
@@ -138,6 +146,8 @@ export const deleteUser = async (
   token,
   userToBeDeleted,
   setUsersList,
+  usersListSortingType,
+  usersListSortingDirection,
   setDisplayDeleteUserWarningPopUp,
   setDeleteResultErrorMessage,
   setDisplayDeleteResultErrorPopUp,
@@ -155,28 +165,74 @@ export const deleteUser = async (
           Authorization: token,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ user: userToBeDeleted }),
+        body: JSON.stringify({
+          user: userToBeDeleted,
+          sort_by: usersListSortingType,
+          sort_direction: usersListSortingDirection,
+        }),
       }
     );
-
     if (!response.ok) {
       setDeleteResultErrorMessage(
         `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
       );
       setDisplayDeleteResultErrorPopUp(true);
-      setDisplayDeleteUserWarningPopUp(false);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-
     // console.log(response);
     const data = await response.json();
-
     console.log(data);
-
     setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
   } catch (error) {
     console.error("Error deleting user informations:", error);
   } finally {
+    setDisplayDeleteUserWarningPopUp(false);
+    setDisplayLoader(false);
+  }
+};
+
+// Function that research users from a string (email, firstname or lastname)
+export const researchInUsersTable = async (
+  token,
+  researchedString,
+  setUsersList,
+  usersListSortingType,
+  usersListSortingDirection,
+  setDisplayLoader
+) => {
+  const url = new URL(
+    `${process.env.REACT_APP_BACKEND_URL}/research-in-users-table`
+  );
+  // url.searchParams.append("research", researchedString);
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        research: researchedString,
+        sort_by: usersListSortingType,
+        sort_direction: usersListSortingDirection,
+      }),
+    });
+
+    if (!response.ok) {
+      // setUnconfirmUserErrorMessage(
+      //   `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
+      // );
+      // setDisplayUnconfirmUserErrorPopUp(true);
+      // throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log(data);
+    setUsersList(data.users_list);
+  } catch (error) {
+    console.error("Error unconfirming user account :", error);
+  } finally {
+    // setDisplayUnconfirmUserWarningPopUp(false);
     setDisplayLoader(false);
   }
 };
