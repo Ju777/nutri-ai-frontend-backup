@@ -10,7 +10,11 @@ import {
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
-import { usersListAtom } from "../../../../atoms/UsersManagementAtom";
+import {
+  usersListAtom,
+  usersListSortingDirectionAtom,
+  usersListSortingTypeAtom,
+} from "../../../../atoms/UsersManagementAtom";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { CiNoWaitingSign } from "react-icons/ci";
 import { FaArrowCircleUp } from "react-icons/fa";
@@ -48,6 +52,9 @@ const UserDetails = ({ user }) => {
 
   const [unconfirmUserErrorMessage, setUnconfirmUserErrorMessage] =
     useState(false);
+
+  const usersListSortingType = useAtomValue(usersListSortingTypeAtom);
+  const usersListSortingDirection = useAtomValue(usersListSortingDirectionAtom);
 
   const [displayLoader, setDisplayLoader] = useState(false);
 
@@ -93,14 +100,17 @@ const UserDetails = ({ user }) => {
                 )}
               </div>
               <div>
-              {
-                user.confirmed_at ? <>le{" "}
-                {new Date(user.confirmed_at).toLocaleString(
-                  "fr-FR",
-                  dateTimeOptions
-                )}</> : <>non confirmé</>
-              }
-                
+                {user.confirmed_at ? (
+                  <>
+                    le{" "}
+                    {new Date(user.confirmed_at).toLocaleString(
+                      "fr-FR",
+                      dateTimeOptions
+                    )}
+                  </>
+                ) : (
+                  <>non confirmé</>
+                )}
               </div>
               <div>
                 <LuPencilLine
@@ -159,6 +169,8 @@ const UserDetails = ({ user }) => {
                     Cookies.get("TokenSession"),
                     user,
                     setUsersList,
+                    usersListSortingType,
+                    usersListSortingDirection,
                     setDisplayUnconfirmUserWarningPopUp,
                     setDisplayUnconfirmUserErrorPopUp,
                     setUnconfirmUserErrorMessage,
@@ -198,6 +210,8 @@ const UserDetails = ({ user }) => {
                     Cookies.get("TokenSession"),
                     user,
                     setUsersList,
+                    usersListSortingType,
+                    usersListSortingDirection,
                     setDisplayDeleteUserWarningPopUp,
                     setDeleteResultErrorMessage,
                     setDisplayDeleteResultErrorPopUp,

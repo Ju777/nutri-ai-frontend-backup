@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { listAllUsers } from "../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  listAllUsers,
+  researchInUsersTable,
+} from "../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import Cookies from "js-cookie";
 import UserDetails from "./components/UserDetails";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
@@ -14,7 +17,9 @@ import ModalLoader from "../../../shared/Loader/ModalLoader";
 import {
   IoIosArrowDropdownCircle,
   IoIosArrowDropupCircle,
+  IoIosCheckmarkCircle,
 } from "react-icons/io";
+import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
 
 const UsersManagement = () => {
   const [usersList, setUsersList] = useAtom(usersListAtom);
@@ -31,23 +36,60 @@ const UsersManagement = () => {
     usersListSortingDirectionAtom
   );
 
+  const inputRef = useRef(null);
+  const [researchedString, setResearchedString] = useState(null);
+  const [isResearchOn, setIsResarchOn] = useState(false);
+
   useEffect(() => {
     setDisplayLoader(true);
 
-    listAllUsers(
-      Cookies.get("TokenSession"),
-      usersListSortingType,
-      usersListSortingDirection,
-      setUsersList,
-      setLoadingErrorMessage,
-      setDisplayLoadingDataErrorPopUp,
-      setDisplayLoader
-    );
-  }, [setUsersList, usersListSortingType, usersListSortingDirection]);
+    isResearchOn
+      ? researchInUsersTable(
+          Cookies.get("TokenSession"),
+          researchedString,
+          setUsersList,
+          usersListSortingType,
+          usersListSortingDirection,
+          setDisplayLoader
+        )
+      : listAllUsers(
+          Cookies.get("TokenSession"),
+          usersListSortingType,
+          usersListSortingDirection,
+          setUsersList,
+          setLoadingErrorMessage,
+          setDisplayLoadingDataErrorPopUp,
+          setDisplayLoader
+        );
+  }, [
+    setUsersList,
+    usersListSortingType,
+    usersListSortingDirection,
+    isResearchOn,
+    // researchedString,
+  ]);
 
   const handleUsersListSorting = (column, sortDirection) => {
     setUsersListSortingType(column);
     setUsersListSortingDirection(sortDirection);
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    setIsResarchOn(true);
+
+    // researchedString = cleanInput(e.target.research.value);
+
+    researchInUsersTable(
+      Cookies.get("TokenSession"),
+      researchedString,
+      setUsersList,
+      usersListSortingType,
+      usersListSortingDirection,
+      setDisplayLoader
+    );
+
+    inputRef.current.value = "";
   };
 
   return (
@@ -58,6 +100,54 @@ const UsersManagement = () => {
         <div className="page-title-container">
           <h1>Gestion des utilisateurs</h1>
         </div>
+
+        <div className="">
+          <h2>Recherche</h2>
+          <form onSubmit={handleSearch}>
+            {isResearchOn ? (
+              <div>
+                <button
+                  className=""
+                  onClick={() => {
+                    setIsResarchOn(false);
+                    listAllUsers(
+                      Cookies.get("TokenSession"),
+                      usersListSortingType,
+                      usersListSortingDirection,
+                      setUsersList,
+                      setLoadingErrorMessage,
+                      setDisplayLoadingDataErrorPopUp,
+                      setDisplayLoader
+                    );
+                  }}
+                >
+                  Effacer le filtre : "{researchedString}"
+                </button>
+              </div>
+            ) : (
+              <>
+                <div>
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    name="research"
+                    className="text-input"
+                    placeholder="(email, prénom, nom)"
+                    onInput={(e) =>
+                      setResearchedString(cleanInput(e.target.value))
+                    }
+                  />
+                </div>
+                <div>
+                  <button type="submit">
+                    <IoIosCheckmarkCircle className="icon-ok-button-container" />
+                  </button>
+                </div>
+              </>
+            )}
+          </form>
+        </div>
+
         <div className="user-details-container">
           <div>
             N°{" "}
