@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   listAllUsers,
   researchInUsersTable,
@@ -37,7 +37,7 @@ const UsersManagement = () => {
     usersListSortingDirectionAtom
   );
 
-  const inputRef = useRef(null);
+  // const inputRef = useRef(null);
   const [researchedString, setResearchedString] = useState(null);
   const [isResearchOn, setIsResarchOn] = useAtom(isResearchOnAtom);
 
@@ -67,7 +67,8 @@ const UsersManagement = () => {
     usersListSortingType,
     usersListSortingDirection,
     isResearchOn,
-    researchedString,
+    // researchedString, => Reomved from the dependency array because we don't want the useEffect to be executed
+                        // when researchedSttring change its value
   ]);
 
   const handleUsersListSorting = (column, sortDirection) => {
@@ -79,18 +80,18 @@ const UsersManagement = () => {
     e.preventDefault();
     setIsResarchOn(true);
 
-    // researchedString = cleanInput(e.target.research.value);
+    const cleanedResearchedString = cleanInput(e.target.research.value);
 
     researchInUsersTable(
       Cookies.get("TokenSession"),
-      researchedString,
+      cleanedResearchedString,
       setUsersList,
       usersListSortingType,
       usersListSortingDirection,
       setDisplayLoader
     );
 
-    inputRef.current.value = "";
+    // inputRef.current.value = "";
   };
 
   return (
@@ -130,7 +131,7 @@ const UsersManagement = () => {
               <>
                 <div>
                   <input
-                    ref={inputRef}
+                    // ref={inputRef}
                     type="text"
                     name="research"
                     className="text-input"

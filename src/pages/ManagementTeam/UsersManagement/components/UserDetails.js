@@ -1,6 +1,5 @@
 import { nanoid } from "nanoid";
 import React, { useState } from "react";
-import { LuPencilLine } from "react-icons/lu";
 import UserDetailsEditFormByAdmin from "./UserDetailsEditFormByAdmin";
 import { MdDelete } from "react-icons/md";
 import {
@@ -84,7 +83,10 @@ const UserDetails = ({ user }) => {
         </>
       ) : (
         <>
-          <li key={nanoid()}>
+          <li
+            key={nanoid()}
+            onClick={() => setDisplayUserDetailsEditForm(true)}
+          >
             <div className="user-details-container">
               <div>{user.id}</div>
               <div>{user.confirmed_at ? "actif" : "inactif"}</div>
@@ -113,9 +115,9 @@ const UserDetails = ({ user }) => {
                 )}
               </div>
               <div>
-                <LuPencilLine
+                {/* <LuPencilLine
                   onClick={() => setDisplayUserDetailsEditForm(true)}
-                />
+                /> */}
 
                 {/* This will prevent the current admin to delete his own acount */}
                 {user.id !== userData.id && (
