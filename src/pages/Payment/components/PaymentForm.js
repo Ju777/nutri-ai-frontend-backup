@@ -4,12 +4,14 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
+import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 
 const PaymentForm = () => {
   const stripe = useStripe();
   const elements = useElements();
   const [message, setMessage] = useState(null);
   const [isPaymentLoading, setIsPaymentLoading] = useState(false);
+  const [displayCGVPopUp, setDisplayCGVPopUP] = useState(false);
 
   useEffect(() => {
     if (!stripe) {
@@ -77,8 +79,11 @@ const PaymentForm = () => {
           ) : (
             <>
               <div>
-                <input required type="checkbox" />
-                Cochez la case pour valider les conditions de vente
+                <input required type="checkbox"/>
+                Cochez la case pour valider les{" "}
+                <span className="font-weight-bold cursor-pointer" onClick={() => setDisplayCGVPopUP(true)}>
+                  conditions de vente
+                </span>
               </div>
 
               <div>
@@ -87,11 +92,17 @@ const PaymentForm = () => {
             </>
           )}
 
-          <div>Faire le CGV ici.</div>
-
           {message && <div id="payment-message">{message}</div>}
         </form>
       </div>
+
+      {displayCGVPopUp && (
+        <PopUpInfo
+          popUpTitle="Conditions générales de vente"
+          popUpText="Dernière mise à jour le 01/01/2024"
+          setDisplayPopUp={setDisplayCGVPopUP}
+        />
+      )}
     </>
   );
 };
