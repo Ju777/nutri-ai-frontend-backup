@@ -7,11 +7,11 @@ import { editUserDetailsByAdmin } from "../../../../utils/functions/functionsFor
 import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import {
+  isResearchOnAtom,
   usersListAtom,
   usersListSortingDirectionAtom,
   usersListSortingTypeAtom,
 } from "../../../../atoms/UsersManagementAtom";
-import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
 
@@ -27,8 +27,13 @@ const UserDetailsEditFormByAdmin = ({
     setDisplayUpdateUserDetailsErrorPopUp,
   ] = useState(false);
 
-  const [editUserDetailsErrorMessage, setUpdateUserDetailsErrorMessage] =
+  const [updateUserDetailsErrorMessage, setUpdateUserDetailsErrorMessage] =
     useState(null);
+
+  const [
+    displayUpdateUserDetailsSuccessPopUp,
+    setDisplayUpdateUserDetailsSuccessPopUp,
+  ] = useState(false);
 
   const userData = useAtomValue(userDataAtom);
 
@@ -36,6 +41,8 @@ const UserDetailsEditFormByAdmin = ({
 
   const usersListSortingType = useAtomValue(usersListSortingTypeAtom);
   const usersListSortingDirection = useAtomValue(usersListSortingDirectionAtom);
+
+  const setIsResearchOn = useSetAtom(isResearchOnAtom);
 
   const handleEdit = (e) => {
     e.preventDefault();
@@ -71,13 +78,14 @@ const UserDetailsEditFormByAdmin = ({
       Cookies.get("TokenSession"),
       user.id,
       userToBeUpdatedData,
-      setDisplayUserDetailsEditForm,
       setUsersList,
       usersListSortingType,
       usersListSortingDirection,
       setDisplayUpdateUserDetailsErrorPopUp,
       setUpdateUserDetailsErrorMessage,
-      setDisplayLoader
+      setDisplayUpdateUserDetailsSuccessPopUp,
+      setDisplayLoader,
+      setIsResearchOn
     );
   };
 
@@ -155,11 +163,49 @@ const UserDetailsEditFormByAdmin = ({
       </li>
 
       {displayUpdateUserDetailsErrorPopUp && (
-        <PopUpInfo
-          popUpTitle="Erreur à la connexion."
-          popUpText={editUserDetailsErrorMessage}
-          setDisplayPopUp={setDisplayUpdateUserDetailsErrorPopUp}
-        />
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Une erreur s'est produite.</div>
+            <div id="pop-up-text-container">
+              {updateUserDetailsErrorMessage}
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayUpdateUserDetailsErrorPopUp(false);
+                  setDisplayUserDetailsEditForm(false);
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {displayUpdateUserDetailsSuccessPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Confirmation</div>
+            <div id="pop-up-text-container">
+              Utilisateur mis à jour avec succès
+            </div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setDisplayUpdateUserDetailsSuccessPopUp(false);
+                  setDisplayUserDetailsEditForm(false);
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </>
   );

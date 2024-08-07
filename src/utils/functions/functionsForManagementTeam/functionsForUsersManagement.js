@@ -48,19 +48,19 @@ export const editUserDetailsByAdmin = async (
   token,
   userId,
   userToBeUpdatedData,
-  setDisplayUserDetailsEditForm,
   setUsersList,
   usersListSortingType,
   usersListSortingDirection,
   setDisplayUpdateUserDetailsErrorPopUp,
   setUpdateUserDetailsErrorMessage,
-  setDisplayLoader
+  setDisplayUpdateUserDetailsSuccessPopUp,
+  setDisplayLoader,
+  setIsResearchOn
 ) => {
   const url = new URL(
     `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userId}`
   );
-  // url.searchParams.append("sort_by", usersListSortingType);
-  // url.searchParams.append("sort_direction", usersListSortingDirection);
+
   try {
     const response = await fetch(url, {
       method: "PATCH",
@@ -84,16 +84,17 @@ export const editUserDetailsByAdmin = async (
     }
 
     const data = await response.json();
-    setDisplayUserDetailsEditForm(false);
+    setDisplayUpdateUserDetailsSuccessPopUp(true);
     setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
   } catch (error) {
     console.error("Error updating user informations:", error);
   } finally {
     setDisplayLoader(false);
+    setIsResearchOn(false);
   }
 };
 
-// Function taht unconfirm a user account
+// Function that unconfirm a user account
 export const unconfirmUserAccount = async (
   token,
   userToBeUnconfirmed,
