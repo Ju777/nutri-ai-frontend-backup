@@ -9,6 +9,7 @@ import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 // import { nanoid } from "nanoid";
 import { useAtom } from "jotai";
 import {
+  isResearchOnAtom,
   usersListAtom,
   usersListSortingDirectionAtom,
   usersListSortingTypeAtom,
@@ -38,7 +39,7 @@ const UsersManagement = () => {
 
   const inputRef = useRef(null);
   const [researchedString, setResearchedString] = useState(null);
-  const [isResearchOn, setIsResarchOn] = useState(false);
+  const [isResearchOn, setIsResarchOn] = useAtom(isResearchOnAtom);
 
   useEffect(() => {
     setDisplayLoader(true);
@@ -66,7 +67,7 @@ const UsersManagement = () => {
     usersListSortingType,
     usersListSortingDirection,
     isResearchOn,
-    // researchedString,
+    researchedString,
   ]);
 
   const handleUsersListSorting = (column, sortDirection) => {
@@ -110,6 +111,7 @@ const UsersManagement = () => {
                   className=""
                   onClick={() => {
                     setIsResarchOn(false);
+                    setResearchedString(null);
                     listAllUsers(
                       Cookies.get("TokenSession"),
                       usersListSortingType,

@@ -10,3 +10,5 @@ export const usersListSortingDirectionAtom = atomWithStorage(
   "users-list-sorting-direction",
   "asc"
 );
+export const isResearchOnAtom = atom(false);
+// export const researchedStringAtom = atom(null);
