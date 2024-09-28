@@ -4,6 +4,7 @@ import CGU from "../../pages/Policies/CGU";
 import PrivacyPolicy from "../../pages/Policies/PrivacyPolicy";
 import CookiesPolicy from "../../pages/Policies/CookiesPolicy";
 import CGV from "../../pages/Policies/CGV";
+import LegalMentions from "../../pages/Policies/LegalMentions";
 
 const PopUpInfo = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
   return (
@@ -15,12 +16,13 @@ const PopUpInfo = ({ popUpTitle, popUpText, setDisplayPopUp }) => {
           <div id="pop-up-text-container">
             {popUpText}
 
-            {popUpTitle === "Conditions générales" && <CGU />}
+            {popUpTitle === "Conditions générales d'utilisation" && <CGU />}
             {popUpTitle === "Politique de confidentialité" && <PrivacyPolicy />}
             {popUpTitle === "Politique d’utilisation des cookies" && (
               <CookiesPolicy />
             )}
             {popUpTitle === "Conditions générales de vente" && <CGV />}
+            {popUpTitle === "Mentions légales" && <LegalMentions />}
           </div>
 
           <IoIosCloseCircle
