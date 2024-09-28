@@ -172,7 +172,7 @@ const SignUpForm = () => {
             onClick={() => setDisplayCGUPopUP(true)}
             className="cursor-pointer font-family-designosaur"
           >
-            Conditions générales
+            Conditions générales d'utilisation
           </span>
           . Découvrez comment nous recueillons, utilisons et partageons vos
           données en lisant notre{" "}
@@ -228,7 +228,7 @@ const SignUpForm = () => {
 
       {displayCGUPopUp && (
         <PopUpInfo
-          popUpTitle="Conditions générales"
+          popUpTitle="Conditions générales d'utilisation"
           popUpText="Dernière mise à jour le 01/01/2024"
           setDisplayPopUp={setDisplayCGUPopUP}
         />
