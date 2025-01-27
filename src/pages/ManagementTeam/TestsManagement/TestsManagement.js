@@ -1,4 +1,5 @@
 import React from "react";
+import { getAnswerFromAI } from "../../../utils/functions/functionsForAIManagement";
 
 const TestsManagement = () => {
   return (
@@ -7,7 +8,11 @@ const TestsManagement = () => {
         <h1>Zone de test</h1>
       </div>
 
-      <div> Test de ai-api</div>
+      <div>
+        {" "}
+        Test de ai-api
+        <button onClick={() => getAnswerFromAI()}>GO</button>
+      </div>
     </>
   );
 };
