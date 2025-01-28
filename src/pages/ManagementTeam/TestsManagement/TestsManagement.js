@@ -7,7 +7,7 @@ const TestsManagement = () => {
   const [ingredients, setIngredients] = useState([]);
   const [equipments, setEquipments] = useState([]);
   const [peopleNumber, setPeopleNumber] = useState(null);
-  const [receipeExecution, setReceipeExecution] = useState(null);
+  const [receipeExecution, setReceipeExecution] = useState([]);
   const [userDish, setUserDish] = useState("");
 
   return (
@@ -113,7 +113,12 @@ const TestsManagement = () => {
           <div>
             <h2>La recette</h2>
           </div>
-          <div>{receipeExecution && receipeExecution}</div>
+          <div>
+            {receipeExecution &&
+              receipeExecution.map((step, index) => (
+                <li key={index}>{step}</li>
+              ))}
+          </div>
         </div>
       </div>
     </>
