@@ -8,11 +8,11 @@ const ManagementNavbar = () => {
     <>
       <nav>
         <div onClick={() => navigate("/management-team/users")}>
-          <h2>Utilisateurs</h2>
+          <h2>Gestion des utilisateurs</h2>
         </div>
 
         <div onClick={() => navigate("/management-team/tests")}>
-          <h2>Tests</h2>
+          <h2>Zone de tests</h2>
         </div>
       </nav>
     </>
