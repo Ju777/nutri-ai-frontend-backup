@@ -148,6 +148,7 @@ export const signIn = async (
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ user: { email: email, password: password } }),
+        credentials: "include",  // Permet l'envoi de cookies en cross-origin
       }
     );
 
@@ -157,7 +158,7 @@ export const signIn = async (
     if (!response.ok) {
       data.message === "No account or not confirmed."
         ? setSignInErrorMessage(
-            `HTTP error! status: ${response.status}\nPas de compte avec cet email ou pas activé.`
+            `HTTP error! status: ${response.status}\nParamètres non reconnus. Votre compte est-il bien activé ?`
           )
         : setSignInErrorMessage(
             `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
