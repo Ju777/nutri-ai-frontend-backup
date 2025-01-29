@@ -148,7 +148,7 @@ export const signIn = async (
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ user: { email: email, password: password } }),
-        credentials: "include",  // Permet l'envoi de cookies en cross-origin
+        // credentials: "include",  // Permet l'envoi de cookies en cross-origin
       }
     );
 
