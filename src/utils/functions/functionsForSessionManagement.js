@@ -148,7 +148,7 @@ export const signIn = async (
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ user: { email: email, password: password } }),
-        // credentials: "include",  // Permet l'envoi de cookies en cross-origin
+        credentials: "include",  // Permet l'envoi de cookies en cross-origin
       }
     );
 
@@ -173,15 +173,15 @@ export const signIn = async (
     const expirationDate = new Date();
     expirationDate.setFullYear(expirationDate.getFullYear() + 1);
 
-    Cookies.set(
-      process.env.REACT_APP_COOKIES_TOKEN_SESSION,
-      response.headers.get("Authorization"),
-      {
-        expires: expirationDate,
-        sameSite: "None",
-        secure: true,
-      }
-    );
+    // Cookies.set(
+    //   process.env.REACT_APP_COOKIES_TOKEN_SESSION,
+    //   response.headers.get("Authorization"),
+    //   {
+    //     expires: expirationDate,
+    //     sameSite: "None",
+    //     secure: true,
+    //   }
+    // );
 
     // Store data
     // const data = await response.json();
