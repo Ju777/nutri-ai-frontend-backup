@@ -147,7 +147,7 @@ export const signIn = async (
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ user: { email: email, password: password } }),
-        credentials: "include", // Permet l'envoi de cookies en cross-origin
+        // credentials: "include", // Permet l'envoi de cookies en cross-origin
       }
     );
 
@@ -170,8 +170,16 @@ export const signIn = async (
 
     // Handle successful sign in (e.g., redirect to users-details page)
     // console.log("Logged in successfully:", data);
-    // setIsUserConnected(true);
     setIsUserConnected(true);
+    Cookies.set(
+      process.env.REACT_APP_COOKIES_TOKEN_SESSION,
+      response.headers.get("Authorization"),
+      {
+        expires: new Date(Date.now() + 60 * 60 * 1000), // 1 heure
+        secure: window.location.protocol === "https:", // HTTPS uniquement en production
+        sameSite: "Lax", // Autorise l'envoi cross-origin
+      }
+    );
     navigate("/user-details");
   } catch (error) {
     console.error("Error creating account:", error);
@@ -201,12 +209,12 @@ export const signOut = async (
       `${process.env.REACT_APP_BACKEND_URL}/users/sign_out`,
       {
         method: "DELETE",
-        credentials: "include",
-        // headers: {
-        //   Authorization: Cookies.get(
-        //     process.env.REACT_APP_COOKIES_TOKEN_SESSION
-        //   ),
-        // },
+        // credentials: "include",
+        headers: {
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
+        },
       }
     );
 
@@ -229,10 +237,7 @@ export const signOut = async (
     console.error("Error signing out:", error);
   } finally {
     // Remove all session datas
-    // Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
-    //   sameSite: "None",
-    //   secure: true,
-    // });
+    Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
     localStorage.removeItem("userData");
     setUserData(null);
     setIsUserConnected(false);
@@ -243,7 +248,7 @@ export const signOut = async (
 
 // Function that checks wether a user is connected or not by
 // checking the presence of a token
-export const isUserConnected = async () => {
+export const isSessionActive = async () => {
   // return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
   //   ? true
   //   : false;
@@ -257,7 +262,7 @@ export const isUserConnected = async () => {
       }
     );
 
-    console.log("Response :", response);
+    // console.log("Response :", response);
 
     if (!response.ok) {
       throw new Error("Erreur dans la requête.");
@@ -265,18 +270,18 @@ export const isUserConnected = async () => {
 
     const userData = await response.json();
     if (userData.user_status === "Connected") {
-      console.log("Status de la connection : ", userData.user_status);
+      // console.log("Status de la connection : ", userData.user_status);
       return true;
     }
 
     if (userData.user_status === "Not connected") {
-      console.log("Status de la connection : ", userData.user_status);
+      // console.log("Status de la connection : ", userData.user_status);
       return false;
     }
 
     return true; // Utilisateur authentifié
   } catch (error) {
-    console.error("Erreur d'authentification : ", error);
+    // console.error("Erreur d'authentification : ", error);
     return false; // Utilisateur non authentifié
   }
 };

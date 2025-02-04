@@ -1,12 +1,15 @@
 import React from "react";
 import { Outlet, useNavigate } from "react-router-dom";
-import { isUserConnected } from "../../utils/functions/functionsForSessionManagement";
+import { isSessionActive } from "../../utils/functions/functionsForSessionManagement";
+import { useAtomValue } from "jotai";
+import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 
 const NeedAuthentication = () => {
   const navigate = useNavigate();
+  const isUserConnected = useAtomValue(isUserConnectedAtom)
   return (
     <>
-      {isUserConnected() ? (
+      {isUserConnected ? (
         <Outlet />
       ) : (
         <>

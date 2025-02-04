@@ -1,3 +1,5 @@
+import Cookies from "js-cookie";
+
 // Function that get the current user data from token
 export const getUserDataFromToken = async (
   setUserData,
@@ -10,14 +12,17 @@ export const getUserDataFromToken = async (
       `${process.env.REACT_APP_BACKEND_URL}/member-data`,
       {
         method: "GET",
-        credentials: "include", // 🔥 Permet d'envoyer automatiquement le cookie HTTP-only
+        // credentials: "include", // 🔥 Permet d'envoyer automatiquement le cookie HTTP-only
         headers: {
           "Content-Type": "application/json",
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
         },
       }
     );
 
-    console.log("RESPONSE de getUserDataFromToken : ", response)
+    console.log("RESPONSE de getUserDataFromToken : ", response);
 
     if (!response.ok) {
       setGetUserDataFromTokenErrorMessage(
