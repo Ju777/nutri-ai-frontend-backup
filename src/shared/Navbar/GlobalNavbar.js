@@ -42,11 +42,6 @@ const GlobalNavbar = () => {
     );
   };
 
-  // const checkConnectionStatus = () => {
-  //   // console.log("lkjlkj")
-  //   isSessionActive();
-  // }
-
   return (
     <>
       {displayLoader && <ModalLoader />}
@@ -62,9 +57,9 @@ const GlobalNavbar = () => {
             ></img>
           </div>
 
-          {/* <div>
-            <p onClick={() => checkConnectionStatus()}>Test</p>
-          </div> */}
+          <div>
+            <p onClick={() => isSessionActive(setIsUserConnected)}>Test</p>
+          </div>
 
           {isUserConnected ? (
             <>
