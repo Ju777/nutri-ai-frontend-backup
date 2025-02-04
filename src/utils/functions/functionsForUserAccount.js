@@ -1,6 +1,5 @@
-// Function that get the connected user information from token
+// Function that get the current user data from token
 export const getUserDataFromToken = async (
-  token,
   setUserData,
   setGetUserDataFromTokenErrorMessage,
   setDisplayGetUserDataFromTokenErrorPopUp,
@@ -10,12 +9,15 @@ export const getUserDataFromToken = async (
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/member-data`,
       {
+        method: "GET",
+        credentials: "include", // 🔥 Permet d'envoyer automatiquement le cookie HTTP-only
         headers: {
-          Authorization: token,
           "Content-Type": "application/json",
         },
       }
     );
+
+    console.log("RESPONSE de getUserDataFromToken : ", response)
 
     if (!response.ok) {
       setGetUserDataFromTokenErrorMessage(
@@ -26,7 +28,7 @@ export const getUserDataFromToken = async (
     }
 
     const data = await response.json();
-    console.log("Données récupérées : ", data);
+    console.log("DATA de getUserDataFromToken : ", data);
     setUserData(data.user);
   } catch (error) {
     console.error("Error getting user informations:", error);
@@ -35,7 +37,7 @@ export const getUserDataFromToken = async (
   }
 };
 
-// Function that get the connected user information from token
+// Function that edit the connected user information from token
 export const editUserDetails = async (
   token,
   userId,
