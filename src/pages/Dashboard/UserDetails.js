@@ -23,7 +23,7 @@ const UserDetails = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log("Rendu userDetails : ");
+    console.log("On est dans UserDetails.js.");
     setDisplayLoader(true);
     getUserDataFromToken(
       setUserData,

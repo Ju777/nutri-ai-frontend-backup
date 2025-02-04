@@ -1,6 +1,6 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils"
-import { isUserConnected } from "../utils/functions/functionsForSessionManagement";
+// import { isSessionActive } from "../utils/functions/functionsForSessionManagement";
 
-export const isUserConnectedAtom = atom(isUserConnected());
+export const isUserConnectedAtom = atom(false);
 export const userDataAtom = atomWithStorage("userData", null);
