@@ -177,7 +177,7 @@ export const signIn = async (
       {
         expires: new Date(Date.now() + 60 * 60 * 1000), // 1 heure
         secure: window.location.protocol === "https:", // HTTPS uniquement en production
-        sameSite: "Lax", // Autorise l'envoi cross-origin
+        sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax", // Autorise l'envoi cross-origin
       }
     );
     navigate("/user-details");
