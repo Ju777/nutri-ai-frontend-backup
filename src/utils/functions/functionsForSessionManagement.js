@@ -75,17 +75,16 @@ export const resendConfirmationEmail = async (
       //   ? setEmailSentErrorMessage(
       //       `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
       //     )
-      //   : 
-        setEmailSentErrorMessage(
-            `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
-          );
+      //   :
+      setEmailSentErrorMessage(
+        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+      );
 
       setDisplayEmailSentErrorPopUp(true);
 
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     setDisplayEmailSentPopUp(true);
-    
   } catch (error) {
     console.error("Erreur lors de la confirmation du compte", error);
   } finally {
@@ -148,50 +147,32 @@ export const signIn = async (
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ user: { email: email, password: password } }),
-        credentials: "include",  // Permet l'envoi de cookies en cross-origin
+        credentials: "include", // Permet l'envoi de cookies en cross-origin
       }
     );
 
-    const data = await response.json();
-    console.log(data);
+    console.log("RESPONSE SignIn : ", response);
 
     if (!response.ok) {
-      data.message === "No account or not confirmed."
-        ? setSignInErrorMessage(
-            `HTTP error! status: ${response.status}\nParamètres non reconnus. Votre compte est-il bien activé ?`
-          )
-        : setSignInErrorMessage(
-            `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
-          );
+      console.log("!response.ok : ", response.status);
 
+      setSignInErrorMessage(
+        `HTTP error! status: ${response.status}\nÉchec d'authentification. Contactez notre assistance si le problème persiste.`
+      );
+
+      setIsUserConnected(false);
       setDisplaySignInErrorPopUp(true);
-      // setShowLoader(false);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    // Store the token in a cookie
-    const expirationDate = new Date();
-    expirationDate.setFullYear(expirationDate.getFullYear() + 1);
+    const data = await response.json();
+    console.log("DATA de SignIn : ", data);
 
-    // Cookies.set(
-    //   process.env.REACT_APP_COOKIES_TOKEN_SESSION,
-    //   response.headers.get("Authorization"),
-    //   {
-    //     expires: expirationDate,
-    //     sameSite: "None",
-    //     secure: true,
-    //   }
-    // );
-
-    // Store data
-    // const data = await response.json();
-
-    // Process actions consecutively to sign up
-    console.log("Logged in successfully:", data);
+    // Handle successful sign in (e.g., redirect to users-details page)
+    // console.log("Logged in successfully:", data);
+    // setIsUserConnected(true);
     setIsUserConnected(true);
-    // setShowLoader(false);
     navigate("/user-details");
-    // Handle successful account creation (e.g., redirect to login page)
   } catch (error) {
     console.error("Error creating account:", error);
     // Handle errors (e.g., display error messages to the user)
@@ -212,18 +193,20 @@ export const signOut = async (
 ) => {
   try {
     // Retrieve the token from the cookies
-    const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
-    console.log(token);
+    // const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
+    // console.log(token);
+
     // Make a request to the backend to invalidate the session
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/users/sign_out`,
       {
         method: "DELETE",
-        headers: {
-          Authorization: Cookies.get(
-            process.env.REACT_APP_COOKIES_TOKEN_SESSION
-          ),
-        },
+        credentials: "include",
+        // headers: {
+        //   Authorization: Cookies.get(
+        //     process.env.REACT_APP_COOKIES_TOKEN_SESSION
+        //   ),
+        // },
       }
     );
 
@@ -246,10 +229,10 @@ export const signOut = async (
     console.error("Error signing out:", error);
   } finally {
     // Remove all session datas
-    Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
-      sameSite: "None",
-      secure: true,
-    });
+    // Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION, {
+    //   sameSite: "None",
+    //   secure: true,
+    // });
     localStorage.removeItem("userData");
     setUserData(null);
     setIsUserConnected(false);
@@ -260,10 +243,42 @@ export const signOut = async (
 
 // Function that checks wether a user is connected or not by
 // checking the presence of a token
-export const isUserConnected = () => {
-  return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
-    ? true
-    : false;
+export const isUserConnected = async () => {
+  // return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
+  //   ? true
+  //   : false;
+
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_BACKEND_URL}/member-data/session-status`,
+      {
+        method: "GET",
+        credentials: "include", // Inclut les cookies dans la requête
+      }
+    );
+
+    console.log("Response :", response);
+
+    if (!response.ok) {
+      throw new Error("Erreur dans la requête.");
+    }
+
+    const userData = await response.json();
+    if (userData.user_status === "Connected") {
+      console.log("Status de la connection : ", userData.user_status);
+      return true;
+    }
+
+    if (userData.user_status === "Not connected") {
+      console.log("Status de la connection : ", userData.user_status);
+      return false;
+    }
+
+    return true; // Utilisateur authentifié
+  } catch (error) {
+    console.error("Erreur d'authentification : ", error);
+    return false; // Utilisateur non authentifié
+  }
 };
 
 // Function that checks wether a user is an admin or not

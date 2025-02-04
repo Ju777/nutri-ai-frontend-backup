@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { getUserDataFromToken } from "../../utils/functions/functionsForUserAccount";
-import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
@@ -27,7 +26,6 @@ const UserDetails = () => {
     console.log("Rendu userDetails : ");
     setDisplayLoader(true);
     getUserDataFromToken(
-      Cookies.get("TokenSession"),
       setUserData,
       setGetUserDataFromTokenErrorMessage,
       setDisplayGetUserDataFromTokenErrorPopUp,

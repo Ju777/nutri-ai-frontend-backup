@@ -56,6 +56,10 @@ const GlobalNavbar = () => {
             ></img>
           </div>
 
+          <div>
+            <p>Status : {isUserConnected.toString()}</p>
+          </div>
+
           {isUserConnected ? (
             <>
               <div
@@ -123,7 +127,7 @@ const GlobalNavbar = () => {
       {displaySignUpForm && (
         <SignUpForm setDisplaySignUpForm={setDisplaySignUpForm} />
       )}
-{/* 
+      {/* 
       {displayLogoutSuccessfullPopUp && (
         <PopUpInfo
           popUpTitle="Déconnexion effectuée."
