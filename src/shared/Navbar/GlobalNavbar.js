@@ -8,10 +8,11 @@ import { useNavigate } from "react-router-dom";
 import PopUpInfo from "../PopUps/PopUpInfo";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
 import ModalLoader from "../Loader/ModalLoader";
+import { isUserConnected } from "../../utils/functions/functionsForSessionManagement";
 
 const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
-  const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
+  const [isUserConnecte, setIsUserConnecte] = useAtom(isUserConnectedAtom);
   const navigate = useNavigate();
 
   // const [displayLogoutSuccessfullPopUp, setDisplayLogoutSuccessfullPopUp] =
@@ -34,12 +35,17 @@ const GlobalNavbar = () => {
       // setDisplayLogoutSuccessfullPopUp,
       setLogoutErrorMessage,
       setDisplayLogoutErrorPopUp,
-      setIsUserConnected,
+      setIsUserConnecte,
       setUserData,
       setDisplayLoader,
       navigate
     );
   };
+
+  const checkConnectionStatus = () => {
+    console.log("lkjlkj")
+    isUserConnected();
+  }
 
   return (
     <>
@@ -57,7 +63,7 @@ const GlobalNavbar = () => {
           </div>
 
           <div>
-            <p>Status : {isUserConnected.toString()}</p>
+            <p onClick={() => checkConnectionStatus()}>Test</p>
           </div>
 
           {isUserConnected ? (
