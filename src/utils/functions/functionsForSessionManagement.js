@@ -248,7 +248,7 @@ export const signOut = async (
 
 // Function that checks wether a user is connected or not by
 // checking the presence of a token
-export const isSessionActive = async () => {
+export const isSessionActive = async (setIsUserConnected) => {
   // return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
   //   ? true
   //   : false;
@@ -258,28 +258,32 @@ export const isSessionActive = async () => {
       `${process.env.REACT_APP_BACKEND_URL}/member-data/session-status`,
       {
         method: "GET",
-        credentials: "include", // Inclut les cookies dans la requête
+        headers: {
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
+        },
       }
     );
 
-    // console.log("Response :", response);
+    console.log("RESPONSE de isSessionActive :", response);
 
     if (!response.ok) {
       throw new Error("Erreur dans la requête.");
     }
 
-    const userData = await response.json();
-    if (userData.user_status === "Connected") {
-      // console.log("Status de la connection : ", userData.user_status);
-      return true;
-    }
+    const data = await response.json();
+    console.log("DATA de isSessionActive :", data);
 
-    if (userData.user_status === "Not connected") {
-      // console.log("Status de la connection : ", userData.user_status);
+    if (data.session_status) {
+      console.log("Status de la connection : ", data.session_status);
+      setIsUserConnected(true)
+      return true;
+    } else {
+      console.log("Status de la connection : ", data.session_status);
+      setIsUserConnected(false)
       return false;
     }
-
-    return true; // Utilisateur authentifié
   } catch (error) {
     // console.error("Erreur d'authentification : ", error);
     return false; // Utilisateur non authentifié
