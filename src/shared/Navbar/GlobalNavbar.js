@@ -58,7 +58,14 @@ const GlobalNavbar = () => {
           </div>
 
           <div>
-            <p onClick={() => isSessionActive(setIsUserConnected)}>Test</p>
+            <p onClick={() => isSessionActive(setIsUserConnected)}>Status</p>
+          </div>
+
+          <div
+            onClick={() => navigate("/tests")}
+            className="navbar-menu-container"
+          >
+            Tests
           </div>
 
           {isUserConnected ? (

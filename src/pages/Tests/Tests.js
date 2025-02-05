@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { getAnswerFromAI } from "../../../utils/functions/functionsForAIManagement";
+import { getAnswerFromAI } from "../../utils/functions/functionsForAIManagement";
+import { cleanInput } from "../../utils/functions/functionsForFormsInputsManagement";
 
-const TestsManagement = () => {
+const Tests = () => {
   const [positives, setPositives] = useState([]);
   const [negatives, setNegatives] = useState([]);
   const [ingredients, setIngredients] = useState([]);
@@ -30,7 +31,7 @@ const TestsManagement = () => {
             style={{ color: "black" }} // La couleur du texte est spécifiée ici
             placeholder="Plat ou lien vers une recette"
             value={userDish} // Liaison entre l'état et l'input
-            onChange={(e) => setUserDish(e.target.value)} // Met à jour l'état lorsqu'on tape
+            onChange={(e) => setUserDish(cleanInput(e.target.value))} // Met à jour l'état lorsqu'on tape
           />
           <button
             onClick={() =>
@@ -125,4 +126,4 @@ const TestsManagement = () => {
   );
 };
 
-export default TestsManagement;
+export default Tests;

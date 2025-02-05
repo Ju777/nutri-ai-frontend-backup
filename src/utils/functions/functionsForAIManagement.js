@@ -10,7 +10,7 @@ export const getAnswerFromAI = async (
   setReceipeExecution,
   userDish
 ) => {
-  const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
+  // const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
 
   try {
     const response = await fetch(
@@ -19,7 +19,7 @@ export const getAnswerFromAI = async (
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: token, // Si tu utilises une authentification
+          // Authorization: token, // Si tu utilises une authentification
         },
         body: JSON.stringify({ userDish }),
       }
