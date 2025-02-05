@@ -13,12 +13,12 @@ import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
 import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
-import TestsManagement from "./pages/ManagementTeam/TestsManagement/TestsManagement";
 import UserDetailsEditForm from "./pages/Dashboard/components/UserDetailsEditForm";
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import UserDetails from "./pages/Dashboard/UserDetails";
 import Payment from "./pages/Payment/Payment";
 import PaymentSuccessfull from "./pages/Payment/components/PaymentSuccessfull";
+import Tests from "./pages/Tests/Tests";
 
 function App() {
   return (
@@ -45,6 +45,8 @@ function App() {
             element={<ResendConfirmationEmail />}
           />
 
+          <Route path="tests" element={<Tests />} />
+
           <Route element={<NeedAuthentication />}>
             <Route path="user-details" element={<UserDetails />} />
             <Route
@@ -57,7 +59,10 @@ function App() {
             />
 
             <Route path="payment" element={<Payment />} />
-            <Route path="payment/payment-successfull" element={<PaymentSuccessfull />} />
+            <Route
+              path="payment/payment-successfull"
+              element={<PaymentSuccessfull />}
+            />
 
             <Route element={<NeedAnAdminRole />}>
               <Route
@@ -66,7 +71,6 @@ function App() {
               >
                 <Route index element={<Management />} />
                 <Route path="users" element={<UsersManagement />} />
-                <Route path="tests" element={<TestsManagement />} />
               </Route>
             </Route>
           </Route>
