@@ -182,7 +182,7 @@ export const signIn = async (
     );
     navigate("/user-details");
   } catch (error) {
-    console.error("Error creating account:", error);
+    console.error("Error in sign in :", error);
     // Handle errors (e.g., display error messages to the user)
   } finally {
     setDisplayLoader(false);
