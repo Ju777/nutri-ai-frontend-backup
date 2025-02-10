@@ -1,7 +1,7 @@
 {
-  "short_name": "API Template",
+  "short_name": "nutri-ai",
   "name": "Create React App Sample",
-  "description": "This is a sample application created with Create React App.",
+  "description": "This is application created with Create React App, using AI to find healthy plates.",
   "icons": [
     {
       "src": "favicon.ico",
