@@ -19,8 +19,18 @@ import UserDetails from "./pages/Dashboard/UserDetails";
 import Payment from "./pages/Payment/Payment";
 import PaymentSuccessfull from "./pages/Payment/components/PaymentSuccessfull";
 import Tests from "./pages/Tests/Tests";
+import { useEffect } from "react";
+import { useSetAtom } from "jotai";
+import { isUserConnectedAtom } from "./atoms/SessionAtom";
+import { isSessionActive } from "./utils/functions/functionsForSessionManagement";
 
 function App() {
+  const setIsUserConnected = useSetAtom(isUserConnectedAtom);
+
+  useEffect(() => {
+    isSessionActive(setIsUserConnected);
+  }, [setIsUserConnected]);
+
   return (
     <BrowserRouter>
       <Routes>
