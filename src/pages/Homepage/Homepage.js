@@ -15,7 +15,7 @@ const Homepage = () => {
   return (
     <>
       <div>
-        <h1 className="text-center">ACCUEIL</h1>
+        <h1 className="text-center">ACCUEIL / PREVIEW</h1>
       </div>
 
       {/* <div>
