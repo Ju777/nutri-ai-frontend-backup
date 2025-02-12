@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 
 const Homepage = () => {
   useEffect(() => {
-    // Test d'injection de script malveillant
+    // Test de la Content Security Policy (CSP) : injection de script
     // const script = document.createElement("script");
     // script.innerHTML = 'alert("Test d\'injection de script !");'; // Script malveillant corrigé
     // document.body.appendChild(script); // Ajout du script à la page
