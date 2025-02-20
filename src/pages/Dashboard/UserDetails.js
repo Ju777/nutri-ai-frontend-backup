@@ -66,17 +66,17 @@ const UserDetails = () => {
             </div>
             <div>
               <div>
-                <label>Prénom</label>
+                <label>Pseudo</label>
               </div>
-              <div>{userData.firstname}</div>
+              <div>{userData.nickname}</div>
             </div>
 
-            <div>
+            {/* <div>
               <div>
                 <label>Nom</label>
               </div>
               <div>{userData.lastname}</div>
-            </div>
+            </div> */}
 
             <div>
               <div>
