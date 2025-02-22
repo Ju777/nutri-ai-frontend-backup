@@ -42,41 +42,61 @@ export const getUserDataFromToken = async (
   }
 };
 
-// Function that edit the connected user information from token
+// Function that edit user details (only nickname so far)
 export const editUserDetails = async (
-  token,
+  setDisplayLoader,
   userId,
-  data,
-  setUpdateUserDataErrorMessage,
-  setDisplayUpdateUserDataErrorPopUp,
-  navigate
+  userUpdatedNickname,
+  setUserData,
+  setNicknameEditionErrorMessage,
+  setDisplayNicknameEditionErrorPopUp
 ) => {
+  setDisplayLoader(true);
+
   try {
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/members/${userId}`,
       {
         method: "PATCH",
         headers: {
-          Authorization: token,
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(userUpdatedNickname),
       }
     );
 
-    if (!response.ok) {
-      setUpdateUserDataErrorMessage(
-        `Erreur : ${response.status} ${response.statusText}.\nImpossible de récupérer vos informations.\nContactez notre assistance si le problème persiste.`
+    // Gestion de l'erreur 409 (pseudo déjà pris)
+    if (response.status === 409) {
+      setNicknameEditionErrorMessage(
+        "Ce pseudo est déjà utilisé. Veuillez en choisir un autre."
       );
-      setDisplayUpdateUserDataErrorPopUp(true);
+      setDisplayNicknameEditionErrorPopUp(true);
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    console.log(await response.json());
+    // Gestion des autres erreurs HTTP
+    if (!response.ok) {
+      setNicknameEditionErrorMessage(
+        `Erreur : ${response.status} ${response.statusText}.\nImpossible de mettre à jour vos informations.\nContactez notre assistance si le problème persiste.`
+      );
+      setDisplayNicknameEditionErrorPopUp(true);
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
 
-    navigate("/user-details");
+    // // Si tout va bien, récupérer la réponse JSON et rediriger l'utilisateur
+    const data = await response.json();
+    console.log(data);
+    setUserData(data.user);
   } catch (error) {
-    console.error("Error getting user informations:", error);
+    console.error(
+      "Erreur lors de la mise à jour des informations de l'utilisateur :",
+      error
+    );
+  } finally {
+    setDisplayLoader(false);
   }
 };
 
