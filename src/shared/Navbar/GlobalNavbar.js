@@ -3,12 +3,14 @@ import logo from "../../images/logo_seul.png";
 import SignUpForm from "../../pages/SignUp/SignUpForm";
 import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
-import { signOut } from "../../utils/functions/functionsForSessionManagement";
+import {
+  signOut,
+  isSessionActive,
+} from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
 import PopUpInfo from "../PopUps/PopUpInfo";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
 import ModalLoader from "../Loader/ModalLoader";
-import { isSessionActive } from "../../utils/functions/functionsForSessionManagement";
 
 const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);

@@ -23,6 +23,9 @@ const UserDetails = () => {
   const [displayNicknameEditionForm, setDisplayNicknameEditionForm] =
     useState(false);
 
+  const [displayUpdatePasswordPopUp, setDisplayUpdatePasswordPopUp] =
+    useState(false);
+
   useEffect(() => {
     console.log("On est dans UserDetails.js.");
     setDisplayLoader(true);
@@ -97,6 +100,12 @@ const UserDetails = () => {
             )}
           </div>
 
+          <div>
+            <button onClick={() => setDisplayUpdatePasswordPopUp(true)}>
+              Changer le mot de passe
+            </button>
+          </div>
+
           {/* <div>
               <div>
                 <label>Nom</label>
@@ -118,6 +127,14 @@ const UserDetails = () => {
           popUpTitle="Erreur de récupération des données"
           popUpText={getUserDataFromTokenErrorMessage}
           setDisplayPopUp={setDisplayGetUserDataFromTokenErrorPopUp}
+        />
+      )}
+
+      {displayUpdatePasswordPopUp && (
+        <PopUpInfo
+          popUpTitle="Instructions"
+          popUpText="Pour changer votre mot de passe déconnectez-vous et cliquez sur 'Réinitialiser le mot de passe ?'."
+          setDisplayPopUp={setDisplayUpdatePasswordPopUp}
         />
       )}
     </>

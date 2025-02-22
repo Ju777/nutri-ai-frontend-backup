@@ -46,7 +46,7 @@ function App() {
             path="reset-user-password"
             element={<SendResetPasswordInstructions />}
           />
-          <Route path="new_password/:token" element={<ResetPasswordForm />} />
+          <Route path="new-password/:token" element={<ResetPasswordForm />} />
           <Route path="contact" element={<Contact />} />
 
           <Route
