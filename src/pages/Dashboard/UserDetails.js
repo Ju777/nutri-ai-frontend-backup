@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { getUserDataFromToken } from "../../utils/functions/functionsForUserAccount";
-import { useNavigate } from "react-router-dom";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 import ModalLoader from "../../shared/Loader/ModalLoader";
+
+import UserNicknameEditForm from "./components/UserNicknameEditForm";
 
 const UserDetails = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
@@ -19,8 +20,7 @@ const UserDetails = () => {
   ] = useState(false);
 
   const [displayLoader, setDisplayLoader] = useState(false);
-
-  const navigate = useNavigate();
+  const [displayNicknameEdition, setDisplayNicknameEdition] = useState(false);
 
   useEffect(() => {
     console.log("On est dans UserDetails.js.");
@@ -38,60 +38,78 @@ const UserDetails = () => {
       {displayLoader && <ModalLoader />}
 
       {userData && (
-        <>
-          <div className="form-container">
-            <div className="title-container">
-              <h1>Vos informations</h1>
+        <div className="form-container">
+          <div className="title-container">
+            <h1>Vos informations</h1>
+          </div>
+
+          <div>
+            <div>Email</div>
+            <div>{userData.email}</div>
+          </div>
+
+          {/* Code for a possible avatar update option
+          <div>
+            <div>
+              
+              {process.env.NODE_ENV === "development" && (
+                <img
+                  src={process.env.REACT_APP_BACKEND_URL + userData.avatar_url}
+                  alt="avatar"
+                />
+              )}
+
+              
+              {process.env.NODE_ENV === "production" && (
+                <img src={userData.avatar_url} alt="avatar" />
+              )}
             </div>
             <div>
-              <div>
-                {/* Use a local storage in development */}
-                {process.env.NODE_ENV === "development" && (
-                  <img
-                    src={
-                      process.env.REACT_APP_BACKEND_URL + userData.avatar_url
-                    }
-                    alt="avatar"
-                  />
-                )}
-
-                {/* Use a cloud storage in production */}
-                {process.env.NODE_ENV === "production" && (
-                  <img src={userData.avatar_url} alt="avatar" />
-                )}
-              </div>
-              <div onClick={() => navigate("/user-details-edition/avatar")}>
+              <button onClick={() => navigate("/user-details-edition/avatar")}>
                 Changer la photo
-              </div>
+              </button>
             </div>
+          </div>
+          */}
+
+          <div>
             <div>
-              <div>
-                <label>Pseudo</label>
-              </div>
-              <div>{userData.nickname}</div>
+              <label htmlFor="nickname">Pseudo</label>
             </div>
 
-            {/* <div>
+            {displayNicknameEdition ? (
+              <div className="form-container">
+                <UserNicknameEditForm
+                  setDisplayLoader={setDisplayLoader}
+                  setDisplayNicknameEdition={setDisplayNicknameEdition}
+                />
+              </div>
+            ) : (
+              <div>
+                <div>{userData.nickname}</div>
+                <div>
+                  <button onClick={() => setDisplayNicknameEdition(true)}>
+                    Modifier
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* <div>
               <div>
                 <label>Nom</label>
               </div>
               <div>{userData.lastname}</div>
             </div> */}
 
-            <div>
-              <div>
-                <label>Email</label>
-              </div>
-              <div>{userData.email}</div>
-            </div>
-
-            <div>
-              <button onClick={() => navigate("/user-details-edition")}>
-                Modifier
-              </button>
-            </div>
-          </div>
-        </>
+          {/* 
+          <div>
+            <button onClick={() => navigate("/user-details-edition")}>
+              Modifier
+            </button>
+          </div> */}
+        </div>
       )}
 
       {displayGetUserDataFromTokenErrorPopUp && (

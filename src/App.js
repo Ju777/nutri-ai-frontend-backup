@@ -13,7 +13,6 @@ import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
 import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
-import UserDetailsEditForm from "./pages/Dashboard/components/UserDetailsEditForm";
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import UserDetails from "./pages/Dashboard/UserDetails";
 import Payment from "./pages/Payment/Payment";
@@ -59,10 +58,7 @@ function App() {
 
           <Route element={<NeedAuthentication />}>
             <Route path="user-details" element={<UserDetails />} />
-            <Route
-              path="user-details-edition"
-              element={<UserDetailsEditForm />}
-            />
+
             <Route
               path="user-details-edition/avatar"
               element={<UserAvatarEditForm />}
