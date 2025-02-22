@@ -20,7 +20,8 @@ const UserDetails = () => {
   ] = useState(false);
 
   const [displayLoader, setDisplayLoader] = useState(false);
-  const [displayNicknameEdition, setDisplayNicknameEdition] = useState(false);
+  const [displayNicknameEditionForm, setDisplayNicknameEditionForm] =
+    useState(false);
 
   useEffect(() => {
     console.log("On est dans UserDetails.js.");
@@ -77,18 +78,18 @@ const UserDetails = () => {
               <label htmlFor="nickname">Pseudo</label>
             </div>
 
-            {displayNicknameEdition ? (
+            {displayNicknameEditionForm ? (
               <div className="form-container">
                 <UserNicknameEditForm
                   setDisplayLoader={setDisplayLoader}
-                  setDisplayNicknameEdition={setDisplayNicknameEdition}
+                  setDisplayNicknameEditionForm={setDisplayNicknameEditionForm}
                 />
               </div>
             ) : (
               <div>
                 <div>{userData.nickname}</div>
                 <div>
-                  <button onClick={() => setDisplayNicknameEdition(true)}>
+                  <button onClick={() => setDisplayNicknameEditionForm(true)}>
                     Modifier
                   </button>
                 </div>

@@ -49,7 +49,8 @@ export const editUserDetails = async (
   userUpdatedNickname,
   setUserData,
   setNicknameEditionErrorMessage,
-  setDisplayNicknameEditionErrorPopUp
+  setDisplayNicknameEditionErrorPopUp,
+  setDisplayNicknameEditionForm
 ) => {
   setDisplayLoader(true);
 
@@ -90,6 +91,7 @@ export const editUserDetails = async (
     const data = await response.json();
     console.log(data);
     setUserData(data.user);
+    setDisplayNicknameEditionForm(false);
   } catch (error) {
     console.error(
       "Erreur lors de la mise à jour des informations de l'utilisateur :",

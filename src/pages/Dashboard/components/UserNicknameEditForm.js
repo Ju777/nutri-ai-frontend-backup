@@ -9,7 +9,7 @@ import PropTypes from "prop-types";
 
 const UserNicknameEditForm = ({
   setDisplayLoader,
-  setDisplayNicknameEdition,
+  setDisplayNicknameEditionForm,
 }) => {
   const [userData, setUserData] = useAtom(userDataAtom);
   const [nicknameEditionErrorMessage, setNicknameEditionErrorMessage] =
@@ -39,10 +39,9 @@ const UserNicknameEditForm = ({
       userUpdatedNickname,
       setUserData,
       setNicknameEditionErrorMessage,
-      setDisplayNicknameEditionErrorPopUp
+      setDisplayNicknameEditionErrorPopUp,
+      setDisplayNicknameEditionForm
     );
-
-    setDisplayNicknameEdition(false);
   };
 
   return (
@@ -70,7 +69,7 @@ const UserNicknameEditForm = ({
         <div>
           <button
             type="button"
-            onClick={() => setDisplayNicknameEdition(false)}
+            onClick={() => setDisplayNicknameEditionForm(false)}
           >
             <IoIosCloseCircle className="icon-close-button-container" />
           </button>
@@ -91,7 +90,7 @@ const UserNicknameEditForm = ({
 // Déclaration des PropTypes pour garantir que les props sont bien transmises et du bon type
 UserNicknameEditForm.propTypes = {
   setDisplayLoader: PropTypes.func.isRequired,
-  setDisplayNicknameEdition: PropTypes.func.isRequired,
+  setDisplayNicknameEditionForm: PropTypes.func.isRequired,
 };
 
 export default UserNicknameEditForm;
