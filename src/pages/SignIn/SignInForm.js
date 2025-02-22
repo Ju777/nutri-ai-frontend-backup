@@ -113,7 +113,7 @@ const SignInForm = () => {
         </form>
 
         <div onClick={() => navigate("/reset-user-password")}>
-          Mot de passe perdu ?
+          Réinitialiser le mot de passe ?
         </div>
         <div onClick={() => navigate("/sign-up")}>Créer un compte ?</div>
       </div>

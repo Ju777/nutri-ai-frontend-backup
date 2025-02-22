@@ -1,6 +1,6 @@
 import React from "react";
 
-const CGV = () => {
+const Cgv = () => {
   return (
     <>
       <div className="policy-container">
@@ -191,4 +191,4 @@ const CGV = () => {
   );
 };
 
-export default CGV;
+export default Cgv;

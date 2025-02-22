@@ -39,7 +39,7 @@ const ResetPasswordForm = () => {
 
   const navigate = useNavigate();
 
-  const [display, setDisplayLoader] = useState(false);
+  const [displayLoader, setDisplayLoader] = useState(false);
 
   useEffect(() => {
     setCaptcha(generateCaptcha());
@@ -90,7 +90,7 @@ const ResetPasswordForm = () => {
 
   return (
     <>
-      {display && <ModalLoader />}
+      {displayLoader && <ModalLoader />}
 
       <div className="form-container">
         <form onSubmit={handleSubmit}>

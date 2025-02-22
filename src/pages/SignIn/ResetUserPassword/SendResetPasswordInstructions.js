@@ -73,10 +73,11 @@ const SendResetPasswordInstructions = () => {
           </div>
           <div>
             <div>
-              <label>votre email</label>
+              <label htmlFor="email">votre email</label>
             </div>
             <div>
               <input
+                id="email"
                 type="email"
                 name="email"
                 className="text-input"
@@ -128,9 +129,8 @@ const SendResetPasswordInstructions = () => {
           <div id="pop-up-container">
             <div id="pop-up-title-container">Instructions envoyées !</div>
             <div id="pop-up-text-container">
-              Si cette adresse est bien enregistrée chez nous, un email lui a
-              été envoyé contenant les instructions pour réinitialiser votre mot
-              de passe.
+              Si cette adresse est bien enregistrée, un email a été envoyé avec
+              les instructions pour réinitialiser votre mot de passe.
             </div>
 
             <div>

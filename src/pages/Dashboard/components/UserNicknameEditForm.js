@@ -53,7 +53,7 @@ const UserNicknameEditForm = ({
             id="nickname"
             name="nickname"
             className="text-input"
-            maxLength={50}
+            maxLength={30}
             placeholder={userData.nickname}
             required
             aria-label="Pseudo"
