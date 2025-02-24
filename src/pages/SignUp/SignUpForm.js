@@ -24,7 +24,7 @@ const SignUpForm = () => {
   const [signUpErrorMessage, setSignUpErrorMessage] = useState("");
   const [displaySignUpErrorPopUp, setDisplaySignUpErrorPopUp] = useState(false);
 
-  const [displayCGUPopUp, setDisplayCGUPopUP] = useState(false);
+  const [displayCGUPopUp, setDisplayCGUPopUp  ] = useState(false);
   const [displayPrivacyPolicyPopUp, setDisplayPrivacyPolicyPopUp] =
     useState(false);
   const [displayCookiesPolicyPopUp, setDisplayCookiesPolicyPopUp] =
@@ -98,11 +98,12 @@ const SignUpForm = () => {
           </div>
           <div>
             <div>
-              <label>email</label>
+              <label htmlFor="email">email</label>
             </div>
             <div>
               <input
-                type="email"
+                id="email"
+                type="text"
                 name="email"
                 className="text-input"
                 required
@@ -111,7 +112,7 @@ const SignUpForm = () => {
           </div>
           <div>
             <div>
-              <label>
+              <label htmlFor="password">
                 mot de passe
                 <br /> au minimum 12 signes mélangeant des majuscules, des
                 minuscules, des chiffres et des caractères spéciaux !@#$%^&* .
@@ -119,6 +120,7 @@ const SignUpForm = () => {
             </div>
             <div>
               <input
+                id="password"
                 type="password"
                 name="password"
                 className="text-input"
@@ -128,10 +130,11 @@ const SignUpForm = () => {
           </div>
           <div>
             <div>
-              <label>confirmer le mot de passe</label>
+              <label htmlFor="confirmed">confirmer le mot de passe</label>
             </div>
             <div>
               <input
+                id="confirmed"
                 type="password"
                 name="confirmed"
                 className="text-input"
@@ -161,35 +164,39 @@ const SignUpForm = () => {
           </div>
         </form>
 
-        <div onClick={() => navigate("/login")}>Déjà inscrit ?</div>
-        <div onClick={() => navigate("/resend-confirmation-email")}>
-          Renvoyer l'email d'activation ?
+        <div>
+          <button onClick={() => navigate("/login")}>Déjà inscrit ?</button>
+        </div>
+        <div>
+          <button onClick={() => navigate("/resend-confirmation-email")}>
+            Renvoyer l'email d'activation ?
+          </button>
         </div>
 
         <div id="policies-disclaimer-container">
           En vous inscrivant, vous acceptez nos{" "}
-          <span
-            onClick={() => setDisplayCGUPopUP(true)}
+          <button
+            onClick={() => setDisplayCGUPopUp (true)}
             className="cursor-pointer font-family-designosaur"
           >
             Conditions générales d'utilisation
-          </span>
+          </button>
           . Découvrez comment nous recueillons, utilisons et partageons vos
           données en lisant notre{" "}
-          <span
+          <button
             onClick={() => setDisplayPrivacyPolicyPopUp(true)}
             className="cursor-pointer font-family-designosaur"
           >
             Politique de confidentialité
-          </span>{" "}
+          </button>{" "}
           et comment nous utilisons les cookies et autres technologies
           similaires en consultant notre{" "}
-          <span
+          <button
             onClick={() => setDisplayCookiesPolicyPopUp(true)}
             className="cursor-pointer font-family-designosaur"
           >
             Politique d’utilisation des cookies
-          </span>
+          </button>{" "}
           .
         </div>
       </div>
@@ -230,7 +237,7 @@ const SignUpForm = () => {
         <PopUpInfo
           popUpTitle="Conditions générales d'utilisation"
           popUpText="Dernière mise à jour le 01/01/2024"
-          setDisplayPopUp={setDisplayCGUPopUP}
+          setDisplayPopUp={setDisplayCGUPopUp }
         />
       )}
 
