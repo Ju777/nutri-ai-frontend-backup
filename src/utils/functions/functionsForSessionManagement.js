@@ -10,6 +10,8 @@ export const signUp = async (
   setDisplayValidateYourRegistrationPopUp
 ) => {
   try {
+    setDisplayLoader(true); // Assure-toi que le loader est actif pendant l'opération
+
     const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users`, {
       method: "POST",
       headers: {
@@ -19,25 +21,33 @@ export const signUp = async (
     });
 
     const data = await response.json();
-    console.log(data);
+    console.log(data.message)
+
     if (!response.ok) {
+      // Si Devise renvoie des erreurs liées à des champs (ex : email déjà pris)
+      if (data.message) {
+        // Exemple : { "email": ["has already been taken"] }
+        setSignUpErrorMessage(data.message.join(" * "));
+        setDisplaySignUpErrorPopUp(true);
+        throw new Error(data.message);
+      }
+
+      // Si une erreur générique survient (par exemple, mauvaise requête)
       setSignUpErrorMessage(
         `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
       );
-
       setDisplaySignUpErrorPopUp(true);
-
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    // Process actions consecutively to sign up
+    // Inscription réussie mais non confirmée
     console.log("Account created successfully, but not confirmed yet:", data);
-
     setDisplayValidateYourRegistrationPopUp(true);
+
   } catch (error) {
     console.error("Error creating account:", error);
   } finally {
-    setDisplayLoader(false);
+    setDisplayLoader(false); // Désactive le loader après l'opération
   }
 };
 
