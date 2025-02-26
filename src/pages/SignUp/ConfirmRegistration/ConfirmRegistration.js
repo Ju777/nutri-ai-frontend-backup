@@ -21,22 +21,24 @@ const ConfirmRegistration = () => {
   return (
     <>
       {displayLoader && <ModalLoader />}
-      
+
       <h1>Activation de votre compte</h1>
 
-      <div
-        onClick={() => {
-          setDisplayLoader(true);
-          confirmAccount(
-            token,
-            setConfirmationResult,
-            setDisplayConfirmationResult,
-            setConfirmationErrorMessage,
-            setDisplayLoader
-          );
-        }}
-      >
-        <button>Je valide !</button>
+      <div>
+        <button
+          onClick={() => {
+            setDisplayLoader(true);
+            confirmAccount(
+              token,
+              setConfirmationResult,
+              setDisplayConfirmationResult,
+              setConfirmationErrorMessage,
+              setDisplayLoader
+            );
+          }}
+        >
+          Je valide !
+        </button>
       </div>
 
       {confirmationResult &&
