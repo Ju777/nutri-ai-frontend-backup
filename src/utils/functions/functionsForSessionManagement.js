@@ -10,57 +10,64 @@ export const signUp = async (
   setDisplayValidateYourRegistrationPopUp
 ) => {
   try {
-    setDisplayLoader(true); // Assure-toi que le loader est actif pendant l'opération
+    setDisplayLoader(true);
 
     const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/users`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ user: { email: email, password: password } }),
+      body: JSON.stringify({ user: { email, password } }),
     });
 
     const data = await response.json();
-    console.log(data.message)
 
     if (!response.ok) {
-      // Si Devise renvoie des erreurs liées à des champs (ex : email déjà pris)
-      if (data.message) {
-        // Exemple : { "email": ["has already been taken"] }
-        setSignUpErrorMessage(data.message.join(" * "));
-        setDisplaySignUpErrorPopUp(true);
-        throw new Error(data.message);
+      console.error("Erreur lors de l'inscription :", data);
+
+      let errorMessage;
+
+      if (Array.isArray(data.message)) {
+        errorMessage = data.message.join(" - ");
+      } else if (data.message) {
+        errorMessage = data.message;
+      } else {
+        errorMessage = `Erreur ${response.status} : ${response.statusText}`;
       }
 
-      // Si une erreur générique survient (par exemple, mauvaise requête)
-      setSignUpErrorMessage(
-        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
-      );
+      setSignUpErrorMessage(errorMessage);
       setDisplaySignUpErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new Error(errorMessage);
     }
 
-    // Inscription réussie mais non confirmée
-    console.log("Account created successfully, but not confirmed yet:", data);
+    // Success
+    console.log("Compte créé avec succès (en attente de confirmation) :", data);
     setDisplayValidateYourRegistrationPopUp(true);
-
   } catch (error) {
-    console.error("Error creating account:", error);
+    if (error instanceof TypeError) {
+      console.error("Erreur réseau : serveur injoignable", error);
+      setSignUpErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+      setDisplaySignUpErrorPopUp(true);
+    } else {
+      console.error("Erreur inattendue lors de l'inscription :", error);
+    }
   } finally {
-    setDisplayLoader(false); // Désactive le loader après l'opération
+    setDisplayLoader(false);
   }
 };
 
 // Function that send a new confirmation email
 export const resendConfirmationEmail = async (
-  // token,
   email,
   setDisplayEmailSentPopUp,
   setEmailSentErrorMessage,
   setDisplayEmailSentErrorPopUp,
   setDisplayLoader
 ) => {
-  console.log("resendConfirmationmail envoyé sur ", email);
+  console.log("Resend confirmation email envoyé à :", email);
+  setDisplayLoader(true);
 
   try {
     const response = await fetch(
@@ -68,35 +75,48 @@ export const resendConfirmationEmail = async (
       {
         method: "POST",
         headers: {
-          // Authorization: token,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ user: { email: email } }),
+        body: JSON.stringify({ user: { email } }),
       }
     );
 
     const data = await response.json();
 
-    console.log(response);
-    console.log(data);
-
     if (!response.ok) {
-      // data.error === "User is already confirmed."
-      //   ? setEmailSentErrorMessage(
-      //       `Une erreur est survenue : ${response.status} ${response.statusText}.\nCe compte a déjà été activé.`
-      //     )
-      //   :
-      setEmailSentErrorMessage(
-        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+      console.error(
+        "Erreur lors de l'envoi de l'email de confirmation :",
+        data
       );
 
-      setDisplayEmailSentErrorPopUp(true);
+      let errorMessage;
+      if (data.error === "User is already confirmed.") {
+        errorMessage = "Ce compte a déjà été activé.";
+      } else if (data.message) {
+        errorMessage = Array.isArray(data.message)
+          ? data.message.join("\n")
+          : data.message;
+      } else {
+        errorMessage = `Erreur ${response.status} : ${response.statusText}`;
+      }
 
-      throw new Error(`HTTP error! status: ${response.status}`);
+      setEmailSentErrorMessage(errorMessage);
+      setDisplayEmailSentErrorPopUp(true);
+      throw new Error(errorMessage);
     }
+
+    console.log("Email de confirmation renvoyé avec succès.");
     setDisplayEmailSentPopUp(true);
   } catch (error) {
-    console.error("Erreur lors de la confirmation du compte", error);
+    if (error instanceof TypeError) {
+      console.error("Erreur réseau : serveur injoignable", error);
+      setEmailSentErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+      setDisplayEmailSentErrorPopUp(true);
+    } else {
+      console.error("Erreur inattendue :", error);
+    }
   } finally {
     setDisplayLoader(false);
   }
@@ -110,30 +130,46 @@ export const confirmAccount = async (
   setConfirmationErrorMessage,
   setDisplayLoader
 ) => {
-  // setShowLoader(true);
+  setDisplayLoader(true);
 
   try {
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/users/confirmation?confirmation_token=${token}`
     );
 
+    const data = await response.json(); // On parse le JSON une seule fois
+
     if (response.ok) {
-      // Gérer la réponse en cas de succès
-      console.log("Compte confirmé avec succès");
+      console.log("confirmAccount -> Compte confirmé avec succès");
       setConfirmationResult("confirmed");
-      setDisplayConfirmationResult(true);
     } else {
-      // Gérer les erreurs
-      console.error("Erreur lors de la confirmation du compte");
+      console.error(
+        "confirmAccount -> Erreur lors de la confirmation du compte :",
+        data
+      );
+
+      // Vérifier si le backend a renvoyé un tableau d'erreurs
+      const errorMessage = Array.isArray(data.error)
+        ? data.error.join(" - ")
+        : data.error || `${response.status} ${response.statusText}`;
+
       setConfirmationErrorMessage(
-        `Une erreur est survenue : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`
+        `Une erreur est survenue : ${errorMessage}. Contactez notre assistance si le problème persiste.`
       );
       setConfirmationResult("not confirmed");
-      setDisplayConfirmationResult(true);
     }
   } catch (error) {
-    console.error("Erreur lors de la confirmation du compte", error);
+    console.error(
+      "confirmAccount -> Erreur réseau lors de la confirmation du compte",
+      error
+    );
+
+    setConfirmationErrorMessage(
+      "Impossible de contacter le serveur. Vérifiez votre connexion internet et réessayez."
+    );
+    setConfirmationResult("not confirmed");
   } finally {
+    setDisplayConfirmationResult(true); // On affiche le résultat dans tous les cas
     setDisplayLoader(false);
   }
 };
@@ -149,6 +185,8 @@ export const signIn = async (
   navigate
 ) => {
   try {
+    setDisplayLoader(true);
+
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/users/sign_in`,
       {
@@ -156,44 +194,59 @@ export const signIn = async (
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ user: { email: email, password: password } }),
+        body: JSON.stringify({ user: { email, password } }),
         // credentials: "include", // Permet l'envoi de cookies en cross-origin
       }
     );
 
-    console.log("RESPONSE SignIn : ", response);
-
     if (!response.ok) {
-      console.log("!response.ok : ", response.status);
+      let errorMessage =
+        "Vérifiez vos identifiants. (Avez-vous bien cliqué sur le lien présent dans l'email de confirmation d'inscription ?)";
 
-      setSignInErrorMessage(
-        `HTTP error! status: ${response.status}\nÉchec d'authentification. Contactez notre assistance si le problème persiste.`
-      );
+      // Gestion d'erreurs spécifiques renvoyées par l'API
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join("\n")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
 
-      setIsUserConnected(false);
-      setDisplaySignInErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
-    console.log("DATA de SignIn : ", data);
+    console.log("Connexion réussie :", data);
 
-    // Handle successful sign in (e.g., redirect to users-details page)
-    // console.log("Logged in successfully:", data);
-    setIsUserConnected(true);
+    // Sauvegarde du token dans un cookie sécurisé
     Cookies.set(
       process.env.REACT_APP_COOKIES_TOKEN_SESSION,
       response.headers.get("Authorization"),
       {
-        expires: new Date(Date.now() + 60 * 60 * 1000), // 1 heure
-        secure: window.location.protocol === "https:", // HTTPS uniquement en production
-        sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax", // Autorise l'envoi cross-origin
+        expires: new Date(Date.now() + 60 * 60 * 1000), // Expiration après 1h
+        secure: window.location.protocol === "https:", // HTTPS uniquement en prod
+        sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax", // Cross-origin en prod
       }
     );
+
+    setIsUserConnected(true);
     navigate("/user-details");
   } catch (error) {
-    console.error("Error in sign in :", error);
-    // Handle errors (e.g., display error messages to the user)
+    console.error("Erreur lors de la connexion :", error);
+
+    if (error instanceof TypeError) {
+      setSignInErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setSignInErrorMessage(error.message);
+    }
+
+    setIsUserConnected(false);
+    setDisplaySignInErrorPopUp(true);
   } finally {
     setDisplayLoader(false);
   }
@@ -201,7 +254,6 @@ export const signIn = async (
 
 // Function to sign out
 export const signOut = async (
-  // setDisplayLogoutSuccessfullPopUp,
   setLogoutErrorMessage,
   setDisplayLogoutErrorPopUp,
   setIsUserConnected,
@@ -210,43 +262,52 @@ export const signOut = async (
   navigate
 ) => {
   try {
-    // Retrieve the token from the cookies
-    // const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
-    // console.log(token);
+    setDisplayLoader(true);
 
-    // Make a request to the backend to invalidate the session
+    const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
+
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/users/sign_out`,
       {
         method: "DELETE",
-        // credentials: "include",
         headers: {
-          Authorization: Cookies.get(
-            process.env.REACT_APP_COOKIES_TOKEN_SESSION
-          ),
+          Authorization: token,
         },
       }
     );
 
     if (!response.ok) {
-      setLogoutErrorMessage(
-        `HTTP error! status: ${response.status}\nContactez notre assistance si le problème persiste.`
-      );
+      let errorMessage = `Erreur de déconnexion : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`;
 
-      setDisplayLogoutErrorPopUp(true);
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join("\n")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
 
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new Error(errorMessage);
     }
 
-    // Store data
-    const data = await response.json();
-    console.log("Signed out successfull", data);
-
-    // setDisplayLogoutSuccessfullPopUp(true);
+    console.log("Déconnexion réussie");
   } catch (error) {
-    console.error("Error signing out:", error);
+    console.error("Erreur lors de la déconnexion :", error);
+
+    if (error instanceof TypeError) {
+      setLogoutErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setLogoutErrorMessage(error.message);
+    }
+
+    setDisplayLogoutErrorPopUp(true);
   } finally {
-    // Remove all session datas
+    // Nettoyage des données de session
     Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
     localStorage.removeItem("userData");
     setUserData(null);
@@ -256,51 +317,44 @@ export const signOut = async (
   }
 };
 
-// Function that checks wether a user is connected or not by
-// checking the presence of a token
+// Function that checks wether a user is connected or not
 export const isSessionActive = async (setIsUserConnected) => {
-  // return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION)
-  //   ? true
-  //   : false;
-
   try {
+    // Appel au backend pour vérifier l'état de la session
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/member-data/session-status`,
       {
         method: "GET",
         headers: {
-          Authorization: Cookies.get(
-            process.env.REACT_APP_COOKIES_TOKEN_SESSION
-          ),
+          Authorization:
+            Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION) || "",
         },
       }
     );
-
-    console.log("RESPONSE de isSessionActive :", response);
 
     if (!response.ok) {
       throw new Error("Erreur dans la requête.");
     }
 
     const data = await response.json();
-    console.log("DATA de isSessionActive :", data);
 
-    if (data.session_status) {
-      console.log("Status de la connection : ", data.session_status);
-      setIsUserConnected(true)
-      return true;
-    } else {
-      console.log("Status de la connection : ", data.session_status);
-      setIsUserConnected(false)
-      return false;
-    }
+    // Vérification du statut de la session renvoyée par le backend
+    const isActive = data.session_status === true;
+
+    console.log("Statut de la session :", isActive ? "ACTIVE" : "INACTIVE");
+
+    setIsUserConnected(isActive);
+    return isActive;
   } catch (error) {
-    // console.error("Erreur d'authentification : ", error);
-    return false; // Utilisateur non authentifié
+    console.error("Erreur lors de la vérification de la session :", error);
+
+    // En cas d'erreur, on considère que la session est inactive
+    setIsUserConnected(false);
+    return false;
   }
 };
 
 // Function that checks wether a user is an admin or not
 export const isUserAdmin = (role) => {
-  return role === "admin" ? true : false;
+  return role === "admin";
 };

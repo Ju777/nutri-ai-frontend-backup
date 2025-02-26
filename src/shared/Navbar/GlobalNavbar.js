@@ -16,25 +16,17 @@ const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
   const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
   const navigate = useNavigate();
-
-  // const [displayLogoutSuccessfullPopUp, setDisplayLogoutSuccessfullPopUp] =
-  //   useState(false);
-
   const [displayLogoutErrorPopUp, setDisplayLogoutErrorPopUp] = useState(false);
   const [logoutErrorMessage, setLogoutErrorMessage] = useState(null);
-
   const [userData, setUserData] = useAtom(userDataAtom);
-
   const [displaySignOutConfirmationPopUp, setDisplaySignOutConfirmationPopUp] =
     useState(false);
-
   const [displayLoader, setDisplayLoader] = useState(false);
 
   const handleSignOut = () => {
     setDisplaySignOutConfirmationPopUp(false);
     setDisplayLoader(true);
     signOut(
-      // setDisplayLogoutSuccessfullPopUp,
       setLogoutErrorMessage,
       setDisplayLogoutErrorPopUp,
       setIsUserConnected,
@@ -51,100 +43,85 @@ const GlobalNavbar = () => {
       <nav>
         <div id="navbar">
           <div id="logo-container">
-            <img
-              src={logo}
-              alt="logo du site"
-              id="navbar-logo"
-              onClick={() => navigate("/")}
-            ></img>
+            <button id="navbar-logo-button" onClick={() => navigate("/")}>
+              <img src={logo} alt="logo du site" id="navbar-logo" />
+            </button>
           </div>
 
-          <div>
-            <p onClick={() => isSessionActive(setIsUserConnected)}>Status</p>
-          </div>
-
-          <div
+          <button
+            className="navbar-menu-button"
+            onClick={() => isSessionActive(setIsUserConnected)}
+          >
+            Status
+          </button>
+          <button
+            className="navbar-menu-button"
             onClick={() => navigate("/tests")}
-            className="navbar-menu-container"
           >
             Tests
-          </div>
+          </button>
 
           {isUserConnected ? (
             <>
-              <div
+              <button
+                className="navbar-menu-button"
                 onClick={() => setDisplaySignOutConfirmationPopUp(true)}
-                className="navbar-menu-container"
               >
                 Déconnexion
-              </div>
-
-              <div
-                className="navbar-menu-container"
+              </button>
+              <button
+                className="navbar-menu-button"
                 onClick={() => navigate("/user-details")}
               >
-                {userData && userData.email}
-              </div>
+                {userData?.email}
+              </button>
             </>
           ) : (
             <>
-              <div
+              <button
+                className="navbar-menu-button"
                 onClick={() => navigate("/sign-up")}
-                className="navbar-menu-container"
               >
                 Inscription
-              </div>
-              <div
+              </button>
+              <button
+                className="navbar-menu-button"
                 onClick={() => navigate("/login")}
-                className="navbar-menu-container"
               >
-                {" "}
                 Connexion
-              </div>
+              </button>
             </>
           )}
 
           {userData && userData.role === "admin" && (
             <>
-              <div
+              <button
+                className="navbar-menu-button"
                 onClick={() => navigate("/management-team")}
-                className="navbar-menu-container"
               >
-                {" "}
                 Admin
-              </div>
-
-              <div
+              </button>
+              <button
+                className="navbar-menu-button"
                 onClick={() => navigate("/payment")}
-                className="navbar-menu-container"
               >
-                {" "}
                 Paiement
-              </div>
+              </button>
             </>
           )}
 
-          <div
+          <button
+            className="navbar-menu-button"
             onClick={() => navigate("/contact")}
-            className="navbar-menu-container"
           >
-            {/* <MdOutlineMail className="icon-contact-button-container" /> */}
             Contact
-          </div>
+          </button>
         </div>
       </nav>
 
       {displaySignUpForm && (
         <SignUpForm setDisplaySignUpForm={setDisplaySignUpForm} />
       )}
-      {/* 
-      {displayLogoutSuccessfullPopUp && (
-        <PopUpInfo
-          popUpTitle="Déconnexion effectuée."
-          popUpText={"Vous êtes maintenant déconnecté."}
-          setDisplayPopUp={setDisplayLogoutSuccessfullPopUp}
-        />
-      )} */}
 
       {displayLogoutErrorPopUp && (
         <PopUpInfo
@@ -155,25 +132,28 @@ const GlobalNavbar = () => {
       )}
 
       {displaySignOutConfirmationPopUp && (
-        <>
-          <div id="pop-up-modal-container">
-            <div id="pop-up-container">
-              <div id="pop-up-title-container">Vous allez être déconnecté</div>
-              <div id="pop-up-text-container">Poursuivre ?</div>
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Vous allez être déconnecté</div>
+            <div id="pop-up-text-container">Poursuivre ?</div>
 
-              <div
-                onClick={() => {
-                  handleSignOut();
-                }}
-              >
-                <IoIosCheckmarkCircle className="icon-ok-button-container" />
-              </div>
-              <div onClick={() => setDisplaySignOutConfirmationPopUp(false)}>
-                <IoIosCloseCircle className="icon-close-button-container" />
-              </div>
-            </div>
+            <button
+              onClick={handleSignOut}
+              className="icon-button"
+              aria-label="Confirmer la déconnexion"
+            >
+              <IoIosCheckmarkCircle className="icon-ok-button-container" />
+            </button>
+
+            <button
+              onClick={() => setDisplaySignOutConfirmationPopUp(false)}
+              className="icon-button"
+              aria-label="Annuler la déconnexion"
+            >
+              <IoIosCloseCircle className="icon-close-button-container" />
+            </button>
           </div>
-        </>
+        </div>
       )}
     </>
   );
