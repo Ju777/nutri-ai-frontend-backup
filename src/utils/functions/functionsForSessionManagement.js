@@ -23,7 +23,7 @@ export const signUp = async (
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Erreur lors de l'inscription :", data);
+      console.error("signUp -> Erreur lors de l'inscription :", data);
 
       let errorMessage;
 
@@ -41,17 +41,17 @@ export const signUp = async (
     }
 
     // Success
-    console.log("Compte créé avec succès (en attente de confirmation) :", data);
+    console.log("signUp -> Compte créé avec succès (en attente de confirmation) :", data);
     setDisplayValidateYourRegistrationPopUp(true);
   } catch (error) {
     if (error instanceof TypeError) {
-      console.error("Erreur réseau : serveur injoignable", error);
+      console.error("signUp -> Erreur réseau : serveur injoignable", error);
       setSignUpErrorMessage(
         "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
       );
       setDisplaySignUpErrorPopUp(true);
     } else {
-      console.error("Erreur inattendue lors de l'inscription :", error);
+      console.error("signUp -> Erreur inattendue lors de l'inscription :", error);
     }
   } finally {
     setDisplayLoader(false);
@@ -66,7 +66,7 @@ export const resendConfirmationEmail = async (
   setDisplayEmailSentErrorPopUp,
   setDisplayLoader
 ) => {
-  console.log("Resend confirmation email envoyé à :", email);
+  console.log("signUp -> Resend confirmation email envoyé à :", email);
   setDisplayLoader(true);
 
   try {
@@ -85,7 +85,7 @@ export const resendConfirmationEmail = async (
 
     if (!response.ok) {
       console.error(
-        "Erreur lors de l'envoi de l'email de confirmation :",
+        "signUp -> Erreur lors de l'envoi de l'email de confirmation :",
         data
       );
 
@@ -105,17 +105,17 @@ export const resendConfirmationEmail = async (
       throw new Error(errorMessage);
     }
 
-    console.log("Email de confirmation renvoyé avec succès.");
+    console.log("signUp -> Email de confirmation renvoyé avec succès.");
     setDisplayEmailSentPopUp(true);
   } catch (error) {
     if (error instanceof TypeError) {
-      console.error("Erreur réseau : serveur injoignable", error);
+      console.error("signUp -> Erreur réseau : serveur injoignable", error);
       setEmailSentErrorMessage(
         "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
       );
       setDisplayEmailSentErrorPopUp(true);
     } else {
-      console.error("Erreur inattendue :", error);
+      console.error("signUp -> Erreur inattendue :", error);
     }
   } finally {
     setDisplayLoader(false);
@@ -219,7 +219,7 @@ export const signIn = async (
     }
 
     const data = await response.json();
-    console.log("Connexion réussie :", data);
+    console.log("signIn -> Connexion réussie :", data);
 
     // Sauvegarde du token dans un cookie sécurisé
     Cookies.set(
@@ -235,7 +235,7 @@ export const signIn = async (
     setIsUserConnected(true);
     navigate("/user-details");
   } catch (error) {
-    console.error("Erreur lors de la connexion :", error);
+    console.error("signIn -> Erreur lors de la connexion :", error);
 
     if (error instanceof TypeError) {
       setSignInErrorMessage(
@@ -277,7 +277,7 @@ export const signOut = async (
     );
 
     if (!response.ok) {
-      let errorMessage = `Erreur de déconnexion : ${response.status} ${response.statusText}.\nContactez notre assistance si le problème persiste.`;
+      let errorMessage = `Erreur de déconnexion : ${response.status} ${response.statusText}. Contactez notre assistance si le problème persiste.`;
 
       try {
         const data = await response.json();
@@ -293,9 +293,9 @@ export const signOut = async (
       throw new Error(errorMessage);
     }
 
-    console.log("Déconnexion réussie");
+    console.log("signOut -> Déconnexion réussie");
   } catch (error) {
-    console.error("Erreur lors de la déconnexion :", error);
+    console.error("signOut -> Erreur lors de la déconnexion :", error);
 
     if (error instanceof TypeError) {
       setLogoutErrorMessage(
@@ -341,12 +341,12 @@ export const isSessionActive = async (setIsUserConnected) => {
     // Vérification du statut de la session renvoyée par le backend
     const isActive = data.session_status === true;
 
-    console.log("Statut de la session :", isActive ? "ACTIVE" : "INACTIVE");
+    console.log("isSessionActive -> Statut de la session :", isActive ? "ACTIVE" : "INACTIVE");
 
     setIsUserConnected(isActive);
     return isActive;
   } catch (error) {
-    console.error("Erreur lors de la vérification de la session :", error);
+    console.error("isSessionActive -> Erreur lors de la vérification de la session :", error);
 
     // En cas d'erreur, on considère que la session est inactive
     setIsUserConnected(false);

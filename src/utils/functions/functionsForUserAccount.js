@@ -8,11 +8,12 @@ export const getUserDataFromToken = async (
   setDisplayLoader
 ) => {
   try {
+    setDisplayLoader(true); // On active le loader avant l'appel
+
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/member-data`,
       {
         method: "GET",
-        // credentials: "include", // 🔥 Permet d'envoyer automatiquement le cookie HTTP-only
         headers: {
           "Content-Type": "application/json",
           Authorization: Cookies.get(
@@ -22,23 +23,42 @@ export const getUserDataFromToken = async (
       }
     );
 
-    console.log("RESPONSE de getUserDataFromToken : ", response);
-
     if (!response.ok) {
-      setGetUserDataFromTokenErrorMessage(
-        `Erreur : ${response.status} ${response.statusText}.\nImpossible de récupérer vos informations.\nContactez notre assistance si le problème persiste.`
-      );
-      setDisplayGetUserDataFromTokenErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}. Impossible de récupérer vos informations. Contactez notre assistance si le problème persiste.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" ")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
-    console.log("DATA de getUserDataFromToken : ", data);
     setUserData(data.user);
   } catch (error) {
-    console.error("Error getting user informations:", error);
+    console.error(
+      "getUserDataFromToken -> Erreur lors de la récupération des informations utilisateur :",
+      error
+    );
+
+    if (error instanceof TypeError) {
+      setGetUserDataFromTokenErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setGetUserDataFromTokenErrorMessage(error.message);
+    }
+
+    setDisplayGetUserDataFromTokenErrorPopUp(true);
   } finally {
-    setDisplayLoader(false);
+    setDisplayLoader(false); // On désactive le loader après l'opération
   }
 };
 
@@ -69,27 +89,31 @@ export const editUserDetails = async (
       }
     );
 
-    // Gestion de l'erreur 409 (pseudo déjà pris)
-    if (response.status === 409) {
-      setNicknameEditionErrorMessage(
-        "Ce pseudo est déjà utilisé. Veuillez en choisir un autre."
-      );
-      setDisplayNicknameEditionErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    // Gestion des autres erreurs HTTP
     if (!response.ok) {
-      setNicknameEditionErrorMessage(
-        `Erreur : ${response.status} ${response.statusText}.\nImpossible de mettre à jour vos informations.\nContactez notre assistance si le problème persiste.`
-      );
-      setDisplayNicknameEditionErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status} ${response.statusText}. Impossible de mettre à jour vos informations.\nContactez notre assistance si le problème persiste.`;
+
+      // Si une erreur spécifique est renvoyée (ex : pseudo déjà pris)
+      if (response.status === 409) {
+        errorMessage =
+          "Ce pseudo est déjà utilisé. Veuillez en choisir un autre.";
+      } else {
+        try {
+          const data = await response.json();
+          if (data.message) {
+            errorMessage = Array.isArray(data.message)
+              ? data.message.join("\n")
+              : data.message;
+          }
+        } catch (error) {
+          // Si la réponse n'est pas un JSON valide, on garde le message générique
+        }
+      }
+
+      throw new Error(errorMessage);
     }
 
-    // // Si tout va bien, récupérer la réponse JSON et rediriger l'utilisateur
+    // Si tout va bien, récupérer la réponse JSON et mettre à jour les données utilisateur
     const data = await response.json();
-    console.log(data);
     setUserData(data.user);
     setDisplayNicknameEditionForm(false);
   } catch (error) {
@@ -97,6 +121,16 @@ export const editUserDetails = async (
       "Erreur lors de la mise à jour des informations de l'utilisateur :",
       error
     );
+
+    if (error instanceof TypeError) {
+      setNicknameEditionErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setNicknameEditionErrorMessage(error.message);
+    }
+
+    setDisplayNicknameEditionErrorPopUp(true);
   } finally {
     setDisplayLoader(false);
   }
@@ -104,7 +138,7 @@ export const editUserDetails = async (
 
 // Function that add / update an avatar for the current user
 export const editUserAvatar = async (
-  token,
+  setDisplayLoader,
   user,
   avatar,
   setUserData,
@@ -112,7 +146,7 @@ export const editUserAvatar = async (
   setUpdateUserAvatarErrorMessage,
   navigate
 ) => {
-  console.log("On est dans updateAvatarForUser : ", user);
+  setDisplayLoader(true);
 
   try {
     const response = await fetch(
@@ -120,26 +154,49 @@ export const editUserAvatar = async (
       {
         method: "POST",
         headers: {
-          Authorization: token,
-          // "Content-Type": "application/json",
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
         },
         body: avatar,
       }
     );
 
-    console.log(response);
-    const data = await response.json();
-    console.log(data);
-
     if (!response.ok) {
-      setUpdateUserAvatarErrorMessage(`HTTP error! status: ${response.status}`);
-      setDisplayUpdateUserAvatarErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join("\n")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
+
+    const data = await response.json();
+    console.log("editUserAvatar -> Réponse avatar mise à jour : ", data);
 
     setUserData(data.user);
     navigate("/user-details");
   } catch (error) {
-    console.error("Error updating user avatar:", error);
+    console.error("editUserAvatar -> Erreur lors de la mise à jour de l'avatar :", error);
+
+    if (error instanceof TypeError) {
+      setUpdateUserAvatarErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setUpdateUserAvatarErrorMessage(error.message);
+    }
+
+    setDisplayUpdateUserAvatarErrorPopUp(true);
+  } finally {
+    setDisplayLoader(false);
   }
 };

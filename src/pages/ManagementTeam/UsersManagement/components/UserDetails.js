@@ -20,6 +20,7 @@ import { FaArrowCircleUp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
+import PropTypes from "prop-types";
 
 const UserDetails = ({ user }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
@@ -74,84 +75,75 @@ const UserDetails = ({ user }) => {
       {displayLoader && <ModalLoader />}
 
       {displayUserDetailsEditForm ? (
-        <>
-          <UserDetailsEditFormByAdmin
-            user={user}
-            dateTimeOptions={dateTimeOptions}
-            setDisplayUserDetailsEditForm={setDisplayUserDetailsEditForm}
-          />
-        </>
+        <UserDetailsEditFormByAdmin
+          user={user}
+          dateTimeOptions={dateTimeOptions}
+          setDisplayUserDetailsEditForm={setDisplayUserDetailsEditForm}
+        />
       ) : (
-        <>
-          <li
-            key={nanoid()}
-            onClick={() => setDisplayUserDetailsEditForm(true)}
-          >
-            <div className="user-details-container">
-              <div>{user.id}</div>
-              <div>{user.confirmed_at ? "actif" : "inactif"}</div>
-              <div>{user.email}</div>
-              <div>{user.firstname}</div>
-              <div>{user.lastname}</div>
-              <div>{user.role}</div>
-              <div>
-                le{" "}
-                {new Date(user.created_at).toLocaleString(
-                  "fr-FR",
-                  dateTimeOptions
-                )}
-              </div>
-              <div>
-                {user.confirmed_at ? (
-                  <>
-                    le{" "}
-                    {new Date(user.confirmed_at).toLocaleString(
-                      "fr-FR",
-                      dateTimeOptions
-                    )}
-                  </>
-                ) : (
-                  <>non confirmé</>
-                )}
-              </div>
-              <div>
-                {/* <LuPencilLine
+        <li key={nanoid()} onClick={() => setDisplayUserDetailsEditForm(true)}>
+          <div className="user-details-container">
+            <div>{user.id}</div>
+            <div>{user.confirmed_at ? "actif" : "inactif"}</div>
+            <div>{user.email}</div>
+            <div>{user.nickname}</div>
+
+            <div>{user.role}</div>
+            <div>
+              le{" "}
+              {new Date(user.created_at).toLocaleString(
+                "fr-FR",
+                dateTimeOptions
+              )}
+            </div>
+            <div>
+              {user.confirmed_at ? (
+                <>
+                  le{" "}
+                  {new Date(user.confirmed_at).toLocaleString(
+                    "fr-FR",
+                    dateTimeOptions
+                  )}
+                </>
+              ) : (
+                <>non confirmé</>
+              )}
+            </div>
+            <div>
+              {/* <LuPencilLine
                   onClick={() => setDisplayUserDetailsEditForm(true)}
                 /> */}
 
-                {/* This will prevent the current admin to delete his own acount */}
-                {user.id !== userData.id && (
-                  <>
-                    {user.confirmed_at ? (
-                      <CiNoWaitingSign
-                        onClick={() =>
-                          setDisplayUnconfirmUserWarningPopUp(true)
-                        }
-                      />
-                    ) : (
-                      <FaArrowCircleUp
-                        onClick={() => {
-                          setDisplayLoader(true);
-                          resendConfirmationEmail(
-                            user.email,
-                            setDisplayEmailSentPopUp,
-                            setEmailSentErrorMessage,
-                            setDisplayEmailSentErrorPopUp,
-                            setDisplayLoader
-                          );
-                        }}
-                      />
-                    )}
-
-                    <MdDelete
-                      onClick={() => setDisplayDeleteUserWarningPopUp(true)}
+              {/* This will prevent the current admin to delete his own acount */}
+              {user.id !== userData.id && (
+                <>
+                  {user.confirmed_at ? (
+                    <CiNoWaitingSign
+                      onClick={() => setDisplayUnconfirmUserWarningPopUp(true)}
                     />
-                  </>
-                )}
-              </div>
+                  ) : (
+                    <FaArrowCircleUp
+                      onClick={() => {
+                        setDisplayLoader(true);
+                        resendConfirmationEmail(
+                          user.email,
+                          setDisplayEmailSentPopUp,
+                          setEmailSentErrorMessage,
+                          setDisplayEmailSentErrorPopUp,
+                          setDisplayLoader
+                        );
+                      }}
+                    />
+                  )}
+
+                  <MdDelete
+                    onClick={() => setDisplayDeleteUserWarningPopUp(true)}
+                  />
+                </>
+              )}
             </div>
-          </li>
-        </>
+          </div>
+        </li>
       )}
 
       {displayUnconfirmUserWarningPopUp && (
@@ -166,9 +158,7 @@ const UserDetails = ({ user }) => {
             <div>
               <button
                 onClick={() => {
-                  setDisplayLoader(true);
                   unconfirmUserAccount(
-                    Cookies.get("TokenSession"),
                     user,
                     setUsersList,
                     usersListSortingType,
@@ -199,7 +189,7 @@ const UserDetails = ({ user }) => {
       {displayDeleteUserWarningPopUp && (
         <div id="pop-up-modal-container">
           <div id="pop-up-container">
-            <div id="pop-up-title-container">Attention</div>
+            <div id="pop-up-title-container">Suppression du compte</div>
             <div id="pop-up-text-container">
               Cette suppression est irréversible. Poursuivre ?
             </div>
@@ -209,7 +199,6 @@ const UserDetails = ({ user }) => {
                 onClick={() => {
                   setDisplayLoader(true);
                   deleteUser(
-                    Cookies.get("TokenSession"),
                     user,
                     setUsersList,
                     usersListSortingType,
@@ -286,6 +275,11 @@ const UserDetails = ({ user }) => {
       )}
     </>
   );
+};
+
+// Déclaration des PropTypes pour garantir que les props sont bien transmises et du bon type
+UserDetails.propTypes = {
+  user: PropTypes.func.isRequired,
 };
 
 export default UserDetails;

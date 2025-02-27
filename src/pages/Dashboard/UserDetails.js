@@ -4,10 +4,13 @@ import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 import ModalLoader from "../../shared/Loader/ModalLoader";
+import { useNavigate } from "react-router-dom";
 
 import UserNicknameEditForm from "./components/UserNicknameEditForm";
 
 const UserDetails = () => {
+  const navigate = useNavigate();
+
   const [userData, setUserData] = useAtom(userDataAtom);
   const [
     getUserDataFromTokenErrorMessage,
@@ -27,7 +30,6 @@ const UserDetails = () => {
     useState(false);
 
   useEffect(() => {
-    console.log("On est dans UserDetails.js.");
     setDisplayLoader(true);
     getUserDataFromToken(
       setUserData,
@@ -46,7 +48,6 @@ const UserDetails = () => {
           <div className="title-container">
             <h1>Vos informations</h1>
           </div>
-
           <div>
             <div>Email</div>
             <div>{userData.email}</div>
@@ -55,7 +56,6 @@ const UserDetails = () => {
           {/* Code for a possible avatar update option
           <div>
             <div>
-              
               {process.env.NODE_ENV === "development" && (
                 <img
                   src={process.env.REACT_APP_BACKEND_URL + userData.avatar_url}
@@ -63,7 +63,6 @@ const UserDetails = () => {
                 />
               )}
 
-              
               {process.env.NODE_ENV === "production" && (
                 <img src={userData.avatar_url} alt="avatar" />
               )}
@@ -73,9 +72,8 @@ const UserDetails = () => {
                 Changer la photo
               </button>
             </div>
-          </div>
-          */}
-
+          </div> */}
+          
           <div>
             <div>
               <label htmlFor="nickname">Pseudo</label>
@@ -99,20 +97,17 @@ const UserDetails = () => {
               </div>
             )}
           </div>
-
           <div>
             <button onClick={() => setDisplayUpdatePasswordPopUp(true)}>
               Changer le mot de passe
             </button>
           </div>
-
           {/* <div>
               <div>
                 <label>Nom</label>
               </div>
               <div>{userData.lastname}</div>
             </div> */}
-
           {/* 
           <div>
             <button onClick={() => navigate("/user-details-edition")}>

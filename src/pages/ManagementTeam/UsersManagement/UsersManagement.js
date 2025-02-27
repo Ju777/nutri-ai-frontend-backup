@@ -3,7 +3,6 @@ import {
   listAllUsers,
   researchInUsersTable,
 } from "../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
-import Cookies from "js-cookie";
 import UserDetails from "./components/UserDetails";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 // import { nanoid } from "nanoid";
@@ -46,15 +45,15 @@ const UsersManagement = () => {
 
     isResearchOn
       ? researchInUsersTable(
-          Cookies.get("TokenSession"),
           researchedString,
           setUsersList,
           usersListSortingType,
           usersListSortingDirection,
+          setLoadingErrorMessage,
+          setDisplayLoadingDataErrorPopUp,
           setDisplayLoader
         )
       : listAllUsers(
-          Cookies.get("TokenSession"),
           usersListSortingType,
           usersListSortingDirection,
           setUsersList,
@@ -68,7 +67,7 @@ const UsersManagement = () => {
     usersListSortingDirection,
     isResearchOn,
     // researchedString, => Reomved from the dependency array because we don't want the useEffect to be executed
-                        // when researchedSttring change its value
+    // when researchedSttring change its value
   ]);
 
   const handleUsersListSorting = (column, sortDirection) => {
@@ -83,11 +82,12 @@ const UsersManagement = () => {
     const cleanedResearchedString = cleanInput(e.target.research.value);
 
     researchInUsersTable(
-      Cookies.get("TokenSession"),
       cleanedResearchedString,
       setUsersList,
       usersListSortingType,
       usersListSortingDirection,
+      setLoadingErrorMessage,
+      setDisplayLoadingDataErrorPopUp,
       setDisplayLoader
     );
 
@@ -114,7 +114,6 @@ const UsersManagement = () => {
                     setIsResarchOn(false);
                     setResearchedString(null);
                     listAllUsers(
-                      Cookies.get("TokenSession"),
                       usersListSortingType,
                       usersListSortingDirection,
                       setUsersList,
@@ -186,27 +185,17 @@ const UsersManagement = () => {
             </div>
           </div>
           <div>
-            Prénom
+            Pseudo
             <div>
               <IoIosArrowDropupCircle
-                onClick={() => handleUsersListSorting("firstname", "asc")}
+                onClick={() => handleUsersListSorting("nickname", "asc")}
               />{" "}
               <IoIosArrowDropdownCircle
-                onClick={() => handleUsersListSorting("firstname", "desc")}
+                onClick={() => handleUsersListSorting("nickname", "desc")}
               />
             </div>
           </div>
-          <div>
-            Nom
-            <div>
-              <IoIosArrowDropupCircle
-                onClick={() => handleUsersListSorting("lastname", "asc")}
-              />{" "}
-              <IoIosArrowDropdownCircle
-                onClick={() => handleUsersListSorting("lastname", "desc")}
-              />
-            </div>
-          </div>
+
           <div>
             Rôle
             <div>

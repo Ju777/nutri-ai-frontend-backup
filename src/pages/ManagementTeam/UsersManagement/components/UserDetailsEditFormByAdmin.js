@@ -4,7 +4,6 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CiCircleCheck } from "react-icons/ci";
 import { cleanInput } from "../../../../utils/functions/functionsForFormsInputsManagement";
 import { editUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
-import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import {
   isResearchOnAtom,
@@ -14,6 +13,7 @@ import {
 } from "../../../../atoms/UsersManagementAtom";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
+import PropTypes from "prop-types";
 
 const UserDetailsEditFormByAdmin = ({
   user,
@@ -63,19 +63,14 @@ const UserDetailsEditFormByAdmin = ({
 
     const userToBeUpdatedData = {
       id: user.id,
-      firstname:
-        e.target.firstname.value === ""
-          ? user.firstname
-          : cleanInput(e.target.firstname.value),
-      lastname:
-        e.target.lastname.value === ""
-          ? user.lastname
-          : cleanInput(e.target.lastname.value),
+      nickname:
+        e.target.nickname.value === ""
+          ? user.nickname
+          : cleanInput(e.target.nickname.value),
       role: role,
     };
 
     editUserDetailsByAdmin(
-      Cookies.get("TokenSession"),
       user.id,
       userToBeUpdatedData,
       setUsersList,
@@ -102,26 +97,16 @@ const UserDetailsEditFormByAdmin = ({
             <div>
               <input
                 type="text"
-                name="firstname"
+                name="nickname"
                 className="font-black"
-                placeholder={user.firstname}
-              />
-            </div>
-            <div>
-              <input
-                type="text"
-                name="lastname"
-                className="font-black"
-                placeholder={user.lastname}
+                placeholder={user.nickname}
               />
             </div>
 
             {/* In order to prevent the current admin to disable is own access, here is make not possible for him to edit his own role */}
             {/* This has to be done by another admin */}
             {user.id === userData.id ? (
-              <>
-                <div>{user.role}</div>
-              </>
+              <div>{user.role}</div>
             ) : (
               <div>
                 <select
@@ -209,6 +194,13 @@ const UserDetailsEditFormByAdmin = ({
       )}
     </>
   );
+};
+
+// Déclaration des PropTypes pour garantir que les props sont bien transmises et du bon type
+UserDetailsEditFormByAdmin.propTypes = {
+  user: PropTypes.func.isRequired,
+  dateTimeOptions: PropTypes.func.isRequired,
+  setDisplayUserDetailsEditForm: PropTypes.func.isRequired,
 };
 
 export default UserDetailsEditFormByAdmin;
