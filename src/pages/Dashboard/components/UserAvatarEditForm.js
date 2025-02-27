@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { editUserAvatar } from "../../../utils/functions/functionsForUserAccount";
 import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
-import Cookies from "js-cookie";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 import imageCompression from "browser-image-compression";
@@ -85,13 +84,11 @@ const UserAvatarEditForm = () => {
   const handleEditAvatar = (e) => {
     e.preventDefault();
 
-    setDisplayLoader(true);
-
     const formData = new FormData();
     formData.append("avatar", selectedImage);
 
     editUserAvatar(
-      Cookies.get("TokenSession"),
+      setDisplayLoader,
       userData,
       formData,
       setUserData,

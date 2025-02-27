@@ -39,5 +39,5 @@ export const generateCaptcha = () => {
 
 // Compare an input with a captcha, return true if there is a match.
 export const isCaptchaValid = (input, captcha) => {
-  return input === captcha ? true : false;
+  return input === captcha;
 };

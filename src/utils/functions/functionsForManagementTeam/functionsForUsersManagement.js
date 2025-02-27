@@ -1,6 +1,7 @@
+import Cookies from "js-cookie";
+
 // Function that list all entries in users table
 export const listAllUsers = async (
-  token,
   usersListSortingType,
   usersListSortingDirection,
   setUsersList,
@@ -8,10 +9,9 @@ export const listAllUsers = async (
   setDisplayLoadingDataErrorPopUp,
   setDisplayLoader
 ) => {
-  // console.log(usersListSortingType);
   try {
-    // const usersListSortingType = "id";
-    // const usersListSortingDirection = "desc";
+    setDisplayLoader(true);
+
     const url = new URL(
       `${process.env.REACT_APP_BACKEND_URL}/management_team/users`
     );
@@ -20,24 +20,43 @@ export const listAllUsers = async (
 
     const response = await fetch(url, {
       headers: {
-        Authorization: token,
+        Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
         "Content-Type": "application/json",
       },
     });
 
     if (!response.ok) {
-      setLoadingErrorMessage(
-        `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
-      );
-      setDisplayLoadingDataErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" - ")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
-    console.log(data);
+    console.log("Liste des utilisateurs récupérée :", data);
     setUsersList(data);
   } catch (error) {
-    console.error("Error getting user informations:", error);
+    console.error("Erreur lors de la récupération des utilisateurs :", error);
+
+    if (error instanceof TypeError) {
+      setLoadingErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setLoadingErrorMessage(error.message);
+    }
+
+    setDisplayLoadingDataErrorPopUp(true);
   } finally {
     setDisplayLoader(false);
   }
@@ -45,7 +64,6 @@ export const listAllUsers = async (
 
 // Function that update user details in backend
 export const editUserDetailsByAdmin = async (
-  token,
   userId,
   userToBeUpdatedData,
   setUsersList,
@@ -62,10 +80,12 @@ export const editUserDetailsByAdmin = async (
   );
 
   try {
+    setDisplayLoader(true);
+
     const response = await fetch(url, {
       method: "PATCH",
       headers: {
-        Authorization: token,
+        Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -76,18 +96,40 @@ export const editUserDetailsByAdmin = async (
     });
 
     if (!response.ok) {
-      setUpdateUserDetailsErrorMessage(
-        `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
-      );
-      setDisplayUpdateUserDetailsErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" - ")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
+    setUsersList(data.users_list); // Met à jour la liste des utilisateurs
     setDisplayUpdateUserDetailsSuccessPopUp(true);
-    setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
   } catch (error) {
-    console.error("Error updating user informations:", error);
+    console.error(
+      "editUserDetailsByAdmin -> Erreur lors de la mise à jour des informations utilisateur :",
+      error
+    );
+
+    if (error instanceof TypeError) {
+      setUpdateUserDetailsErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setUpdateUserDetailsErrorMessage(error.message);
+    }
+
+    setDisplayUpdateUserDetailsErrorPopUp(true);
   } finally {
     setDisplayLoader(false);
     setIsResearchOn(false);
@@ -96,7 +138,6 @@ export const editUserDetailsByAdmin = async (
 
 // Function that unconfirm a user account
 export const unconfirmUserAccount = async (
-  token,
   userToBeUnconfirmed,
   setUsersList,
   usersListSortingType,
@@ -107,12 +148,16 @@ export const unconfirmUserAccount = async (
   setDisplayLoader
 ) => {
   try {
+    setDisplayLoader(true);
+
     const response = await fetch(
       `${process.env.REACT_APP_BACKEND_URL}/unconfirm-user`,
       {
         method: "POST",
         headers: {
-          Authorization: token,
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -124,18 +169,40 @@ export const unconfirmUserAccount = async (
     );
 
     if (!response.ok) {
-      setUnconfirmUserErrorMessage(
-        `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
-      );
-      setDisplayUnconfirmUserErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" - ")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
-    console.log(data);
+    console.log("unconfirmUserAccount -> Réponse reçue :", data);
     setUsersList(data.users_list);
   } catch (error) {
-    console.error("Error unconfirming user account :", error);
+    console.error(
+      "unconfirmUserAccount -> Erreur lors de l'annulation de la confirmation de l'utilisateur :",
+      error
+    );
+
+    if (error instanceof TypeError) {
+      setUnconfirmUserErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setUnconfirmUserErrorMessage(error.message);
+    }
+
+    setDisplayUnconfirmUserErrorPopUp(true);
   } finally {
     setDisplayUnconfirmUserWarningPopUp(false);
     setDisplayLoader(false);
@@ -144,7 +211,6 @@ export const unconfirmUserAccount = async (
 
 // Function that delete a user in databse
 export const deleteUser = async (
-  token,
   userToBeDeleted,
   setUsersList,
   usersListSortingType,
@@ -154,16 +220,17 @@ export const deleteUser = async (
   setDisplayDeleteResultErrorPopUp,
   setDisplayLoader
 ) => {
-  // console.log(userToBeDeleted)
   try {
+    setDisplayLoader(true);
+
     const response = await fetch(
-      `${
-        process.env.REACT_APP_BACKEND_URL
-      }/management_team/users/${userToBeDeleted.id.toString()}`,
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userToBeDeleted.id}`,
       {
         method: "DELETE",
         headers: {
-          Authorization: token,
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -173,43 +240,66 @@ export const deleteUser = async (
         }),
       }
     );
+
     if (!response.ok) {
-      setDeleteResultErrorMessage(
-        `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
-      );
-      setDisplayDeleteResultErrorPopUp(true);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" - ")
+            : data.message;
+        }
+      } catch {
+        // Si la réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
-    // console.log(response);
+
     const data = await response.json();
-    console.log(data);
-    setUsersList(data.users_list); // This will trigger the refresh of the UsersManagement component, and then, update the users list displayed.
+    console.log("Utilisateur supprimé avec succès :", data);
+    setUsersList(data.users_list); // Met à jour la liste des utilisateurs après suppression.
   } catch (error) {
-    console.error("Error deleting user informations:", error);
+    console.error("Erreur lors de la suppression de l'utilisateur :", error);
+
+    if (error instanceof TypeError) {
+      setDeleteResultErrorMessage(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+      );
+    } else {
+      setDeleteResultErrorMessage(error.message);
+    }
+
+    setDisplayDeleteResultErrorPopUp(true);
   } finally {
     setDisplayDeleteUserWarningPopUp(false);
     setDisplayLoader(false);
   }
 };
 
-// Function that research users from a string (email, firstname or lastname)
+// Function that research users from a string (email or nickname)
 export const researchInUsersTable = async (
-  token,
   researchedString,
   setUsersList,
   usersListSortingType,
   usersListSortingDirection,
+  setLoadingErrorMessage,
+  setDisplayLoadingDataErrorPopUp,
   setDisplayLoader
 ) => {
-  const url = new URL(
-    `${process.env.REACT_APP_BACKEND_URL}/research-in-users-table`
-  );
-  // url.searchParams.append("research", researchedString);
   try {
+    setDisplayLoader(true);
+
+    const url = new URL(
+      `${process.env.REACT_APP_BACKEND_URL}/research-in-users-table`
+    );
+
     const response = await fetch(url, {
       method: "POST",
       headers: {
-        Authorization: token,
+        Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -220,20 +310,46 @@ export const researchInUsersTable = async (
     });
 
     if (!response.ok) {
-      // setUnconfirmUserErrorMessage(
-      //   `HTTP error! status: ${response.status}. Contactez l'assistance si le problème persiste`
-      // );
-      // setDisplayUnconfirmUserErrorPopUp(true);
-      // throw new Error(`HTTP error! status: ${response.status}`);
+      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
+
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" - ")
+            : data.message;
+        }
+      } catch {
+        // La réponse n'est pas un JSON valide, on garde le message générique
+      }
+
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
-    console.log(data);
-    setUsersList(data.users_list);
+    setUsersList(data.users_list || []);
   } catch (error) {
-    console.error("Error unconfirming user account :", error);
+    console.error(
+      "Erreur lors de la recherche dans la table des utilisateurs :",
+      error
+    );
+
+    let userErrorMessage;
+
+    if (error instanceof TypeError) {
+      console.error(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet."
+      );
+      userErrorMessage =
+        "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.";
+    } else {
+      userErrorMessage = error.message; // Utilise le message d'erreur récupéré
+    }
+
+    setLoadingErrorMessage(userErrorMessage);
+    setDisplayLoadingDataErrorPopUp(true);
+    setUsersList([]); // Assure que la liste soit vide en cas d'erreur
   } finally {
-    // setDisplayUnconfirmUserWarningPopUp(false);
     setDisplayLoader(false);
   }
 };
