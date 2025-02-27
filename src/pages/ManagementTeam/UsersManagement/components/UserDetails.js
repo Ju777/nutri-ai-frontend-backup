@@ -239,7 +239,7 @@ const UserDetails = ({ user }) => {
               <button
                 onClick={() => {
                   setDisplayEmailSentPopUp(false);
-                  navigate("/management-team/users");
+                  navigate("/management-team/users-management");
                 }}
                 className="font-dark-blue1 background-color-red"
               >

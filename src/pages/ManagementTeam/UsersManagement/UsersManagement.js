@@ -134,7 +134,7 @@ const UsersManagement = () => {
                     type="text"
                     name="research"
                     className="text-input"
-                    placeholder="(email, prénom, nom)"
+                    placeholder="(email ou pseudo)"
                     onInput={(e) =>
                       setResearchedString(cleanInput(e.target.value))
                     }

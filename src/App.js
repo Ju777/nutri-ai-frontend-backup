@@ -76,7 +76,7 @@ function App() {
                 element={<ManagementSharedLayout />}
               >
                 <Route index element={<Management />} />
-                <Route path="users" element={<UsersManagement />} />
+                <Route path="users-management" element={<UsersManagement />} />
               </Route>
             </Route>
           </Route>
