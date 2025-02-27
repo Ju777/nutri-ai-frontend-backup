@@ -13,7 +13,7 @@ export const listAllUsers = async (
     setDisplayLoader(true);
 
     const url = new URL(
-      `${process.env.REACT_APP_BACKEND_URL}/management_team/users`
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users_management`
     );
     url.searchParams.append("sort_by", usersListSortingType);
     url.searchParams.append("sort_direction", usersListSortingDirection);
@@ -76,7 +76,7 @@ export const editUserDetailsByAdmin = async (
   setIsResearchOn
 ) => {
   const url = new URL(
-    `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userId}`
+    `${process.env.REACT_APP_BACKEND_URL}/management_team/users_management/${userId}`
   );
 
   try {
@@ -224,7 +224,7 @@ export const deleteUser = async (
     setDisplayLoader(true);
 
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/management_team/users/${userToBeDeleted.id}`,
+      `${process.env.REACT_APP_BACKEND_URL}/management_team/users_management/${userToBeDeleted.id}`,
       {
         method: "DELETE",
         headers: {

@@ -44,6 +44,11 @@ const UserDetailsEditFormByAdmin = ({
 
   const setIsResearchOn = useSetAtom(isResearchOnAtom);
 
+  const [displayRoleUpdateWarningPopUp, setDisplayRoleUpdateWarningPopUp] =
+    useState(false);
+  const [selectedRole, setSelectedRole] = useState(user.role);
+  const [tempRole, setTempRole] = useState(null); // Stocke le rôle avant confirmation
+
   const handleEdit = (e) => {
     e.preventDefault();
 
@@ -84,6 +89,24 @@ const UserDetailsEditFormByAdmin = ({
     );
   };
 
+  const handleRoleChange = (e) => {
+    setTempRole(e.target.value); // Enregistre temporairement la nouvelle valeur
+    setDisplayRoleUpdateWarningPopUp(true); // Affiche le pop-up de confirmation
+  };
+
+  const confirmRoleUpdate = () => {
+    setSelectedRole(tempRole); // Applique le changement
+    setDisplayRoleUpdateWarningPopUp(false);
+
+    // 🔹 Ici, ajoute l'appel à la fonction qui met à jour le rôle dans la BDD
+    console.log("Rôle mis à jour :", tempRole);
+  };
+
+  const cancelRoleUpdate = () => {
+    setDisplayRoleUpdateWarningPopUp(false);
+    setTempRole(null); // Réinitialise la valeur temporaire
+  };
+
   return (
     <>
       {displayLoader && <ModalLoader />}
@@ -103,8 +126,8 @@ const UserDetailsEditFormByAdmin = ({
               />
             </div>
 
-            {/* In order to prevent the current admin to disable is own access, here is make not possible for him to edit his own role */}
-            {/* This has to be done by another admin */}
+            {/* In order to prevent the current admin to disable is own access, it's made not possible for him to edit his own role. This has to be done from another admin account. */}
+
             {user.id === userData.id ? (
               <div>{user.role}</div>
             ) : (
@@ -112,7 +135,8 @@ const UserDetailsEditFormByAdmin = ({
                 <select
                   name="role"
                   id="role"
-                  defaultValue={user.role === "user" ? "user" : "admin"}
+                  value={selectedRole}
+                  onChange={handleRoleChange}
                 >
                   <option value="user">user</option>
                   <option value="admin">admin</option>
@@ -187,6 +211,32 @@ const UserDetailsEditFormByAdmin = ({
                 className="font-dark-blue1 background-color-red"
               >
                 Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {displayRoleUpdateWarningPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Modification du rôle</div>
+            <div id="pop-up-text-container">
+              Confirmez-vous le changement de rôle en{" "}
+              <strong>{tempRole}</strong> ?
+            </div>
+            <div>
+              <button
+                onClick={confirmRoleUpdate}
+                className="font-dark-blue1 background-color-green"
+              >
+                OUI
+              </button>
+              <button
+                onClick={cancelRoleUpdate}
+                className="font-dark-blue1 background-color-red"
+              >
+                NON
               </button>
             </div>
           </div>
