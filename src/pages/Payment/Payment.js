@@ -83,31 +83,27 @@ const Payement = () => {
   }, [userData, redirect]);
 
   return (
-    <>
-      <div>
-        <div id="payement-disclaimer">
-          <span className="font-size-075">
-            <span className="blinking-red-text">Ne changez pas de page</span>{" "}
-            pour ne pas perdre votre progression
-          </span>
-        </div>
-
-        <div id="payement-form-container">
-          {clientSecret ? (
-            <>
-              <Elements
-                options={{ clientSecret, appearance }}
-                stripe={stripeTestPromise}
-              >
-                <PaymentForm />
-              </Elements>
-            </>
-          ) : (
-            <>Loading</>
-          )}
-        </div>
+    <div>
+      <div id="payement-disclaimer">
+        <span className="font-size-075">
+          <span className="blinking-red-text">Ne changez pas de page</span> pour
+          ne pas perdre votre progression
+        </span>
       </div>
-    </>
+
+      <div id="payement-form-container">
+        {clientSecret ? (
+          <Elements
+            options={{ clientSecret, appearance }}
+            stripe={stripeTestPromise}
+          >
+            <PaymentForm />
+          </Elements>
+        ) : (
+          <>Loading</>
+        )}
+      </div>
+    </div>
   );
 };
 

@@ -90,21 +90,18 @@ const UserDetailsEditFormByAdmin = ({
   };
 
   const handleRoleChange = (e) => {
-    setTempRole(e.target.value); // Enregistre temporairement la nouvelle valeur
-    setDisplayRoleUpdateWarningPopUp(true); // Affiche le pop-up de confirmation
+    setTempRole(e.target.value);
+    setDisplayRoleUpdateWarningPopUp(true);
   };
 
   const confirmRoleUpdate = () => {
-    setSelectedRole(tempRole); // Applique le changement
+    setSelectedRole(tempRole);
     setDisplayRoleUpdateWarningPopUp(false);
-
-    // 🔹 Ici, ajoute l'appel à la fonction qui met à jour le rôle dans la BDD
-    console.log("Rôle mis à jour :", tempRole);
   };
 
   const cancelRoleUpdate = () => {
     setDisplayRoleUpdateWarningPopUp(false);
-    setTempRole(null); // Réinitialise la valeur temporaire
+    setTempRole(null);
   };
 
   return (

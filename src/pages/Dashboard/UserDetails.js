@@ -4,13 +4,10 @@ import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 import ModalLoader from "../../shared/Loader/ModalLoader";
-import { useNavigate } from "react-router-dom";
 
 import UserNicknameEditForm from "./components/UserNicknameEditForm";
 
 const UserDetails = () => {
-  const navigate = useNavigate();
-
   const [userData, setUserData] = useAtom(userDataAtom);
   const [
     getUserDataFromTokenErrorMessage,
@@ -73,7 +70,7 @@ const UserDetails = () => {
               </button>
             </div>
           </div> */}
-          
+
           <div>
             <div>
               <label htmlFor="nickname">Pseudo</label>
@@ -102,18 +99,6 @@ const UserDetails = () => {
               Changer le mot de passe
             </button>
           </div>
-          {/* <div>
-              <div>
-                <label>Nom</label>
-              </div>
-              <div>{userData.lastname}</div>
-            </div> */}
-          {/* 
-          <div>
-            <button onClick={() => navigate("/user-details-edition")}>
-              Modifier
-            </button>
-          </div> */}
         </div>
       )}
 

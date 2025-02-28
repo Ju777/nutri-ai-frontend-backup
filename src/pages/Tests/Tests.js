@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { getAnswerFromAI } from "../../utils/functions/functionsForAIManagement";
 import { cleanInput } from "../../utils/functions/functionsForFormsInputsManagement";
+import { nanoid } from "nanoid";
 
 const Tests = () => {
   const [positives, setPositives] = useState([]);
@@ -21,7 +22,7 @@ const Tests = () => {
         {" "}
         <h1>
           <label htmlFor="user-dish">
-            Quel plat souhaites-tu rendre plus sain ? {userDish && userDish}
+            Quel plat souhaites-tu rendre plus sain ? {userDish || ""}
           </label>
         </h1>
         <div>
@@ -58,10 +59,9 @@ const Tests = () => {
             <h2>Les +</h2>
           </div>
           <ul>
-            {positives &&
-              positives.map((positive, index) => (
-                <li key={index}>{positive}</li>
-              ))}
+            {positives?.map((positive) => (
+              <li key={nanoid()}>{positive}</li>
+            ))}
           </ul>
         </div>
 
@@ -70,10 +70,9 @@ const Tests = () => {
         </div>
         <div>
           <ul>
-            {negatives &&
-              negatives.map((negative, index) => (
-                <li key={index}>{negative}</li>
-              ))}
+            {negatives?.map((negative) => (
+              <li key={nanoid()}>{negative}</li>
+            ))}
           </ul>
         </div>
       </div>
@@ -81,8 +80,7 @@ const Tests = () => {
       <div>
         <div>
           <h1>
-            Version saine de ta recette pour {peopleNumber && peopleNumber}{" "}
-            personnes{" "}
+            Version saine de ta recette pour {peopleNumber || ""} personnes{" "}
           </h1>
         </div>
 
@@ -91,10 +89,9 @@ const Tests = () => {
             <h2>Liste des ingrédients</h2>
           </div>
           <ul>
-            {ingredients &&
-              ingredients.map((ingredient, index) => (
-                <li key={index}>{ingredient}</li>
-              ))}
+            {ingredients?.map((ingredient) => (
+              <li key={nanoid()}>{ingredient}</li>
+            ))}
           </ul>
         </div>
 
@@ -103,10 +100,9 @@ const Tests = () => {
             <h2>Le matériel nécessaire</h2>
           </div>
           <ul>
-            {equipments &&
-              equipments.map((equipment, index) => (
-                <li key={index}>{equipment}</li>
-              ))}
+            {equipments?.map((equipment) => (
+              <li key={nanoid()}>{equipment}</li>
+            ))}
           </ul>
         </div>
 
@@ -115,10 +111,9 @@ const Tests = () => {
             <h2>La recette</h2>
           </div>
           <div>
-            {receipeExecution &&
-              receipeExecution.map((step, index) => (
-                <li key={index}>{step}</li>
-              ))}
+            {receipeExecution?.map((step) => (
+              <li key={nanoid()}>{step}</li>
+            ))}
           </div>
         </div>
       </div>
