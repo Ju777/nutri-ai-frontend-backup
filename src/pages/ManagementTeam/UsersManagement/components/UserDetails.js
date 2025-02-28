@@ -6,7 +6,6 @@ import {
   deleteUser,
   unconfirmUserAccount,
 } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
-import Cookies from "js-cookie";
 import { useAtomValue, useSetAtom } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import {
@@ -81,14 +80,23 @@ const UserDetails = ({ user }) => {
           setDisplayUserDetailsEditForm={setDisplayUserDetailsEditForm}
         />
       ) : (
-        <li key={nanoid()} onClick={() => setDisplayUserDetailsEditForm(true)}>
+        <li key={nanoid()}>
           <div className="user-details-container">
             <div>{user.id}</div>
             <div>{user.confirmed_at ? "actif" : "inactif"}</div>
             <div>{user.email}</div>
-            <div>{user.nickname}</div>
+            <div>
+              <button onClick={() => setDisplayUserDetailsEditForm(true)}>
+                {user.nickname}
+              </button>
+            </div>
 
-            <div>{user.role}</div>
+            <div>
+              {" "}
+              <button onClick={() => setDisplayUserDetailsEditForm(true)}>
+                {user.role}
+              </button>
+            </div>
             <div>
               le{" "}
               {new Date(user.created_at).toLocaleString(
@@ -110,10 +118,6 @@ const UserDetails = ({ user }) => {
               )}
             </div>
             <div>
-              {/* <LuPencilLine
-                  onClick={() => setDisplayUserDetailsEditForm(true)}
-                /> */}
-
               {/* This will prevent the current admin to delete his own acount */}
               {user.id !== userData.id && (
                 <>

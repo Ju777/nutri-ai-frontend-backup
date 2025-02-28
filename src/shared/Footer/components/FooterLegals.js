@@ -12,19 +12,19 @@ const FooterLegals = () => {
       <div id="footer-legals">
         <p>&copy; 2024 Nom de l'Entreprise. Tous droits réservés.</p>
         <p>
-          <span
+          <button
             onClick={() => setDisplayLegalMentionsPopUp(true)}
             className="cursor-pointer font-family-designosaur"
           >
             Mentions légales
-          </span>{" "}
+          </button>{" "}
           |{" "}
-          <span
+          <button
             onClick={() => setDisplayPrivacyPolicyPopUp(true)}
             className="cursor-pointer font-family-designosaur"
           >
             Politique de confidentialité
-          </span>{" "}
+          </button>{" "}
         </p>
       </div>
 

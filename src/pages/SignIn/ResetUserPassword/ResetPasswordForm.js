@@ -100,10 +100,11 @@ const ResetPasswordForm = () => {
           </div>
           <div>
             <div>
-              <label>nouveau mot de passe</label>
+              <label htmlFor="password">nouveau mot de passe</label>
             </div>
             <div>
               <input
+                id="password"
                 type="password"
                 name="password"
                 className="text-input"
@@ -114,10 +115,11 @@ const ResetPasswordForm = () => {
 
           <div>
             <div>
-              <label>confirmer le mot de passe</label>
+              <label htmlFor="confirmed">confirmer le mot de passe</label>
             </div>
             <div>
               <input
+                id="confirmed"
                 type="password"
                 name="confirmed"
                 className="text-input"

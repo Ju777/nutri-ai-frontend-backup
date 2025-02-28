@@ -5,7 +5,6 @@ import {
   generateCaptcha,
   isCaptchaValid,
 } from "../../../../utils/functions/functionsForFormsInputsManagement";
-// import Loader from "../../../../shared/Loader/Loader";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { useNavigate } from "react-router-dom";
 import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
@@ -15,8 +14,6 @@ const ResendConfirmationEmail = () => {
   const [captcha, setCaptcha] = useState(null);
   const [displayCaptchaErrorPopUp, setDisplayCaptchaErrorPopUp] =
     useState(false);
-
-  // const [showLoader, setShowLoader] = useState(false);
 
   const [displayEmailSentPopUp, setDisplayEmailSentPopUp] = useState(false);
 
@@ -70,10 +67,11 @@ const ResendConfirmationEmail = () => {
           </div>
           <div>
             <div>
-              <label>email</label>
+              <label htmlFor="email">email</label>
             </div>
             <div>
               <input
+                id="email"
                 type="email"
                 name="email"
                 className="text-input"

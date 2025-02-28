@@ -43,31 +43,35 @@ const UsersManagement = () => {
   useEffect(() => {
     setDisplayLoader(true);
 
-    isResearchOn
-      ? researchInUsersTable(
-          researchedString,
-          setUsersList,
-          usersListSortingType,
-          usersListSortingDirection,
-          setLoadingErrorMessage,
-          setDisplayLoadingDataErrorPopUp,
-          setDisplayLoader
-        )
-      : listAllUsers(
-          usersListSortingType,
-          usersListSortingDirection,
-          setUsersList,
-          setLoadingErrorMessage,
-          setDisplayLoadingDataErrorPopUp,
-          setDisplayLoader
-        );
+    listAllUsers(
+      usersListSortingType,
+      usersListSortingDirection,
+      setUsersList,
+      setLoadingErrorMessage,
+      setDisplayLoadingDataErrorPopUp,
+      setDisplayLoader
+    );
+  }, [usersListSortingType, usersListSortingDirection, setUsersList]);
+
+  useEffect(() => {
+    if (isResearchOn) {
+      setDisplayLoader(true);
+      researchInUsersTable(
+        researchedString,
+        setUsersList,
+        usersListSortingType,
+        usersListSortingDirection,
+        setLoadingErrorMessage,
+        setDisplayLoadingDataErrorPopUp,
+        setDisplayLoader
+      );
+    }
   }, [
-    setUsersList,
-    usersListSortingType,
-    usersListSortingDirection,
     isResearchOn,
-    // researchedString, => Reomved from the dependency array because we don't want the useEffect to be executed
-    // when researchedSttring change its value
+    researchedString,
+    setUsersList,
+    usersListSortingDirection,
+    usersListSortingType,
   ]);
 
   const handleUsersListSorting = (column, sortDirection) => {
@@ -233,16 +237,9 @@ const UsersManagement = () => {
           <div>Actions</div>
         </div>
         <ul>
-          {usersList &&
-            usersList.map((user) => (
-              <>
-                <UserDetails
-                  user={user}
-                  // key={nanoid()}
-                  // setDisplayLoader={setDisplayLoader}
-                />
-              </>
-            ))}
+          {usersList?.map((user) => (
+            <UserDetails key={user.id} user={user} />
+          ))}
         </ul>
       </>
 

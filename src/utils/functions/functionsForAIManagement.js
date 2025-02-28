@@ -1,5 +1,3 @@
-import Cookies from "js-cookie";
-
 // Function that send a question and get an answer from AI
 export const getAnswerFromAI = async (
   setPositives,

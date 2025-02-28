@@ -66,10 +66,11 @@ const SignInForm = () => {
           </div>
           <div>
             <div>
-              <label>email</label>
+              <label htmlFor="email">email</label>
             </div>
             <div>
               <input
+                id="email"
                 type="email"
                 name="email"
                 className="text-input"
@@ -79,10 +80,11 @@ const SignInForm = () => {
           </div>
           <div>
             <div>
-              <label>mot de passe</label>
+              <label htmlFor="password">mot de passe</label>
             </div>
             <div>
               <input
+                id="password"
                 type="password"
                 name="password"
                 className="text-input"
@@ -111,11 +113,16 @@ const SignInForm = () => {
             </button>
           </div>
         </form>
-
-        <div onClick={() => navigate("/reset-user-password")}>
-          Réinitialiser le mot de passe ?
+        <div>
+          <button onClick={() => navigate("/reset-user-password")}>
+            Réinitialiser le mot de passe ?
+          </button>
         </div>
-        <div onClick={() => navigate("/sign-up")}>Créer un compte ?</div>
+        <div>
+          <button onClick={() => navigate("/sign-up")}>
+            Créer un compte ?
+          </button>
+        </div>
       </div>
 
       {displaySignInErrorPopUp && (
