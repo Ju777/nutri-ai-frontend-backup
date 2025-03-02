@@ -40,7 +40,6 @@ function App() {
             path="sign-up/confirmation/:token"
             element={<ConfirmRegistration />}
           />
-
           <Route path="login" element={<SignInForm />} />
           <Route
             path="reset-user-password"
@@ -48,22 +47,18 @@ function App() {
           />
           <Route path="new-password/:token" element={<ResetPasswordForm />} />
           <Route path="contact" element={<Contact />} />
-
           <Route
             path="resend-confirmation-email"
             element={<ResendConfirmationEmail />}
           />
-
           <Route path="tests" element={<Tests />} />
 
           <Route element={<NeedAuthentication />}>
             <Route path="user-details" element={<UserDetails />} />
-
             <Route
               path="user-details-edition/avatar"
               element={<UserAvatarEditForm />}
             />
-
             <Route path="payment" element={<Payment />} />
             <Route
               path="payment/payment-successfull"
@@ -79,6 +74,7 @@ function App() {
                 <Route path="users-management" element={<UsersManagement />} />
               </Route>
             </Route>
+            
           </Route>
         </Route>
       </Routes>
