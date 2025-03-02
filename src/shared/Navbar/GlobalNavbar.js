@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import logo from "../../images/logo_seul.png";
 import SignUpForm from "../../pages/SignUp/SignUpForm";
 import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
@@ -6,6 +6,7 @@ import { useAtom } from "jotai";
 import {
   signOut,
   isSessionActive,
+  checkSessionCookiePresence,
 } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
 import PopUpInfo from "../PopUps/PopUpInfo";
@@ -23,6 +24,9 @@ const GlobalNavbar = () => {
     useState(false);
   const [displayLoader, setDisplayLoader] = useState(false);
 
+  const [displaySessionExpiredPopUp, setDisplaySessionExpiredPopUp] =
+    useState(false);
+
   const handleSignOut = () => {
     setDisplaySignOutConfirmationPopUp(false);
     setDisplayLoader(true);
@@ -35,6 +39,18 @@ const GlobalNavbar = () => {
       navigate
     );
   };
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      if (isUserConnected) {
+        checkSessionCookiePresence()
+          ? setDisplaySessionExpiredPopUp(false)
+          : setDisplaySessionExpiredPopUp(true);
+      }
+    }, 300000); // Check is made every 5 minutes
+
+    return () => clearInterval(intervalId);
+  }, [isUserConnected]);
 
   return (
     <>
@@ -52,7 +68,7 @@ const GlobalNavbar = () => {
             className="navbar-menu-button"
             onClick={() => isSessionActive(setIsUserConnected)}
           >
-            Status
+            Status : {displaySessionExpiredPopUp.toString()}
           </button>
           <button
             className="navbar-menu-button"
@@ -152,6 +168,28 @@ const GlobalNavbar = () => {
             >
               <IoIosCloseCircle className="icon-close-button-container" />
             </button>
+          </div>
+        </div>
+      )}
+
+      {displaySessionExpiredPopUp && (
+        <div id="pop-up-modal-container">
+          <div id="pop-up-container">
+            <div id="pop-up-title-container">Session expirée</div>
+            <div id="pop-up-text-container">Veuillez vous reconnecter.</div>
+
+            <div>
+              <button
+                onClick={() => {
+                  setIsUserConnected(false);
+                  setDisplaySessionExpiredPopUp(false);
+                  navigate("/login");
+                }}
+                className="font-dark-blue1 background-color-red"
+              >
+                SE CONNECTER
+              </button>
+            </div>
           </div>
         </div>
       )}
