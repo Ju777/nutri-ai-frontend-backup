@@ -41,7 +41,10 @@ export const signUp = async (
     }
 
     // Success
-    console.log("signUp -> Compte créé avec succès (en attente de confirmation) :", data);
+    console.log(
+      "signUp -> Compte créé avec succès (en attente de confirmation) :",
+      data
+    );
     setDisplayValidateYourRegistrationPopUp(true);
   } catch (error) {
     if (error instanceof TypeError) {
@@ -51,7 +54,10 @@ export const signUp = async (
       );
       setDisplaySignUpErrorPopUp(true);
     } else {
-      console.error("signUp -> Erreur inattendue lors de l'inscription :", error);
+      console.error(
+        "signUp -> Erreur inattendue lors de l'inscription :",
+        error
+      );
     }
   } finally {
     setDisplayLoader(false);
@@ -226,7 +232,7 @@ export const signIn = async (
       process.env.REACT_APP_COOKIES_TOKEN_SESSION,
       response.headers.get("Authorization"),
       {
-        expires: new Date(Date.now() + 60 * 60 * 1000), // Expiration après 1h
+        expires: new Date(data.token_validity), // Expiration après 1h
         secure: window.location.protocol === "https:", // HTTPS uniquement en prod
         sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax", // Cross-origin en prod
       }
@@ -322,7 +328,7 @@ export const isSessionActive = async (setIsUserConnected) => {
   try {
     // Appel au backend pour vérifier l'état de la session
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/member-data/session-status`,
+      `${process.env.REACT_APP_BACKEND_URL}/session-status`,
       {
         method: "GET",
         headers: {
@@ -341,12 +347,18 @@ export const isSessionActive = async (setIsUserConnected) => {
     // Vérification du statut de la session renvoyée par le backend
     const isActive = data.session_status === true;
 
-    console.log("isSessionActive -> Statut de la session :", isActive ? "ACTIVE" : "INACTIVE");
+    console.log(
+      "isSessionActive -> Statut de la session :",
+      isActive ? "ACTIVE" : "INACTIVE"
+    );
 
     setIsUserConnected(isActive);
     return isActive;
   } catch (error) {
-    console.error("isSessionActive -> Erreur lors de la vérification de la session :", error);
+    console.error(
+      "isSessionActive -> Erreur lors de la vérification de la session :",
+      error
+    );
 
     // En cas d'erreur, on considère que la session est inactive
     setIsUserConnected(false);
@@ -357,4 +369,9 @@ export const isSessionActive = async (setIsUserConnected) => {
 // Function that checks wether a user is an admin or not
 export const isUserAdmin = (role) => {
   return role === "admin";
+};
+
+// Function that checks wether the session cookie is valid or not
+export const checkSessionCookiePresence = () => {
+  return Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
 };
