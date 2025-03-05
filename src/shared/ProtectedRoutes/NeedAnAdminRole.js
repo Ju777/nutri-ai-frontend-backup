@@ -10,7 +10,7 @@ const NeedAnAdminRole = () => {
 
   return (
     <>
-      {userData && isUserAdmin(userData.role) ? (
+      {userData && isUserAdmin(userData.user?.role) ? (
         <Outlet />
       ) : (
         <div id="pop-up-modal-container">
@@ -23,7 +23,7 @@ const NeedAnAdminRole = () => {
             <div>
               <button
                 onClick={() => {
-                  navigate("/user-details");
+                  navigate("/user-dashboard");
                 }}
                 className="font-dark-blue1 background-color-red"
               >

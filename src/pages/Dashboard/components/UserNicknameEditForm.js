@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
-import { editUserDetails } from "../../../utils/functions/functionsForUserAccount";
+import { editUserDetails } from "../../../utils/functions/functionsForUserDashboard";
 import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
@@ -24,7 +24,7 @@ const UserNicknameEditForm = ({
 
     const nickname =
       e.target.nickname.value.trim() === ""
-        ? userData.nickname
+        ? userData.user?.nickname
         : cleanInput(e.target.nickname.value);
 
     const userUpdatedNickname = {
@@ -35,7 +35,7 @@ const UserNicknameEditForm = ({
 
     editUserDetails(
       setDisplayLoader,
-      userData.id,
+      userData.user.id,
       userUpdatedNickname,
       setUserData,
       setNicknameEditionErrorMessage,
@@ -54,7 +54,7 @@ const UserNicknameEditForm = ({
             name="nickname"
             className="text-input"
             maxLength={30}
-            placeholder={userData.nickname}
+            placeholder={userData.user?.nickname}
             required
             aria-label="Pseudo"
           />

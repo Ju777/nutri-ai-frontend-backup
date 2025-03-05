@@ -154,7 +154,7 @@ const UsersManagement = () => {
           </form>
         </div>
 
-        <div className="user-details-container">
+        <div className="user-dashboard-container">
           <div>
             N°{" "}
             <div>

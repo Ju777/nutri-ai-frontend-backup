@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import PopUpInfo from "../PopUps/PopUpInfo";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
 import ModalLoader from "../Loader/ModalLoader";
+import Cookies from "js-cookie";
 
 const GlobalNavbar = () => {
   const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
@@ -43,14 +44,19 @@ const GlobalNavbar = () => {
   useEffect(() => {
     const intervalId = setInterval(() => {
       if (isUserConnected) {
-        checkSessionCookiePresence()
-          ? setDisplaySessionExpiredPopUp(false)
-          : setDisplaySessionExpiredPopUp(true);
+        if (checkSessionCookiePresence()) {
+          setDisplaySessionExpiredPopUp(false);
+        } else {
+          Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
+          setIsUserConnected(false);
+          setUserData(null);
+          setDisplaySessionExpiredPopUp(true);
+        }
       }
     }, 300000); // Check is made every 5 minutes
 
     return () => clearInterval(intervalId);
-  }, [isUserConnected]);
+  }, [isUserConnected, setIsUserConnected, setUserData]);
 
   return (
     <>
@@ -87,9 +93,15 @@ const GlobalNavbar = () => {
               </button>
               <button
                 className="navbar-menu-button"
-                onClick={() => navigate("/user-details")}
+                onClick={() => navigate("/user-dashboard")}
               >
-                {userData?.email}
+                {userData?.user?.email}
+              </button>
+              <button
+                className="navbar-menu-button"
+                onClick={() => navigate("/user-recipes-list")}
+              >
+                Mes recettes
               </button>
             </>
           ) : (
@@ -109,7 +121,7 @@ const GlobalNavbar = () => {
             </>
           )}
 
-          {userData && userData.role === "admin" && (
+          {userData?.user?.role === "admin" && (
             <>
               <button
                 className="navbar-menu-button"
@@ -181,7 +193,6 @@ const GlobalNavbar = () => {
             <div>
               <button
                 onClick={() => {
-                  setIsUserConnected(false);
                   setDisplaySessionExpiredPopUp(false);
                   navigate("/login");
                 }}

@@ -41,7 +41,8 @@ export const getUserDataFromToken = async (
     }
 
     const data = await response.json();
-    setUserData(data.user);
+    console.log("getUserDataFromToken DATA -> ", data);
+    setUserData(data.data);
   } catch (error) {
     console.error(
       "getUserDataFromToken -> Erreur lors de la récupération des informations utilisateur :",
@@ -114,7 +115,7 @@ export const editUserDetails = async (
 
     // Si tout va bien, récupérer la réponse JSON et mettre à jour les données utilisateur
     const data = await response.json();
-    setUserData(data.user);
+    setUserData(data.data);
     setDisplayNicknameEditionForm(false);
   } catch (error) {
     console.error(
@@ -183,9 +184,12 @@ export const editUserAvatar = async (
     console.log("editUserAvatar -> Réponse avatar mise à jour : ", data);
 
     setUserData(data.user);
-    navigate("/user-details");
+    navigate("/user-dashboard");
   } catch (error) {
-    console.error("editUserAvatar -> Erreur lors de la mise à jour de l'avatar :", error);
+    console.error(
+      "editUserAvatar -> Erreur lors de la mise à jour de l'avatar :",
+      error
+    );
 
     if (error instanceof TypeError) {
       setUpdateUserAvatarErrorMessage(
