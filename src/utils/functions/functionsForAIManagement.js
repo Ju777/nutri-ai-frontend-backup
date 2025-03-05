@@ -5,7 +5,7 @@ export const getAnswerFromAI = async (
   setIngredients,
   setEquipment,
   setPeopleNumber,
-  setReceipeExecution,
+  setRecipeExecution,
   userDish
 ) => {
   // const token = Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
@@ -39,7 +39,7 @@ export const getAnswerFromAI = async (
     setIngredients(data.ingredients);
     setEquipment(data.equipment);
     setPeopleNumber(data.people_number);
-    setReceipeExecution(data.receipe_execution);
+    setRecipeExecution(data.recipe_execution);
   } catch (error) {
     console.error("Error getting user informations:", error);
   } finally {

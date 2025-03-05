@@ -9,7 +9,7 @@ const Tests = () => {
   const [ingredients, setIngredients] = useState([]);
   const [equipments, setEquipments] = useState([]);
   const [peopleNumber, setPeopleNumber] = useState(null);
-  const [receipeExecution, setReceipeExecution] = useState([]);
+  const [recipeExecution, setRecipeExecution] = useState([]);
   const [userDish, setUserDish] = useState("");
 
   return (
@@ -42,7 +42,7 @@ const Tests = () => {
                 setIngredients,
                 setEquipments,
                 setPeopleNumber,
-                setReceipeExecution,
+                setRecipeExecution,
                 userDish
               )
             }
@@ -111,7 +111,7 @@ const Tests = () => {
             <h2>La recette</h2>
           </div>
           <div>
-            {receipeExecution?.map((step) => (
+            {recipeExecution?.map((step) => (
               <li key={nanoid()}>{step}</li>
             ))}
           </div>

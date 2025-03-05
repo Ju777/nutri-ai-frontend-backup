@@ -1,11 +1,11 @@
-.user-details-container {
+.user-dashboard-container {
   //   border: 1px solid white;
   display: grid;
   grid-template-columns: 5% 5% 15% 15% 10% 15% 15% 15% 5%;
   justify-items: center;
 }
 
-.user-details-edition-container {
+.user-dashboard-edition-container {
     // border: 1px solid white;
   background-color: $black-half-opacity;
   display: grid;
@@ -13,6 +13,6 @@
   justify-items: center;
 }
 
-.user-details-container li {
+.user-dashboard-container li {
   // background-color: red;
 }

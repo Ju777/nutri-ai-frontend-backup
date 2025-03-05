@@ -239,7 +239,7 @@ export const signIn = async (
     );
 
     setIsUserConnected(true);
-    navigate("/user-details");
+    navigate("/user-dashboard");
   } catch (error) {
     console.error("signIn -> Erreur lors de la connexion :", error);
 

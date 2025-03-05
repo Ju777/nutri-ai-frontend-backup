@@ -81,7 +81,7 @@ const UserDetails = ({ user }) => {
         />
       ) : (
         <li key={nanoid()}>
-          <div className="user-details-container">
+          <div className="user-dashboard-container">
             <div>{user.id}</div>
             <div>{user.confirmed_at ? "actif" : "inactif"}</div>
             <div>{user.email}</div>

@@ -14,7 +14,6 @@ import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
 import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
-import UserDetails from "./pages/Dashboard/UserDetails";
 import Payment from "./pages/Payment/Payment";
 import PaymentSuccessfull from "./pages/Payment/components/PaymentSuccessfull";
 import Tests from "./pages/Tests/Tests";
@@ -22,6 +21,8 @@ import { useEffect } from "react";
 import { useSetAtom } from "jotai";
 import { isUserConnectedAtom } from "./atoms/SessionAtom";
 import { isSessionActive } from "./utils/functions/functionsForSessionManagement";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import RecipesList from "./pages/Dashboard/Recipes/RecipesList";
 
 function App() {
   const setIsUserConnected = useSetAtom(isUserConnectedAtom);
@@ -54,7 +55,8 @@ function App() {
           <Route path="tests" element={<Tests />} />
 
           <Route element={<NeedAuthentication />}>
-            <Route path="user-details" element={<UserDetails />} />
+            <Route path="user-dashboard" element={<Dashboard />} />
+            <Route path="user-recipes-list" element={<RecipesList />}/>
             <Route
               path="user-details-edition/avatar"
               element={<UserAvatarEditForm />}

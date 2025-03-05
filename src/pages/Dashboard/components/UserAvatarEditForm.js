@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { editUserAvatar } from "../../../utils/functions/functionsForUserAccount";
+import { editUserAvatar } from "../../../utils/functions/functionsForUserDashboard";
 import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
@@ -134,7 +134,7 @@ const UserAvatarEditForm = () => {
           <div>
             <IoIosCloseCircle
               className="icon-close-button-container"
-              onClick={() => navigate("/user-details")}
+              onClick={() => navigate("/user-dashboard")}
             />
           </div>
         </form>

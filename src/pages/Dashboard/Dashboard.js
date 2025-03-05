@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getUserDataFromToken } from "../../utils/functions/functionsForUserAccount";
+import { getUserDataFromToken } from "../../utils/functions/functionsForUserDashboard";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
@@ -7,7 +7,7 @@ import ModalLoader from "../../shared/Loader/ModalLoader";
 
 import UserNicknameEditForm from "./components/UserNicknameEditForm";
 
-const UserDetails = () => {
+const Dashboard = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
   const [
     getUserDataFromTokenErrorMessage,
@@ -47,7 +47,7 @@ const UserDetails = () => {
           </div>
           <div>
             <div>Email</div>
-            <div>{userData.email}</div>
+            <div>{userData.user?.email}</div>
           </div>
 
           {/* Code for a possible avatar update option
@@ -65,7 +65,7 @@ const UserDetails = () => {
               )}
             </div>
             <div>
-              <button onClick={() => navigate("/user-details-edition/avatar")}>
+              <button onClick={() => navigate("/user-dashboard-edition/avatar")}>
                 Changer la photo
               </button>
             </div>
@@ -85,7 +85,7 @@ const UserDetails = () => {
               </div>
             ) : (
               <div>
-                <div>{userData.nickname}</div>
+                <div>{userData.user?.nickname}</div>
                 <div>
                   <button onClick={() => setDisplayNicknameEditionForm(true)}>
                     Modifier
@@ -121,4 +121,4 @@ const UserDetails = () => {
   );
 };
 
-export default UserDetails;
+export default Dashboard;
