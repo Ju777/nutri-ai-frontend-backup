@@ -24,7 +24,7 @@ const UserNicknameEditForm = ({
 
     const nickname =
       e.target.nickname.value.trim() === ""
-        ? userData.user?.nickname
+        ? userData?.nickname
         : cleanInput(e.target.nickname.value);
 
     const userUpdatedNickname = {
@@ -35,7 +35,7 @@ const UserNicknameEditForm = ({
 
     editUserDetails(
       setDisplayLoader,
-      userData.user.id,
+      userData.id,
       userUpdatedNickname,
       setUserData,
       setNicknameEditionErrorMessage,
@@ -54,7 +54,7 @@ const UserNicknameEditForm = ({
             name="nickname"
             className="text-input"
             maxLength={30}
-            placeholder={userData.user?.nickname}
+            placeholder={userData?.nickname}
             required
             aria-label="Pseudo"
           />

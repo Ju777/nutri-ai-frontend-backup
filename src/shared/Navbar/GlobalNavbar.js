@@ -95,7 +95,7 @@ const GlobalNavbar = () => {
                 className="navbar-menu-button"
                 onClick={() => navigate("/user-dashboard")}
               >
-                {userData?.user?.email}
+                {userData?.email}
               </button>
               <button
                 className="navbar-menu-button"
@@ -121,7 +121,7 @@ const GlobalNavbar = () => {
             </>
           )}
 
-          {userData?.user?.role === "admin" && (
+          {userData?.role === "admin" && (
             <>
               <button
                 className="navbar-menu-button"

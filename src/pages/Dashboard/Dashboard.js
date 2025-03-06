@@ -47,7 +47,7 @@ const Dashboard = () => {
           </div>
           <div>
             <div>Email</div>
-            <div>{userData.user?.email}</div>
+            <div>{userData?.email}</div>
           </div>
 
           {/* Code for a possible avatar update option
@@ -85,7 +85,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div>
-                <div>{userData.user?.nickname}</div>
+                <div>{userData?.nickname}</div>
                 <div>
                   <button onClick={() => setDisplayNicknameEditionForm(true)}>
                     Modifier
