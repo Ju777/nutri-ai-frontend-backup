@@ -42,7 +42,7 @@ export const getUserDataFromToken = async (
 
     const data = await response.json();
     console.log("getUserDataFromToken DATA -> ", data);
-    setUserData(data.data);
+    setUserData(data.user);
   } catch (error) {
     console.error(
       "getUserDataFromToken -> Erreur lors de la récupération des informations utilisateur :",
@@ -115,7 +115,7 @@ export const editUserDetails = async (
 
     // Si tout va bien, récupérer la réponse JSON et mettre à jour les données utilisateur
     const data = await response.json();
-    setUserData(data.data);
+    setUserData(data.user);
     setDisplayNicknameEditionForm(false);
   } catch (error) {
     console.error(

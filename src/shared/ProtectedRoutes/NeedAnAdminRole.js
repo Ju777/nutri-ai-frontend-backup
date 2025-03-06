@@ -10,7 +10,7 @@ const NeedAnAdminRole = () => {
 
   return (
     <>
-      {userData && isUserAdmin(userData.user?.role) ? (
+      {userData && isUserAdmin(userData?.role) ? (
         <Outlet />
       ) : (
         <div id="pop-up-modal-container">
