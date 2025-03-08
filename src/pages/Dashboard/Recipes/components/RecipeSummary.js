@@ -3,6 +3,8 @@ import PropTypes from "prop-types";
 import { deleteRecipe } from "../../../../utils/functions/functionsForUserRecipes";
 import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
+import ModalLoader from "../../../../shared/Loader/ModalLoader";
+import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 
 const Recipe = ({ recipe, setRecipesList }) => {
   const [displayRecipeDetails, setDisplayRecipeDetails] = useState(false);
@@ -13,12 +15,15 @@ const Recipe = ({ recipe, setRecipesList }) => {
     setDisplayDeleteRecipeConfirmationPopUp,
   ] = useState(false);
 
-  const handleDeleteRecipe = () => {
-    deleteRecipe(userData.id, recipe.id, setRecipesList);
-  };
+  const [displayLoader, setDisplayLoader] = useState(false);
+  const [deleteRecipeError, setDeleteRecipeError] = useState(null);
+  const [displayDeleteRecipeErrorPopUp, setDisplayDeleteRecipeErrorPopUp] =
+    useState(false);
 
   return (
     <>
+      {displayLoader && <ModalLoader />}
+
       <div>
         {displayRecipeDetails ? (
           <button onClick={() => setDisplayRecipeDetails(false)}>X</button>
@@ -50,7 +55,14 @@ const Recipe = ({ recipe, setRecipesList }) => {
             <div>
               <button
                 onClick={() => {
-                  handleDeleteRecipe();
+                  deleteRecipe(
+                    userData.id,
+                    recipe.id,
+                    setRecipesList,
+                    setDisplayLoader,
+                    setDeleteRecipeError,
+                    setDisplayDeleteRecipeErrorPopUp
+                  );
                 }}
                 className="font-dark-blue1 background-color-green"
               >
@@ -67,6 +79,14 @@ const Recipe = ({ recipe, setRecipesList }) => {
             </div>
           </div>
         </div>
+      )}
+
+      {displayDeleteRecipeErrorPopUp && (
+        <PopUpInfo
+          popUpTitle="Erreur de récupération des données"
+          popUpText={deleteRecipeError}
+          setDisplayPopUp={setDeleteRecipeError}
+        />
       )}
     </>
   );
