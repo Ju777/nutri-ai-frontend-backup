@@ -115,14 +115,16 @@ export const askForRecipe = async (
   } catch (error) {
     console.error("Erreur lors de la création de la recette :", error);
 
-    // Gestion des erreurs spécifiques ou génériques
-    if (error.message.includes("Le titre de la recette ne peut pas être vide")) {
-      setAskForRecipeError("Le titre de la recette ne peut pas être vide.");
-    } else if (error.message.includes("Échec de la génération de la recette")) {
-      setAskForRecipeError("Échec de la génération de la recette via l'IA. Veuillez réessayer plus tard.");
-    } else {
-      setAskForRecipeError("Une erreur inattendue s'est produite. Veuillez réessayer.");
-    }
+  // Gestion des erreurs spécifiques ou génériques
+  if (error.message.includes("Le titre de la recette ne peut pas être vide")) {
+    setAskForRecipeError("Le titre de la recette ne peut pas être vide.");
+  } else if (error.message.includes("Échec de la génération de la recette")) {
+    setAskForRecipeError("Échec de la génération de la recette via l'IA. Veuillez réessayer plus tard.");
+  } else if (error.message.includes("Aucune recette trouvée à l'adresse fournie")) {
+    setAskForRecipeError("Aucune recette trouvée à l'adresse fournie. Vérifiez l'URL et réessayez.");
+  } else {
+    setAskForRecipeError("Une erreur inattendue s'est produite. Veuillez réessayer.");
+  }
 
     setDisplayAskForRecipeError(true); // Affichage de l'erreur
   } finally {
