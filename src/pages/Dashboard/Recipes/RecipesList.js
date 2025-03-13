@@ -5,7 +5,7 @@ import RecipeSummary from "./components/RecipeSummary";
 import {
   askForRecipe,
   getRecipesListForCurrentUser,
-} from "../../../utils/functions/functionsForUserRecipes";
+} from "../../../utils/functions/functionsForUserRecipesManagement";
 import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
 import ModalLoader from "../../../shared/Loader/ModalLoader";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";

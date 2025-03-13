@@ -81,7 +81,9 @@ export const askForRecipe = async (
       {
         method: "POST",
         headers: {
-          Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
+          Authorization: Cookies.get(
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+          ),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -98,7 +100,9 @@ export const askForRecipe = async (
       try {
         const data = await response.json();
         if (data.error) {
-          errorMessage = Array.isArray(data.error) ? data.error.join(" - ") : data.error;
+          errorMessage = Array.isArray(data.error)
+            ? data.error.join(" - ")
+            : data.error;
         }
       } catch {
         // Si la réponse n'est pas un JSON valide, on garde le message générique
@@ -111,20 +115,33 @@ export const askForRecipe = async (
     if (data.recipes) {
       setRecipesList(data.recipes);
     }
-
   } catch (error) {
     console.error("Erreur lors de la création de la recette :", error);
 
-  // Gestion des erreurs spécifiques ou génériques
-  if (error.message.includes("Le titre de la recette ne peut pas être vide")) {
-    setAskForRecipeError("Le titre de la recette ne peut pas être vide.");
-  } else if (error.message.includes("Échec de la génération de la recette")) {
-    setAskForRecipeError("Échec de la génération de la recette via l'IA. Veuillez réessayer plus tard.");
-  } else if (error.message.includes("Aucune recette trouvée à l'adresse fournie")) {
-    setAskForRecipeError("Aucune recette trouvée à l'adresse fournie. Vérifiez l'URL et réessayez.");
-  } else {
-    setAskForRecipeError("Une erreur inattendue s'est produite. Veuillez réessayer.");
-  }
+    // Gestion des erreurs spécifiques ou génériques
+    if (
+      error.message.includes("Le titre de la recette ne peut pas être vide")
+    ) {
+      setAskForRecipeError("Le titre de la recette ne peut pas être vide.");
+    } else if (error.message.includes("Échec de la génération de la recette")) {
+      setAskForRecipeError(
+        "Échec de la génération de la recette via l'IA. Veuillez réessayer plus tard."
+      );
+    } else if (
+      error.message.includes("Aucune recette trouvée à l'adresse fournie")
+    ) {
+      setAskForRecipeError(
+        "Aucune recette trouvée à l'adresse fournie. Vérifiez l'URL et réessayez."
+      );
+    } else if (
+      error.message.includes("Aucune recette trouvée, vérifiez votre saisie")
+    ) {
+      setAskForRecipeError("Aucune recette trouvée, vérifiez votre saisie.");
+    } else {
+      setAskForRecipeError(
+        "Une erreur inattendue s'est produite. Veuillez réessayer."
+      );
+    }
 
     setDisplayAskForRecipeError(true); // Affichage de l'erreur
   } finally {
@@ -132,8 +149,6 @@ export const askForRecipe = async (
     setDisplayLoader(false);
   }
 };
-
-
 
 // Functions that delete a recipe in backend
 export const deleteRecipe = async (

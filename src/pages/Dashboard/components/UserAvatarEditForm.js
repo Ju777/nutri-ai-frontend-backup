@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { editUserAvatar } from "../../../utils/functions/functionsForUserDashboard";
+import { editUserAvatar } from "../../../utils/functions/functionsForUserDashboardManagement";
 import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";

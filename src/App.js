@@ -16,21 +16,10 @@ import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagem
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import Payment from "./pages/Payment/Payment";
 import PaymentSuccessfull from "./pages/Payment/components/PaymentSuccessfull";
-import Tests from "./pages/Tests/Tests";
-import { useEffect } from "react";
-import { useSetAtom } from "jotai";
-import { isUserConnectedAtom } from "./atoms/SessionAtom";
-import { isSessionActive } from "./utils/functions/functionsForSessionManagement";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import RecipesList from "./pages/Dashboard/Recipes/RecipesList";
 
-function App() {
-  const setIsUserConnected = useSetAtom(isUserConnectedAtom);
-
-  useEffect(() => {
-    isSessionActive(setIsUserConnected);
-  }, [setIsUserConnected]);
-
+const App = () => {
   return (
     <BrowserRouter>
       <Routes>
@@ -52,11 +41,10 @@ function App() {
             path="resend-confirmation-email"
             element={<ResendConfirmationEmail />}
           />
-          <Route path="tests" element={<Tests />} />
 
           <Route element={<NeedAuthentication />}>
             <Route path="user-dashboard" element={<Dashboard />} />
-            <Route path="user-recipes-list" element={<RecipesList />}/>
+            <Route path="user-recipes-list" element={<RecipesList />} />
             <Route
               path="user-details-edition/avatar"
               element={<UserAvatarEditForm />}
@@ -76,12 +64,11 @@ function App() {
                 <Route path="users-management" element={<UsersManagement />} />
               </Route>
             </Route>
-            
           </Route>
         </Route>
       </Routes>
     </BrowserRouter>
   );
-}
+};
 
 export default App;

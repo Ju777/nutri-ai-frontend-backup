@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getUserDataFromToken } from "../../utils/functions/functionsForUserDashboard";
+import { getUserDataFromToken } from "../../utils/functions/functionsForUserDashboardManagement";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
