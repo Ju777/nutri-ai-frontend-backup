@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import { deleteRecipe } from "../../../../utils/functions/functionsForUserRecipes";
+import { deleteRecipe } from "../../../../utils/functions/functionsForUserRecipesManagement";
 import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
+import { nanoid } from "nanoid";
+import { MdDelete } from "react-icons/md";
 
 const Recipe = ({ recipe, setRecipesList }) => {
   const [displayRecipeDetails, setDisplayRecipeDetails] = useState(false);
@@ -32,15 +34,54 @@ const Recipe = ({ recipe, setRecipesList }) => {
         )}
         {recipe.created_at} - {recipe.title}
         <button onClick={() => setDisplayDeleteRecipeConfirmationPopUp(true)}>
-          SUPP
+          <MdDelete />
         </button>
       </div>
 
       {displayRecipeDetails && (
         <div>
-          {recipe.created_at} : {recipe.ingredients.join(", ")}
-          <br />
-          {recipe.equipment.join(", ")}
+          <div>
+            <strong>Date :</strong> {recipe.created_at}
+          </div>
+
+          <div>
+            <strong>Les bienfaits de cette recette alternative: </strong>
+            {recipe.positives}
+          </div>
+          <div>
+            <strong>Les problèmes de la recette originale : </strong>
+            {recipe.negatives}
+          </div>
+
+          <div>
+            <strong>Portions :</strong> pour {recipe.people_number} personnes
+          </div>
+          <div>
+            <strong>Ingrédients :</strong>
+            <ol>
+              {recipe.ingredients.map((ingredient) => (
+                <li key={nanoid()}>
+                  {ingredient.name} : {ingredient.quantity}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <strong>Matériel :</strong>
+            <ul>
+              {recipe.equipment.map((equipment) => (
+                <li key={nanoid()}>{equipment}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <strong>Préparation :</strong>
+            <ol>
+              {recipe.recipe_execution.map((step, index) => (
+                <li key={nanoid()}>{step}</li>
+              ))}
+            </ol>
+          </div>
         </div>
       )}
 
@@ -94,7 +135,7 @@ const Recipe = ({ recipe, setRecipesList }) => {
 
 // Déclaration des PropTypes pour garantir que les props sont bien transmises et du bon type
 Recipe.propTypes = {
-  recipe: PropTypes.func.isRequired,
+  recipe: PropTypes.object.isRequired,
   setRecipesList: PropTypes.func.isRequired,
 };
 

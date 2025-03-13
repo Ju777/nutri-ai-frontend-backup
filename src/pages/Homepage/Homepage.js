@@ -15,7 +15,8 @@ const Homepage = () => {
   return (
     <>
       <div>
-        <h1 className="text-center">ACCUEIL / PREVIEW</h1>
+        <h1 className="text-center">mIAm</h1>
+        <h2 className="text-center">L'IA qui crée des recettes alternatives saines et gourmandes</h2>
       </div>
 
       {/* <div>

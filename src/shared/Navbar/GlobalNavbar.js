@@ -42,6 +42,7 @@ const GlobalNavbar = () => {
   };
 
   useEffect(() => {
+    console.log("GlobalNavbar -> userData :\n", userData);
     const intervalId = setInterval(() => {
       if (isUserConnected) {
         if (checkSessionCookiePresence()) {
@@ -56,7 +57,7 @@ const GlobalNavbar = () => {
     }, 300000); // Check is made every 5 minutes
 
     return () => clearInterval(intervalId);
-  }, [isUserConnected, setIsUserConnected, setUserData]);
+  }, [isUserConnected, setIsUserConnected, setUserData, userData]);
 
   return (
     <>
@@ -74,13 +75,7 @@ const GlobalNavbar = () => {
             className="navbar-menu-button"
             onClick={() => isSessionActive(setIsUserConnected)}
           >
-            Status : {displaySessionExpiredPopUp.toString()}
-          </button>
-          <button
-            className="navbar-menu-button"
-            onClick={() => navigate("/tests")}
-          >
-            Tests
+            Status : {isUserConnected.toString()}
           </button>
 
           {isUserConnected ? (
@@ -121,7 +116,7 @@ const GlobalNavbar = () => {
             </>
           )}
 
-          {userData?.role === "admin" && (
+          {isUserConnected && userData?.role === "admin" && (
             <>
               <button
                 className="navbar-menu-button"

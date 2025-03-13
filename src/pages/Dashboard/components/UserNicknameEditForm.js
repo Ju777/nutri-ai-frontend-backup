@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
-import { editUserDetails } from "../../../utils/functions/functionsForUserDashboard";
+import { editUserDetails } from "../../../utils/functions/functionsForUserDashboardManagement";
 import { useAtom } from "jotai";
 import { userDataAtom } from "../../../atoms/SessionAtom";
 import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
