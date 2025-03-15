@@ -2,6 +2,8 @@ import Cookies from "js-cookie";
 
 // Function that list all entries in users table
 export const getRecipesListForCurrentUser = async (
+  recipesListSortingType,
+  recipesListSortingDirection,
   userId,
   setRecipesList,
   setDisplayLoader,
@@ -14,6 +16,9 @@ export const getRecipesListForCurrentUser = async (
     const url = new URL(
       `${process.env.REACT_APP_BACKEND_URL}/members/${userId}/recipes`
     );
+
+    url.searchParams.append("sort_by", recipesListSortingType);
+    url.searchParams.append("sort_direction", recipesListSortingDirection);
 
     const response = await fetch(url, {
       headers: {
@@ -217,3 +222,13 @@ export const deleteRecipe = async (
     setDisplayLoader(false);
   }
 };
+
+// Function that sort users' recipes list in alphabetical order asc or desc
+
+export const sortRecipesInAlphabeticalOrder = () => {
+  alert("sortRecipesInAlphabeticalOrder !")
+}
+
+export const sortRecipesByCreationDate = () => {
+  alert("sortRecipesByCreationDate !")
+}

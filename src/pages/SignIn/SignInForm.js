@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { signIn } from "../../utils/functions/functionsForSessionManagement";
-import { useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 import {
   cleanInput,
@@ -13,7 +13,7 @@ import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 import ModalLoader from "../../shared/Loader/ModalLoader";
 
 const SignInForm = () => {
-  const setIsUserConnected = useSetAtom(isUserConnectedAtom);
+  const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
 
   const [signInErrorMessage, setSignInErrorMessage] = useState("");
   const [displaySignInErrorPopUp, setDisplaySignInErrorPopUp] = useState(false);
@@ -27,8 +27,10 @@ const SignInForm = () => {
   const [displayLoader, setDisplayLoader] = useState(false);
 
   useEffect(() => {
-    setCaptcha(generateCaptcha());
-  }, []);
+    isUserConnected
+      ? navigate("/user-dashboard")
+      : setCaptcha(generateCaptcha());
+  }, [isUserConnected, navigate]);
 
   const handleSignIn = (e) => {
     e.preventDefault();
@@ -57,7 +59,7 @@ const SignInForm = () => {
 
   return (
     <>
-      {displayLoader && <ModalLoader />}
+      {(displayLoader || isUserConnected) && <ModalLoader />}
 
       <div className="form-container">
         <form onSubmit={handleSignIn}>

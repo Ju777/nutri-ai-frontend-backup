@@ -3,6 +3,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../atoms/SessionAtom";
 import { isUserAdmin } from "../../utils/functions/functionsForSessionManagement";
+import ModalLoader from "../Loader/ModalLoader";
 
 const NeedAnAdminRole = () => {
   const navigate = useNavigate();
@@ -10,6 +11,8 @@ const NeedAnAdminRole = () => {
 
   return (
     <>
+      {!userData && <ModalLoader />}
+      
       {userData && isUserAdmin(userData?.role) ? (
         <Outlet />
       ) : (

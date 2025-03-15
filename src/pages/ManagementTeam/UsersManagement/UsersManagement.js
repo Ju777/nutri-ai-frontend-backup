@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
-  listAllUsers,
+  getUsersFullList,
   researchInUsersTable,
 } from "../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import UserDetails from "./components/UserDetails";
@@ -29,11 +29,11 @@ const UsersManagement = () => {
 
   const [displayLoader, setDisplayLoader] = useState(false);
 
-  const [usersListSortingType, setUsersListSortingType] = useAtom(
-    usersListSortingTypeAtom
+  const [usersListSortingType, setUsersListSortingType] = useState(
+    "id"
   );
-  const [usersListSortingDirection, setUsersListSortingDirection] = useAtom(
-    usersListSortingDirectionAtom
+  const [usersListSortingDirection, setUsersListSortingDirection] = useState(
+    'asc'
   );
 
   // const inputRef = useRef(null);
@@ -43,7 +43,7 @@ const UsersManagement = () => {
   useEffect(() => {
     setDisplayLoader(true);
 
-    listAllUsers(
+    getUsersFullList(
       usersListSortingType,
       usersListSortingDirection,
       setUsersList,
@@ -117,7 +117,7 @@ const UsersManagement = () => {
                   onClick={() => {
                     setIsResarchOn(false);
                     setResearchedString(null);
-                    listAllUsers(
+                    getUsersFullList(
                       usersListSortingType,
                       usersListSortingDirection,
                       setUsersList,

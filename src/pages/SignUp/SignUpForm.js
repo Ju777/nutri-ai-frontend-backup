@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { signUp } from "../../utils/functions/functionsForSessionManagement";
+import {
+  isSessionActive,
+  signUp,
+} from "../../utils/functions/functionsForSessionManagement";
 import {
   cleanInput,
   doPasswordsMatch,
@@ -11,8 +14,11 @@ import { IoIosCheckmarkCircle } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 import ModalLoader from "../../shared/Loader/ModalLoader";
+import { useAtomValue } from "jotai";
+import { isUserConnectedAtom } from "../../atoms/SessionAtom";
 
 const SignUpForm = () => {
+  const isUserConnected = useAtomValue(isUserConnectedAtom);
   const [
     displayPasswordsAreDifferentPopUp,
     setDisplayPasswordsAreDifferentPopUp,
@@ -24,7 +30,7 @@ const SignUpForm = () => {
   const [signUpErrorMessage, setSignUpErrorMessage] = useState("");
   const [displaySignUpErrorPopUp, setDisplaySignUpErrorPopUp] = useState(false);
 
-  const [displayCGUPopUp, setDisplayCGUPopUp  ] = useState(false);
+  const [displayCGUPopUp, setDisplayCGUPopUp] = useState(false);
   const [displayPrivacyPolicyPopUp, setDisplayPrivacyPolicyPopUp] =
     useState(false);
   const [displayCookiesPolicyPopUp, setDisplayCookiesPolicyPopUp] =
@@ -44,8 +50,10 @@ const SignUpForm = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    setCaptcha(generateCaptcha());
-  }, []);
+    isUserConnected
+      ? navigate("/user-dashboard")
+      : setCaptcha(generateCaptcha());
+  }, [isUserConnected, navigate]);
 
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -89,7 +97,7 @@ const SignUpForm = () => {
 
   return (
     <>
-      {displayLoader && <ModalLoader />}
+      {(displayLoader || isUserConnected) && <ModalLoader />}
 
       <div className="form-container">
         <form onSubmit={handleSignUp}>
@@ -176,7 +184,7 @@ const SignUpForm = () => {
         <div id="policies-disclaimer-container">
           En vous inscrivant, vous acceptez nos{" "}
           <button
-            onClick={() => setDisplayCGUPopUp (true)}
+            onClick={() => setDisplayCGUPopUp(true)}
             className="cursor-pointer font-family-designosaur"
           >
             Conditions générales d'utilisation
@@ -237,7 +245,7 @@ const SignUpForm = () => {
         <PopUpInfo
           popUpTitle="Conditions générales d'utilisation"
           popUpText="Dernière mise à jour le 01/01/2024"
-          setDisplayPopUp={setDisplayCGUPopUp }
+          setDisplayPopUp={setDisplayCGUPopUp}
         />
       )}
 

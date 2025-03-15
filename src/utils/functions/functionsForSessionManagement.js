@@ -352,7 +352,7 @@ export const isSessionActive = async (setIsUserConnected) => {
       isActive ? "ACTIVE" : "INACTIVE"
     );
 
-    setIsUserConnected(isActive);
+    setIsUserConnected(true);
     return isActive;
   } catch (error) {
     console.error(

@@ -75,7 +75,7 @@ const GlobalNavbar = () => {
             className="navbar-menu-button"
             onClick={() => isSessionActive(setIsUserConnected)}
           >
-            Status : {isUserConnected.toString()}
+            Status : {isUserConnected ? 'connecté' : 'non connecté'}
           </button>
 
           {isUserConnected ? (
