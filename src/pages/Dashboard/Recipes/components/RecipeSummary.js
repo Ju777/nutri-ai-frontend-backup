@@ -7,8 +7,9 @@ import ModalLoader from "../../../../shared/Loader/ModalLoader";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
 import { nanoid } from "nanoid";
 import { MdDelete } from "react-icons/md";
+import { dateTimeOptions } from "../../../../utils/constants/constants";
 
-const Recipe = ({ recipe, setRecipesList }) => {
+const Recipe = ({ key, recipe, setRecipesList, index }) => {
   const [displayRecipeDetails, setDisplayRecipeDetails] = useState(false);
   const userData = useAtomValue(userDataAtom);
 
@@ -26,16 +27,22 @@ const Recipe = ({ recipe, setRecipesList }) => {
     <>
       {displayLoader && <ModalLoader />}
 
-      <div>
-        {displayRecipeDetails ? (
-          <button onClick={() => setDisplayRecipeDetails(false)}>X</button>
-        ) : (
-          <button onClick={() => setDisplayRecipeDetails(true)}>Voir</button>
-        )}
-        {recipe.created_at} - {recipe.title}
-        <button onClick={() => setDisplayDeleteRecipeConfirmationPopUp(true)}>
-          <MdDelete />
-        </button>
+      <div className="recipes-list-container-header">
+        <div>
+          <button
+            onClick={() => setDisplayRecipeDetails(!displayRecipeDetails)}
+          >
+            {recipe.title}{" "}
+            {displayRecipeDetails && <button>X</button>}
+          </button>
+        </div>
+
+        <div>
+          {new Date(recipe.created_at).toLocaleString("fr-FR", dateTimeOptions)}
+          <button onClick={() => setDisplayDeleteRecipeConfirmationPopUp(true)}>
+            <MdDelete />
+          </button>
+        </div>
       </div>
 
       {displayRecipeDetails && (
@@ -45,7 +52,7 @@ const Recipe = ({ recipe, setRecipesList }) => {
           </div>
 
           <div>
-            <strong>Les bienfaits de cette recette alternative: </strong>
+            <strong>Les bienfaits de cette recette alternative : </strong>
             {recipe.positives}
           </div>
           <div>
@@ -121,7 +128,6 @@ const Recipe = ({ recipe, setRecipesList }) => {
           </div>
         </div>
       )}
-
       {displayDeleteRecipeErrorPopUp && (
         <PopUpInfo
           popUpTitle="Erreur de récupération des données"
@@ -135,8 +141,10 @@ const Recipe = ({ recipe, setRecipesList }) => {
 
 // Déclaration des PropTypes pour garantir que les props sont bien transmises et du bon type
 Recipe.propTypes = {
+  key: PropTypes.object.isRequired,
   recipe: PropTypes.object.isRequired,
   setRecipesList: PropTypes.func.isRequired,
+  index: PropTypes.object.isRequired,
 };
 
 export default Recipe;

@@ -20,6 +20,7 @@ import { useNavigate } from "react-router-dom";
 import { resendConfirmationEmail } from "../../../../utils/functions/functionsForSessionManagement";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
 import PropTypes from "prop-types";
+import { dateTimeOptions } from "../../../../utils/constants/constants";
 
 const UserDetails = ({ user }) => {
   const [displayUserDetailsEditForm, setDisplayUserDetailsEditForm] =
@@ -58,16 +59,6 @@ const UserDetails = ({ user }) => {
   const [displayLoader, setDisplayLoader] = useState(false);
 
   const navigate = useNavigate();
-
-  const dateTimeOptions = {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    // timeZoneName: 'short'
-  };
 
   return (
     <>

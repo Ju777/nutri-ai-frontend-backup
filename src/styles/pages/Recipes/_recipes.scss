@@ -1,0 +1,15 @@
+.recipes-list-container-header {
+    border: 1px solid white;
+    display: flex;
+    box-sizing: border-box;
+    justify-content: space-between; /* Répartit les éléments horizontalement */
+    align-items: center;
+    width: 50%; /* Garde une largeur fixe */
+    margin: 0 auto; /* Centre la div horizontalement */
+}
+
+.recipes-list-container-header > * { 
+    text-align: left; /* Aligne le texte à gauche pour tous les enfants */
+    flex: 1; /* Permet aux éléments de se répartir équitablement */
+}
+

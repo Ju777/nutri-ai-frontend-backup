@@ -1,7 +1,7 @@
 import Cookies from "js-cookie";
 
 // Function that list all entries in users table
-export const listAllUsers = async (
+export const getUsersFullList = async (
   usersListSortingType,
   usersListSortingDirection,
   setUsersList,
