@@ -13,7 +13,7 @@ export const getUsersFullList = async (
     setDisplayLoader(true);
 
     const url = new URL(
-      `${process.env.REACT_APP_BACKEND_URL}/management_team/users_management`
+      `${process.env.REACT_APP_BACKEND_URL}/users_management`
     );
     url.searchParams.append("sort_by", usersListSortingType);
     url.searchParams.append("sort_direction", usersListSortingDirection);
@@ -63,12 +63,12 @@ export const getUsersFullList = async (
 };
 
 // Function that update user details in backend
-export const editUserDetailsByAdmin = async (
+export const updateUserDetailsByAdmin = async (
   userId,
   userToBeUpdatedData,
   setUsersList,
-  usersListSortingType,
-  usersListSortingDirection,
+  // usersListSortingType,
+  // usersListSortingDirection,
   setDisplayUpdateUserDetailsErrorPopUp,
   setUpdateUserDetailsErrorMessage,
   setDisplayUpdateUserDetailsSuccessPopUp,
@@ -76,7 +76,7 @@ export const editUserDetailsByAdmin = async (
   setIsResearchOn
 ) => {
   const url = new URL(
-    `${process.env.REACT_APP_BACKEND_URL}/management_team/users_management/${userId}`
+    `${process.env.REACT_APP_BACKEND_URL}/users_management/${userId}`
   );
 
   try {
@@ -90,8 +90,8 @@ export const editUserDetailsByAdmin = async (
       },
       body: JSON.stringify({
         user: userToBeUpdatedData,
-        sort_by: usersListSortingType,
-        sort_direction: usersListSortingDirection,
+        // sort_by: usersListSortingType,
+        // sort_direction: usersListSortingDirection,
       }),
     });
 
@@ -117,7 +117,7 @@ export const editUserDetailsByAdmin = async (
     setDisplayUpdateUserDetailsSuccessPopUp(true);
   } catch (error) {
     console.error(
-      "editUserDetailsByAdmin -> Erreur lors de la mise à jour des informations utilisateur :",
+      "updateUserDetailsByAdmin -> Erreur lors de la mise à jour des informations utilisateur :",
       error
     );
 
@@ -224,7 +224,7 @@ export const deleteUser = async (
     setDisplayLoader(true);
 
     const response = await fetch(
-      `${process.env.REACT_APP_BACKEND_URL}/management_team/users_management/${userToBeDeleted.id}`,
+      `${process.env.REACT_APP_BACKEND_URL}/users_management/${userToBeDeleted.id}`,
       {
         method: "DELETE",
         headers: {
@@ -293,20 +293,22 @@ export const researchInUsersTable = async (
     setDisplayLoader(true);
 
     const url = new URL(
-      `${process.env.REACT_APP_BACKEND_URL}/research-in-users-table`
+      `${process.env.REACT_APP_BACKEND_URL}/research-in-users-table?research=${researchedString}&sort_by=${usersListSortingType}&sort_direction=${usersListSortingDirection}`
     );
 
+    console.log(url)
+
     const response = await fetch(url, {
-      method: "POST",
+      method: "GET",
       headers: {
         Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        research: researchedString,
-        sort_by: usersListSortingType,
-        sort_direction: usersListSortingDirection,
-      }),
+      // body: JSON.stringify({
+      //   research: researchedString,
+      //   sort_by: usersListSortingType,
+      //   sort_direction: usersListSortingDirection,
+      // }),
     });
 
     if (!response.ok) {

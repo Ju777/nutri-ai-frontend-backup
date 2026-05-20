@@ -8,7 +8,7 @@ import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
 // import { nanoid } from "nanoid";
 import { useAtom } from "jotai";
 import {
-  isResearchOnAtom,
+  isUserResearchOnAtom,
   usersListAtom,
   usersListSortingDirectionAtom,
   usersListSortingTypeAtom,
@@ -21,7 +21,7 @@ import {
 } from "react-icons/io";
 import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
 
-const UsersManagement = () => {
+const UsersList = () => {
   const [usersList, setUsersList] = useAtom(usersListAtom);
   const [displayLoadingDataErrorPopUp, setDisplayLoadingDataErrorPopUp] =
     useState(false);
@@ -29,28 +29,30 @@ const UsersManagement = () => {
 
   const [displayLoader, setDisplayLoader] = useState(false);
 
-  const [usersListSortingType, setUsersListSortingType] = useState(
-    "id"
+  const [usersListSortingType, setUsersListSortingType] = useAtom(
+    usersListSortingTypeAtom
   );
-  const [usersListSortingDirection, setUsersListSortingDirection] = useState(
-    'asc'
+  const [usersListSortingDirection, setUsersListSortingDirection] = useAtom(
+    usersListSortingDirectionAtom
   );
 
   // const inputRef = useRef(null);
   const [researchedString, setResearchedString] = useState(null);
-  const [isResearchOn, setIsResarchOn] = useAtom(isResearchOnAtom);
+  const [isResearchOn, setIsResarchOn] = useAtom(isUserResearchOnAtom);
 
   useEffect(() => {
-    setDisplayLoader(true);
+    if (usersListSortingType && usersListSortingDirection) {
+      setDisplayLoader(true);
 
-    getUsersFullList(
-      usersListSortingType,
-      usersListSortingDirection,
-      setUsersList,
-      setLoadingErrorMessage,
-      setDisplayLoadingDataErrorPopUp,
-      setDisplayLoader
-    );
+      getUsersFullList(
+        usersListSortingType,
+        usersListSortingDirection,
+        setUsersList,
+        setLoadingErrorMessage,
+        setDisplayLoadingDataErrorPopUp,
+        setDisplayLoader
+      );
+    }
   }, [usersListSortingType, usersListSortingDirection, setUsersList]);
 
   useEffect(() => {
@@ -100,7 +102,7 @@ const UsersManagement = () => {
 
   return (
     <>
-      {displayLoader && <ModalLoader />}
+      {(displayLoader || usersList === null) && <ModalLoader />}
 
       <>
         <div className="page-title-container">
@@ -254,4 +256,4 @@ const UsersManagement = () => {
   );
 };
 
-export default UsersManagement;
+export default UsersList;

@@ -5,8 +5,6 @@ import RecipeSummary from "./components/RecipeSummary";
 import {
   askForRecipe,
   getRecipesListForCurrentUser,
-  sortRecipesByCreationDate,
-  sortRecipesInAlphabeticalOrder,
 } from "../../../utils/functions/functionsForUserRecipesManagement";
 import { cleanInput } from "../../../utils/functions/functionsForFormsInputsManagement";
 import ModalLoader from "../../../shared/Loader/ModalLoader";
@@ -16,6 +14,9 @@ import {
   IoIosArrowDropdownCircle,
   IoIosArrowDropupCircle,
 } from "react-icons/io";
+import AskForARecipeForm from "./components/AskForARecipeForm";
+import ResearchRecipesForm from "./components/SearchRecipesForm";
+import SearchRecipesForm from "./components/SearchRecipesForm";
 
 const RecipesList = () => {
   const userData = useAtomValue(userDataAtom);
@@ -29,7 +30,8 @@ const RecipesList = () => {
   const [displayAskForRecipeError, setDisplayAskForRecipeError] =
     useState(false);
 
-  const [recipesListSortingType, setRecipesListSortingType] = useState("created_at");
+  const [recipesListSortingType, setRecipesListSortingType] =
+    useState("created_at");
   const [recipesListSortingDirection, setRecipesListSortingDirection] =
     useState("desc");
 
@@ -45,77 +47,53 @@ const RecipesList = () => {
     );
   }, [userData?.id, recipesListSortingType, recipesListSortingDirection]);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    setUserDish(cleanInput(e.target.dish.value));
-
-    askForRecipe(
-      // setPositives,
-      // setNegatives,
-      // setIngredients,
-      // setEquipments,
-      // setPeopleNumber,
-      // setRecipeExecution,
-      userData?.id,
-      userDish,
-      setAskForRecipeError,
-      setDisplayAskForRecipeError,
-      setDisplayLoader,
-      setRecipesList
-    );
-
-    setUserDish("");
-  };
-
   return (
     <>
       {(displayLoader || !userData) && <ModalLoader />}
-
       <div>
-        {" "}
-        <h1>
-          <label htmlFor="user-dish">
-            Quel plat souhaites-tu rendre plus sain ? {userDish || ""}
-          </label>
-        </h1>
-        <form onSubmit={(e) => handleSubmit(e)}>
-          <div>
-            <input
-              id="dish"
-              name="dish"
-              type="text"
-              required
-              className="font-black"
-              placeholder="Plat ou lien vers une recette"
-              value={userDish}
-              onChange={(e) => setUserDish(cleanInput(e.target.value))} // Met à jour l'état lorsqu'on tape
-            />
-            <button type="submit">GO</button>
-          </div>
-        </form>
+        <h1>Mes recettes</h1>
       </div>
+      <AskForARecipeForm
+        userDish={userDish}
+        setUserDish={setUserDish}
+        setAskForRecipeError={setAskForRecipeError}
+        setRecipesList={setRecipesList}
+        setDisplayAskForRecipeError={setDisplayAskForRecipeError}
+        setDisplayLoader={setDisplayLoader}
+      />
 
-      <div>Mes recettes</div>
+      <SearchRecipesForm />
 
       <div className="recipes-list-container-header">
         <div>
           Nom{" "}
           <IoIosArrowDropupCircle
-            onClick={() => {setRecipesListSortingType("title") ; setRecipesListSortingDirection("asc")}}
+            onClick={() => {
+              setRecipesListSortingType("title");
+              setRecipesListSortingDirection("asc");
+            }}
           />{" "}
           <IoIosArrowDropdownCircle
-            onClick={() => {setRecipesListSortingType("title") ; setRecipesListSortingDirection("desc")}}
-            />
+            onClick={() => {
+              setRecipesListSortingType("title");
+              setRecipesListSortingDirection("desc");
+            }}
+          />
         </div>
         <div>
           Date de création{" "}
           <IoIosArrowDropupCircle
-            onClick={() => {setRecipesListSortingType("created_at") ; setRecipesListSortingDirection("asc")}}
+            onClick={() => {
+              setRecipesListSortingType("created_at");
+              setRecipesListSortingDirection("asc");
+            }}
           />{" "}
           <IoIosArrowDropdownCircle
-            onClick={() => {setRecipesListSortingType("created_at") ; setRecipesListSortingDirection("desc")}}
-            />
+            onClick={() => {
+              setRecipesListSortingType("created_at");
+              setRecipesListSortingDirection("desc");
+            }}
+          />
         </div>
       </div>
 
