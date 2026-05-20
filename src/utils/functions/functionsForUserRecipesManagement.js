@@ -271,16 +271,16 @@ export const researchInUsersRecipes = async (
     console.log("researRecipes DATA ->\n", data);
   } catch (error) {
     console.error("Erreur lors de la recherche :", error);
-    let userErrorMessage;
-    if (error instanceof TypeError) {
-      console.error(
-        "Le serveur est injoignable. Vérifiez votre connexion Internet."
-      );
-      userErrorMessage =
-        "Le serveur est injoignable. Vérifiez votre connexion Internet.";
-    } else {
-      userErrorMessage = error.message; // Utilise le message d'erreur récupéré
-    }
+    // let userErrorMessage;
+    // if (error instanceof TypeError) {
+    //   console.error(
+    //     "Le serveur est injoignable. Vérifiez votre connexion Internet."
+    //   );
+    //   userErrorMessage =
+    //     "Le serveur est injoignable. Vérifiez votre connexion Internet.";
+    // } else {
+    //   userErrorMessage = error.message; // Utilise le message d'erreur récupéré
+    // }
     // setLoadingErrorMessage(userErrorMessage);
     // setDisplayLoadingDataErrorPopUp(true);
     // setUsersList([]); // Assure que la liste soit vide en cas d'erreur
