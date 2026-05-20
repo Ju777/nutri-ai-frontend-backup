@@ -3,10 +3,10 @@ import React, { useState } from "react";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { CiCircleCheck } from "react-icons/ci";
 import { cleanInput } from "../../../../utils/functions/functionsForFormsInputsManagement";
-import { editUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
+import { updateUserDetailsByAdmin } from "../../../../utils/functions/functionsForManagementTeam/functionsForUsersManagement";
 import { useAtomValue, useSetAtom } from "jotai";
 import {
-  isResearchOnAtom,
+  isUserResearchOnAtom,
   usersListAtom,
   usersListSortingDirectionAtom,
   usersListSortingTypeAtom,
@@ -42,7 +42,7 @@ const UserDetailsEditFormByAdmin = ({
   const usersListSortingType = useAtomValue(usersListSortingTypeAtom);
   const usersListSortingDirection = useAtomValue(usersListSortingDirectionAtom);
 
-  const setIsResearchOn = useSetAtom(isResearchOnAtom);
+  const setIsResearchOn = useSetAtom(isUserResearchOnAtom);
 
   const [displayRoleUpdateWarningPopUp, setDisplayRoleUpdateWarningPopUp] =
     useState(false);
@@ -73,14 +73,16 @@ const UserDetailsEditFormByAdmin = ({
           ? user.nickname
           : cleanInput(e.target.nickname.value),
       role: role,
+      sort_type: usersListSortingType,
+      sort_direction: usersListSortingDirection,
     };
 
-    editUserDetailsByAdmin(
+    updateUserDetailsByAdmin(
       user.id,
       userToBeUpdatedData,
       setUsersList,
-      usersListSortingType,
-      usersListSortingDirection,
+      // usersListSortingType,
+      // usersListSortingDirection,
       setDisplayUpdateUserDetailsErrorPopUp,
       setUpdateUserDetailsErrorMessage,
       setDisplayUpdateUserDetailsSuccessPopUp,

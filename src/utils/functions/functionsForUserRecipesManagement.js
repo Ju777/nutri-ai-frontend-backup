@@ -223,12 +223,68 @@ export const deleteRecipe = async (
   }
 };
 
-// Function that sort users' recipes list in alphabetical order asc or desc
-
-export const sortRecipesInAlphabeticalOrder = () => {
-  alert("sortRecipesInAlphabeticalOrder !")
-}
-
-export const sortRecipesByCreationDate = () => {
-  alert("sortRecipesByCreationDate !")
-}
+// Function that research recipes from a string (title)
+export const researchInUsersRecipes = async (
+  researchedString,
+  // setUsersList,
+  recipesListSortingType,
+  recipesListSortingDirection,
+  // setLoadingErrorMessage,
+  // setDisplayLoadingDataErrorPopUp,
+  // setDisplayLoader,
+  setResearchedRecipe
+) => {
+  alert(researchedString);
+  try {
+    // setDisplayLoader(true);
+    const url = new URL(
+      `${process.env.REACT_APP_BACKEND_URL}/search-user-recipes`
+    );
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        research: researchedString,
+        sort_by: recipesListSortingType,
+        sort_direction: recipesListSortingDirection,
+      }),
+    });
+    if (!response.ok) {
+      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
+      try {
+        const data = await response.json();
+        if (data.message) {
+          errorMessage = Array.isArray(data.message)
+            ? data.message.join(" - ")
+            : data.message;
+        }
+      } catch {
+        // La réponse n'est pas un JSON valide, on garde le message générique
+      }
+      throw new Error(errorMessage);
+    }
+    const data = await response.json();
+    // setUsersList(data.users_list || []);
+    console.log("researRecipes DATA ->\n", data);
+  } catch (error) {
+    console.error("Erreur lors de la recherche :", error);
+    let userErrorMessage;
+    if (error instanceof TypeError) {
+      console.error(
+        "Le serveur est injoignable. Vérifiez votre connexion Internet."
+      );
+      userErrorMessage =
+        "Le serveur est injoignable. Vérifiez votre connexion Internet.";
+    } else {
+      userErrorMessage = error.message; // Utilise le message d'erreur récupéré
+    }
+    // setLoadingErrorMessage(userErrorMessage);
+    // setDisplayLoadingDataErrorPopUp(true);
+    // setUsersList([]); // Assure que la liste soit vide en cas d'erreur
+  } finally {
+    // setDisplayLoader(false);
+  }
+};

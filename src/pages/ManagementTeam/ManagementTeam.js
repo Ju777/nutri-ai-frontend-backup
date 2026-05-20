@@ -1,6 +1,6 @@
 import React from "react";
 
-const Management = () => {
+const ManagementTeam = () => {
   return (
     <div>
       <h1>Bienvenue dans l'espace admin</h1>
@@ -8,4 +8,4 @@ const Management = () => {
   );
 };
 
-export default Management;
+export default ManagementTeam;

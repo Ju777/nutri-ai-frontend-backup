@@ -6,13 +6,13 @@ import SignInForm from "./pages/SignIn/SignInForm";
 import SendResetPasswordInstructions from "./pages/SignIn/ResetUserPassword/SendResetPasswordInstructions";
 import ResetPasswordForm from "./pages/SignIn/ResetUserPassword/ResetPasswordForm";
 import ResendConfirmationEmail from "./pages/ManagementTeam/UsersManagement/components/ResendConfirmationEmail";
-import Management from "./pages/ManagementTeam/Management";
+import Management from "./pages/ManagementTeam/ManagementTeam";
 import Contact from "./pages/Contact/Contact";
 import NeedAuthentication from "./shared/ProtectedRoutes/NeedAuthentication";
 import NeedAnAdminRole from "./shared/ProtectedRoutes/NeedAnAdminRole";
 import GlobalSharedLayout from "./shared/SharedLayout/GlobalSharedLayout";
 import ManagementSharedLayout from "./shared/SharedLayout/ManagementSharedLayout";
-import UsersManagement from "./pages/ManagementTeam/UsersManagement/UsersManagement";
+import UsersList from "./pages/ManagementTeam/UsersManagement/UsersList";
 import UserAvatarEditForm from "./pages/Dashboard/components/UserAvatarEditForm";
 import Payment from "./pages/Payment/Payment";
 import PaymentSuccessfull from "./pages/Payment/components/PaymentSuccessfull";
@@ -61,7 +61,7 @@ const App = () => {
                 element={<ManagementSharedLayout />}
               >
                 <Route index element={<Management />} />
-                <Route path="users-management" element={<UsersManagement />} />
+                <Route path="users-management" element={<UsersList />} />
               </Route>
             </Route>
           </Route>
