@@ -17,6 +17,7 @@ import {
 import AskForARecipeForm from "./components/AskForARecipeForm";
 // import ResearchRecipesForm from "./components/SearchRecipesForm";
 import SearchRecipesForm from "./components/SearchRecipesForm";
+import CallGPTTests from "./components/CallGPTTests";
 
 const RecipesList = () => {
   const userData = useAtomValue(userDataAtom);
@@ -63,6 +64,8 @@ const RecipesList = () => {
       />
 
       <SearchRecipesForm />
+
+      <CallGPTTests />
 
       <div className="recipes-list-container-header">
         <div>
