@@ -36,7 +36,7 @@ const AskForARecipeForm = ({
     <div>
       {" "}
       <h2>
-        <label htmlFor="dish">Nouvelle recette{userDish || ""}</label>
+        <label htmlFor="dish">Nouvelle recette {userDish || ""}</label>
       </h2>
       <form onSubmit={(e) => handleSubmit(e)}>
         <div>
