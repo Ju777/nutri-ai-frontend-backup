@@ -5,11 +5,11 @@ import { useAtomValue } from "jotai";
 import { userDataAtom } from "../../../../atoms/SessionAtom";
 import ModalLoader from "../../../../shared/Loader/ModalLoader";
 import PopUpInfo from "../../../../shared/PopUps/PopUpInfo";
-import { nanoid } from "nanoid";
 import { MdDelete } from "react-icons/md";
 import { dateTimeOptions } from "../../../../utils/constants/constants";
+import Button from "../../../../shared/UI/Button/Button";
 
-const Recipe = ({ key, recipe, setRecipesList, index }) => {
+const Recipe = ({ recipe, setRecipesList }) => {
   const [displayRecipeDetails, setDisplayRecipeDetails] = useState(false);
   const userData = useAtomValue(userDataAtom);
 
@@ -31,14 +31,21 @@ const Recipe = ({ key, recipe, setRecipesList, index }) => {
         <div>
           <button
             onClick={() => setDisplayRecipeDetails(!displayRecipeDetails)}
+            className="cursor-pointer hover:bg-green-500/5"
           >
-            {recipe.title} {displayRecipeDetails && <button>X</button>}
+            {recipe.title} {displayRecipeDetails && <span>×</span>}
           </button>
         </div>
 
         <div>
           {new Date(recipe.created_at).toLocaleString("fr-FR", dateTimeOptions)}
-          <button onClick={() => setDisplayDeleteRecipeConfirmationPopUp(true)}>
+
+          <button
+            type="button"
+            onClick={() => setDisplayDeleteRecipeConfirmationPopUp(true)}
+            className="text-red-600 hover:text-red-800 transition"
+            aria-label="Supprimer la recette"
+          >
             <MdDelete />
           </button>
         </div>
@@ -51,40 +58,42 @@ const Recipe = ({ key, recipe, setRecipesList, index }) => {
           </div>
 
           <div>
-            <strong>Les bienfaits de cette recette alternative : </strong>
-            {recipe.positives}
-          </div>
-          <div>
-            <strong>Les problèmes de la recette originale : </strong>
-            {recipe.negatives}
+            <strong>Les bienfaits :</strong> {recipe.positives}
           </div>
 
           <div>
-            <strong>Portions :</strong> pour {recipe.people_number} personnes
+            <strong>Les problèmes :</strong> {recipe.negatives}
           </div>
+
+          <div>
+            <strong>Portions :</strong> {recipe.people_number}
+          </div>
+
           <div>
             <strong>Ingrédients :</strong>
             <ol>
-              {recipe.ingredients.map((ingredient) => (
-                <li key={nanoid()}>
+              {recipe.ingredients.map((ingredient, idx) => (
+                <li key={`${recipe.id}-ingredient-${ingredient.name}`}>
                   {ingredient.name} : {ingredient.quantity}
                 </li>
               ))}
             </ol>
           </div>
+
           <div>
             <strong>Matériel :</strong>
             <ul>
-              {recipe.equipment.map((equipment) => (
-                <li key={nanoid()}>{equipment}</li>
+              {recipe.equipment.map((item, idx) => (
+                <li key={`${recipe.id}-equipment-${item}`}>{item}</li>
               ))}
             </ul>
           </div>
+
           <div>
             <strong>Préparation :</strong>
             <ol>
-              {recipe.recipe_execution.map((step, index) => (
-                <li key={nanoid()}>{step}</li>
+              {recipe.recipe_execution.map((step, idx) => (
+                <li key={`${recipe.id}-step-${idx}`}>{step}</li>
               ))}
             </ol>
           </div>
@@ -94,14 +103,15 @@ const Recipe = ({ key, recipe, setRecipesList, index }) => {
       {displayDeleteRecipeConfirmationPopUp && (
         <div id="pop-up-modal-container">
           <div id="pop-up-container">
-            <div id="pop-up-title-container">Suppression du recette</div>
+            <div id="pop-up-title-container">Suppression de la recette</div>
             <div id="pop-up-text-container">
-              Cette suppression est irréversible. Poursuivre ?
+              Cette action est irréversible. Continuer ?
             </div>
 
             <div>
-              <button
-                onClick={() => {
+              <Button
+                variant="primary"
+                onClick={() =>
                   deleteRecipe(
                     userData.id,
                     recipe.id,
@@ -109,41 +119,37 @@ const Recipe = ({ key, recipe, setRecipesList, index }) => {
                     setDisplayLoader,
                     setDeleteRecipeError,
                     setDisplayDeleteRecipeErrorPopUp,
-                  );
-                }}
-                className="font-dark-blue1 background-color-green"
+                  )
+                }
               >
                 OUI
-              </button>
-              <button
-                onClick={() => {
-                  setDisplayDeleteRecipeConfirmationPopUp(false);
-                }}
-                className="font-dark-blue1 background-color-red"
+              </Button>
+
+              <Button
+                variant="danger"
+                onClick={() => setDisplayDeleteRecipeConfirmationPopUp(false)}
               >
                 NON
-              </button>
+              </Button>
             </div>
           </div>
         </div>
       )}
+
       {displayDeleteRecipeErrorPopUp && (
         <PopUpInfo
-          popUpTitle="Erreur de récupération des données"
+          popUpTitle="Erreur"
           popUpText={deleteRecipeError}
-          setDisplayPopUp={setDeleteRecipeError}
+          setDisplayPopUp={setDisplayDeleteRecipeErrorPopUp}
         />
       )}
     </>
   );
 };
 
-// Déclaration des PropTypes pour garantir que les props sont bien transmises et du bon type
 Recipe.propTypes = {
-  key: PropTypes.object.isRequired,
   recipe: PropTypes.object.isRequired,
   setRecipesList: PropTypes.func.isRequired,
-  index: PropTypes.object.isRequired,
 };
 
 export default Recipe;

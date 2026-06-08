@@ -1,61 +1,75 @@
 import React, { useEffect, useState } from "react";
-import { userDataAtom } from "../../../atoms/SessionAtom";
 import { useAtomValue, useSetAtom } from "jotai";
-import RecipeSummary from "./components/RecipeSummary";
-import {
-  // askForRecipe,
-  getRecipesListForCurrentUser,
-} from "../../../utils/functions/functionsForUserRecipesManagement";
+import { userDataAtom } from "../../../atoms/SessionAtom";
+import { recipesListAtom } from "../../../atoms/UserRecipesAtom";
+
 import ModalLoader from "../../../shared/Loader/ModalLoader";
 import PopUpInfo from "../../../shared/PopUps/PopUpInfo";
-import { nanoid } from "nanoid";
-import {
-  IoIosArrowDropdownCircle,
-  IoIosArrowDropupCircle,
-} from "react-icons/io";
+
 import AskForARecipeForm from "./components/AskForARecipeForm";
-// import SearchRecipesForm from "./components/SearchRecipesForm";
-// import CallGPTTests from "./components/CallGPTTests";
-import { recipesListAtom } from "../../../atoms/UserRecipesAtom";
+import RecipesListHeader from "./components/RecipesListHeader";
+import RecipesEmptyState from "./components/RecipesEmptyState";
+import RecipeCard from "./components/RecipeCard";
+
+import {
+  getRecipesListForCurrentUser,
+} from "../../../utils/functions/functionsForUserRecipesManagement";
 
 const RecipesList = () => {
   const userData = useAtomValue(userDataAtom);
-  // const [recipesList, setRecipesList] = useState([]);
   const recipesList = useAtomValue(recipesListAtom);
   const setRecipesList = useSetAtom(recipesListAtom);
 
   const [userDish, setUserDish] = useState("");
+
   const [displayLoader, setDisplayLoader] = useState(false);
+
   const [getRecipeListError, setGetRecipeListError] = useState(null);
   const [displayGetRecipeListErrorPopUp, setDisplayGetRecipeListErrorPopUp] =
     useState(false);
+
   const [askForRecipeError, setAskForRecipeError] = useState(null);
   const [displayAskForRecipeError, setDisplayAskForRecipeError] =
     useState(false);
 
-  const [recipesListSortingType, setRecipesListSortingType] =
-    useState("created_at");
-  const [recipesListSortingDirection, setRecipesListSortingDirection] =
-    useState("desc");
+  const [sortingType, setSortingType] = useState("created_at");
+  const [sortingDirection, setSortingDirection] = useState("desc");
+
+  const updateSorting = (type, direction) => {
+    setSortingType(type);
+    setSortingDirection(direction);
+  };
+
+  const isActiveSort = (type, direction) =>
+    sortingType === type && sortingDirection === direction;
 
   useEffect(() => {
+    if (!userData?.id) return;
+
     getRecipesListForCurrentUser(
-      recipesListSortingType,
-      recipesListSortingDirection,
-      userData?.id,
+      sortingType,
+      sortingDirection,
+      userData.id,
       setRecipesList,
       setDisplayLoader,
       setGetRecipeListError,
-      setDisplayGetRecipeListErrorPopUp,
+      setDisplayGetRecipeListErrorPopUp
     );
-  }, [userData?.id, recipesListSortingType, recipesListSortingDirection, setRecipesList]);
+  }, [
+    userData?.id,
+    sortingType,
+    sortingDirection,
+    setRecipesList,
+  ]);
+
+  const isLoading = displayLoader || !userData;
 
   return (
     <>
-      {(displayLoader || !userData) && <ModalLoader />}
-      <div>
-        <h1>Mes recettes</h1>
-      </div>
+      {isLoading && <ModalLoader />}
+
+      <h1 className="text-2xl font-bold mb-6">Mes recettes</h1>
+
       <AskForARecipeForm
         userDish={userDish}
         setUserDish={setUserDish}
@@ -65,53 +79,20 @@ const RecipesList = () => {
         setDisplayLoader={setDisplayLoader}
       />
 
-      {/* <SearchRecipesForm /> */}
+      <RecipesListHeader
+        onSort={updateSorting}
+        isActiveSort={isActiveSort}
+      />
 
-      {/* <CallGPTTests /> */}
-
-      <div className="recipes-list-container-header">
-        <div>
-          Nom{" "}
-          <IoIosArrowDropupCircle
-            onClick={() => {
-              setRecipesListSortingType("title");
-              setRecipesListSortingDirection("asc");
-            }}
-          />{" "}
-          <IoIosArrowDropdownCircle
-            onClick={() => {
-              setRecipesListSortingType("title");
-              setRecipesListSortingDirection("desc");
-            }}
-          />
-        </div>
-        <div>
-          Date de création{" "}
-          <IoIosArrowDropupCircle
-            onClick={() => {
-              setRecipesListSortingType("created_at");
-              setRecipesListSortingDirection("asc");
-            }}
-          />{" "}
-          <IoIosArrowDropdownCircle
-            onClick={() => {
-              setRecipesListSortingType("created_at");
-              setRecipesListSortingDirection("desc");
-            }}
-          />
-        </div>
-      </div>
-
-      <div>
-        {recipesList?.length === 0 ? (
-          <span>Aucune recette enregistrée.</span>
+      <div className="mt-6 space-y-4">
+        {!recipesList || recipesList.length === 0 ? (
+          <RecipesEmptyState />
         ) : (
-          recipesList?.map((recipe, index) => (
-            <RecipeSummary
-              key={nanoid()}
+          recipesList.map((recipe) => (
+            <RecipeCard
+              key={recipe.id}
               recipe={recipe}
               setRecipesList={setRecipesList}
-              index={index}
             />
           ))
         )}
@@ -127,7 +108,7 @@ const RecipesList = () => {
 
       {displayAskForRecipeError && (
         <PopUpInfo
-          popUpTitle="Erreur de récupération des données"
+          popUpTitle="Erreur"
           popUpText={askForRecipeError}
           setDisplayPopUp={setDisplayAskForRecipeError}
         />
