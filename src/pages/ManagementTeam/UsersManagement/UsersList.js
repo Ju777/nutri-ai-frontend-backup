@@ -13,7 +13,7 @@ import {
   usersListSortingDirectionAtom,
   usersListSortingTypeAtom,
 } from "../../../atoms/UsersManagementAtom";
-// import ModalLoader from "../../../shared/Loader/ModalLoader";
+import ModalLoader from "../../../shared/Loader/ModalLoader";
 import {
   IoIosArrowDropdownCircle,
   IoIosArrowDropupCircle,
@@ -103,6 +103,8 @@ const UsersList = () => {
   return (
     <>
       <>
+        {displayLoader && <ModalLoader />}
+        
         <div className="page-title-container">
           <h1>Gestion des utilisateurs</h1>
         </div>
