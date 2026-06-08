@@ -1,34 +1,42 @@
-.icon-ok-button-container {
-  background-color: $green-full-opacity;
-  font-size: 2.5rem;
-  border-radius: 50%;
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
   cursor: pointer;
 }
 
-.icon-close-button-container {
-  background-color: $red-full-opacity;
-  font-size: 2.5rem;
-  border-radius: 50%;
-  cursor: pointer;
-}
+// .icon-ok-button-container {
+//   background-color: $green-full-opacity;
+//   font-size: 2.5rem;
+//   border-radius: 50%;
+//   cursor: pointer;
+// }
 
-.icon-login-button-container {
-  color: $midnight-green-full-opacity;
-  font-size: 2.5rem;
-  border-radius: 50%;
-  cursor: pointer;
-}
+// .icon-close-button-container {
+//   background-color: $red-full-opacity;
+//   font-size: 2.5rem;
+//   border-radius: 50%;
+//   cursor: pointer;
+// }
 
-.icon-logout-button-container {
-  color: $white-full-opacity;
-  font-size: 2.5rem;
-  border-radius: 50%;
-  cursor: pointer;
-}
+// .icon-login-button-container {
+//   color: $midnight-green-full-opacity;
+//   font-size: 2.5rem;
+//   border-radius: 50%;
+//   cursor: pointer;
+// }
 
-.icon-contact-button-container {
-  color: $white-full-opacity;
-  font-size: 2.5rem;
-  border-radius: 50%;
-  cursor: pointer;
-}
+// .icon-logout-button-container {
+//   color: $white-full-opacity;
+//   font-size: 2.5rem;
+//   border-radius: 50%;
+//   cursor: pointer;
+// }
+
+// .icon-contact-button-container {
+//   color: $white-full-opacity;
+//   font-size: 2.5rem;
+//   border-radius: 50%;
+//   cursor: pointer;
+// }

@@ -1,203 +1,198 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import logo from "../../images/logo.png";
-import SignUpForm from "../../pages/SignUp/SignUpForm";
-import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
+import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
 import {
-  signOut,
   isSessionActive,
   checkSessionCookiePresence,
+  signOut,
 } from "../../utils/functions/functionsForSessionManagement";
 import { useNavigate } from "react-router-dom";
-import PopUpInfo from "../PopUps/PopUpInfo";
-import { IoIosCheckmarkCircle, IoIosCloseCircle } from "react-icons/io";
-import ModalLoader from "../Loader/ModalLoader";
 import Cookies from "js-cookie";
 
-const GlobalNavbar = () => {
-  const [displaySignUpForm, setDisplaySignUpForm] = useState(false);
-  const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
-  const navigate = useNavigate();
-  const [displayLogoutErrorPopUp, setDisplayLogoutErrorPopUp] = useState(false);
-  const [logoutErrorMessage, setLogoutErrorMessage] = useState(null);
-  const [userData, setUserData] = useAtom(userDataAtom);
-  const [displaySignOutConfirmationPopUp, setDisplaySignOutConfirmationPopUp] =
-    useState(false);
-  const [displayLoader, setDisplayLoader] = useState(false);
+import Button from "../../shared/UI/Button/Button";
+import Modal from "../UI/Modal/Modal";
+import PopUpInfo from "../PopUps/PopUpInfo";
+import ModalLoader from "../Loader/ModalLoader";
 
+const GlobalNavbar = () => {
+  const navigate = useNavigate();
+
+  const [isUserConnected, setIsUserConnected] = useAtom(isUserConnectedAtom);
+  const [userData, setUserData] = useAtom(userDataAtom);
+
+  const [displaySignOutConfirmationPopUp, setDisplaySignOutConfirmationPopUp] =
+    React.useState(false);
+
+  const [displayLogoutErrorPopUp, setDisplayLogoutErrorPopUp] =
+    React.useState(false);
+  const [logoutErrorMessage, setLogoutErrorMessage] = React.useState(null);
+
+  const [displayLoader, setDisplayLoader] = React.useState(false);
   const [displaySessionExpiredPopUp, setDisplaySessionExpiredPopUp] =
-    useState(false);
+    React.useState(false);
 
   const handleSignOut = () => {
     setDisplaySignOutConfirmationPopUp(false);
     setDisplayLoader(true);
+
     signOut(
       setLogoutErrorMessage,
       setDisplayLogoutErrorPopUp,
       setIsUserConnected,
       setUserData,
       setDisplayLoader,
-      navigate
+      navigate,
     );
   };
 
   useEffect(() => {
-    console.log("GlobalNavbar -> userData :\n", userData);
     const intervalId = setInterval(() => {
-      if (isUserConnected) {
-        if (checkSessionCookiePresence()) {
-          setDisplaySessionExpiredPopUp(false);
-        } else {
-          Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
-          setIsUserConnected(false);
-          setUserData(null);
-          setDisplaySessionExpiredPopUp(true);
-        }
+      if (!isUserConnected) return;
+
+      if (checkSessionCookiePresence()) {
+        setDisplaySessionExpiredPopUp(false);
+      } else {
+        Cookies.remove(process.env.REACT_APP_COOKIES_TOKEN_SESSION);
+        setIsUserConnected(false);
+        setUserData(null);
+        setDisplaySessionExpiredPopUp(true);
       }
-    }, 300000); // Check is made every 5 minutes
+    }, 300000);
 
     return () => clearInterval(intervalId);
-  }, [isUserConnected, setIsUserConnected, setUserData, userData]);
+  }, [isUserConnected, setIsUserConnected, setUserData]);
 
   return (
     <>
       {displayLoader && <ModalLoader />}
 
-      <nav>
-        <div id="navbar">
-          <div id="logo-container">
-            <button id="navbar-logo-button" onClick={() => navigate("/")}>
-              <img src={logo} alt="logo du site" id="navbar-logo" />
+      <nav className="sticky top-0 z-50 bg-background border-b border-green-900/10">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          {/* LEFT */}
+          <div className="flex items-center">
+            <button onClick={() => navigate("/")}>
+              <img
+                src={logo}
+                alt="logo"
+                className="h-10 w-auto object-contain"
+              />
             </button>
           </div>
 
-          <button
-            className="navbar-menu-button"
-            onClick={() => isSessionActive(setIsUserConnected)}
-          >
-            Status : {isUserConnected ? 'connecté' : 'non connecté'}
-          </button>
+          {/* CENTER */}
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" onClick={() => navigate("/contact")}>
+              Contact
+            </Button>
 
-          {isUserConnected ? (
-            <>
-              <button
-                className="navbar-menu-button"
-                onClick={() => setDisplaySignOutConfirmationPopUp(true)}
-              >
-                Déconnexion
-              </button>
-              <button
-                className="navbar-menu-button"
-                onClick={() => navigate("/user-dashboard")}
-              >
-                {userData?.email}
-              </button>
-              <button
-                className="navbar-menu-button"
+            {isUserConnected && (
+              <Button
+                variant="primary"
                 onClick={() => navigate("/user-recipes-list")}
               >
                 Mes recettes
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                className="navbar-menu-button"
-                onClick={() => navigate("/sign-up")}
-              >
-                Inscription
-              </button>
-              <button
-                className="navbar-menu-button"
-                onClick={() => navigate("/login")}
-              >
-                Connexion
-              </button>
-            </>
-          )}
+              </Button>
+            )}
 
-          {isUserConnected && userData?.role === "admin" && (
-            <>
-              <button
-                className="navbar-menu-button"
+            {isUserConnected && userData?.role === "admin" && (
+              <Button
+                variant="secondary"
                 onClick={() => navigate("/management-team")}
               >
                 Admin
-              </button>
-              <button
-                className="navbar-menu-button"
-                onClick={() => navigate("/payment")}
-              >
-                Paiement
-              </button>
-            </>
-          )}
+              </Button>
+            )}
+          </div>
 
-          <button
-            className="navbar-menu-button"
-            onClick={() => navigate("/contact")}
-          >
-            Contact
-          </button>
+          {/* RIGHT */}
+          <div className="flex items-center gap-3">
+            <Button
+              variant="ghost"
+              onClick={() => isSessionActive(setIsUserConnected)}
+            >
+              {isUserConnected ? "connecté" : "non connecté"}
+            </Button>
+
+            {isUserConnected ? (
+              <>
+                <Button
+                  variant="ghost"
+                  onClick={() => navigate("/user-dashboard")}
+                >
+                  {userData?.email}
+                </Button>
+
+                <Button
+                  variant="danger"
+                  onClick={() => setDisplaySignOutConfirmationPopUp(true)}
+                >
+                  Déconnexion
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="primary" onClick={() => navigate("/sign-up")}>
+                  Inscription
+                </Button>
+
+                <Button variant="secondary" onClick={() => navigate("/login")}>
+                  Connexion
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </nav>
 
-      {displaySignUpForm && (
-        <SignUpForm setDisplaySignUpForm={setDisplaySignUpForm} />
+      {displaySignOutConfirmationPopUp && (
+        <Modal
+          title="Déconnexion"
+          onClose={() => setDisplaySignOutConfirmationPopUp(false)}
+          actions={
+            <>
+              <Button variant="danger" onClick={handleSignOut}>
+                Confirmer
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={() => setDisplaySignOutConfirmationPopUp(false)}
+              >
+                Annuler
+              </Button>
+            </>
+          }
+        >
+          Confirmer la déconnexion ?
+        </Modal>
       )}
 
       {displayLogoutErrorPopUp && (
         <PopUpInfo
-          popUpTitle="Erreur lors de la déconnexion."
+          popUpTitle="Erreur lors de la déconnexion"
           popUpText={logoutErrorMessage}
           setDisplayPopUp={setDisplayLogoutErrorPopUp}
         />
       )}
 
-      {displaySignOutConfirmationPopUp && (
-        <div id="pop-up-modal-container">
-          <div id="pop-up-container">
-            <div id="pop-up-title-container">Vous allez être déconnecté</div>
-            <div id="pop-up-text-container">Poursuivre ?</div>
-
-            <button
-              onClick={handleSignOut}
-              className="icon-button"
-              aria-label="Confirmer la déconnexion"
-            >
-              <IoIosCheckmarkCircle className="icon-ok-button-container" />
-            </button>
-
-            <button
-              onClick={() => setDisplaySignOutConfirmationPopUp(false)}
-              className="icon-button"
-              aria-label="Annuler la déconnexion"
-            >
-              <IoIosCloseCircle className="icon-close-button-container" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {displaySessionExpiredPopUp && (
-        <div id="pop-up-modal-container">
-          <div id="pop-up-container">
-            <div id="pop-up-title-container">Session expirée</div>
-            <div id="pop-up-text-container">Veuillez vous reconnecter.</div>
-
-            <div>
-              <button
-                onClick={() => {
-                  setDisplaySessionExpiredPopUp(false);
-                  navigate("/login");
-                }}
-                className="font-dark-blue1 background-color-red"
-              >
-                SE CONNECTER
-              </button>
-            </div>
-          </div>
-        </div>
+        <Modal
+          title="Session expirée"
+          onClose={() => setDisplaySessionExpiredPopUp(false)}
+          actions={
+            <Button
+              variant="danger"
+              onClick={() => {
+                setDisplaySessionExpiredPopUp(false);
+                navigate("/login");
+              }}
+            >
+              Se reconnecter
+            </Button>
+          }
+        >
+          Veuillez vous reconnecter.
+        </Modal>
       )}
     </>
   );

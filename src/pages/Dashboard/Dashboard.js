@@ -1,38 +1,35 @@
 import React, { useEffect, useState } from "react";
-import { getUserDataFromToken } from "../../utils/functions/functionsForUserDashboardManagement";
-import { userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
+import { userDataAtom } from "../../atoms/SessionAtom";
+
+import { getUserDataFromToken } from "../../utils/functions/functionsForUserDashboardManagement";
+
 import PopUpInfo from "../../shared/PopUps/PopUpInfo";
 import ModalLoader from "../../shared/Loader/ModalLoader";
+import Button from "../../shared/UI/Button/Button";
+import PageContainer from "../../shared/UI/PageContainer/PageContainer";
 
 import UserNicknameEditForm from "./components/UserNicknameEditForm";
 
 const Dashboard = () => {
   const [userData, setUserData] = useAtom(userDataAtom);
-  const [
-    getUserDataFromTokenErrorMessage,
-    setGetUserDataFromTokenErrorMessage,
-  ] = useState(null);
 
-  const [
-    displayGetUserDataFromTokenErrorPopUp,
-    setDisplayGetUserDataFromTokenErrorPopUp,
-  ] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [showErrorPopUp, setShowErrorPopUp] = useState(false);
 
   const [displayLoader, setDisplayLoader] = useState(false);
-  const [displayNicknameEditionForm, setDisplayNicknameEditionForm] =
-    useState(false);
+  const [editNickname, setEditNickname] = useState(false);
 
-  const [displayUpdatePasswordPopUp, setDisplayUpdatePasswordPopUp] =
-    useState(false);
+  const [showPasswordInfo, setShowPasswordInfo] = useState(false);
 
   useEffect(() => {
     setDisplayLoader(true);
+
     getUserDataFromToken(
       setUserData,
-      setGetUserDataFromTokenErrorMessage,
-      setDisplayGetUserDataFromTokenErrorPopUp,
-      setDisplayLoader
+      setErrorMessage,
+      setShowErrorPopUp,
+      setDisplayLoader,
     );
   }, [setUserData]);
 
@@ -41,80 +38,64 @@ const Dashboard = () => {
       {displayLoader && <ModalLoader />}
 
       {userData && (
-        <div className="form-container">
-          <div className="title-container">
-            <h1>Vos informations</h1>
-          </div>
-          <div>
-            <div>Email</div>
-            <div>{userData?.email}</div>
+        <PageContainer title="Votre profil">
+          {/* EMAIL */}
+          <div className="space-y-1">
+            <div className="text-sm text-gray-500">Email</div>
+            <div className="font-medium">{userData?.email}</div>
           </div>
 
-          {/* Code for a possible avatar update option
-          <div>
-            <div>
-              {process.env.NODE_ENV === "development" && (
-                <img
-                  src={process.env.REACT_APP_BACKEND_URL + userData.avatar_url}
-                  alt="avatar"
-                />
-              )}
+          {/* NICKNAME */}
+          <div className="space-y-2">
+            <div className="text-sm text-gray-500">Pseudo</div>
 
-              {process.env.NODE_ENV === "production" && (
-                <img src={userData.avatar_url} alt="avatar" />
-              )}
-            </div>
-            <div>
-              <button onClick={() => navigate("/user-dashboard-edition/avatar")}>
-                Changer la photo
-              </button>
-            </div>
-          </div> */}
-
-          <div>
-            <div>
-              <label htmlFor="nickname">Pseudo</label>
-            </div>
-
-            {displayNicknameEditionForm ? (
-              <div className="form-container">
-                <UserNicknameEditForm
-                  setDisplayLoader={setDisplayLoader}
-                  setDisplayNicknameEditionForm={setDisplayNicknameEditionForm}
-                />
-              </div>
+            {editNickname ? (
+              <UserNicknameEditForm
+                setDisplayLoader={setDisplayLoader}
+                setDisplayNicknameEditionForm={setEditNickname}
+              />
             ) : (
-              <div>
-                <div>{userData?.nickname}</div>
-                <div>
-                  <button onClick={() => setDisplayNicknameEditionForm(true)}>
-                    Modifier
-                  </button>
-                </div>
+              <div className="flex items-center justify-between">
+                <div className="font-medium">{userData?.nickname}</div>
+
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setEditNickname(true)}
+                >
+                  Modifier
+                </Button>
               </div>
             )}
           </div>
-          <div>
-            <button onClick={() => setDisplayUpdatePasswordPopUp(true)}>
+
+          {/* PASSWORD */}
+          <div className="pt-4">
+            <Button
+              variant="secondary"
+              onClick={() => setShowPasswordInfo(true)}
+            >
               Changer le mot de passe
-            </button>
+            </Button>
           </div>
-        </div>
+        </PageContainer>
       )}
 
-      {displayGetUserDataFromTokenErrorPopUp && (
+      {/* ERROR POPUP */}
+      {showErrorPopUp && (
         <PopUpInfo
-          popUpTitle="Erreur de récupération des données"
-          popUpText={getUserDataFromTokenErrorMessage}
-          setDisplayPopUp={setDisplayGetUserDataFromTokenErrorPopUp}
+          popUpTitle="Erreur"
+          popUpText={errorMessage}
+          setDisplayPopUp={setShowErrorPopUp}
         />
       )}
 
-      {displayUpdatePasswordPopUp && (
+      {/* PASSWORD INFO POPUP */}
+      {showPasswordInfo && (
         <PopUpInfo
           popUpTitle="Instructions"
-          popUpText="Pour changer votre mot de passe déconnectez-vous et cliquez sur 'Réinitialiser le mot de passe ?'."
-          setDisplayPopUp={setDisplayUpdatePasswordPopUp}
+          popUpText="Déconnectez-vous puis utilisez l'option de réinitialisation du mot de passe."
+          setDisplayPopUp={setShowPasswordInfo}
         />
       )}
     </>

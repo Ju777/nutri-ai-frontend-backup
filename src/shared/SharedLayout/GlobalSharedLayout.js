@@ -5,11 +5,11 @@ import GlobalNavbar from "../Navbar/GlobalNavbar";
 
 const GlobalSharedLayout = () => {
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-background">
       <GlobalNavbar />
       <Main />
       <Footer />
-    </>
+    </div>
   );
 };
 

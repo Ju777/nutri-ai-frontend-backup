@@ -22,51 +22,53 @@ import RecipesList from "./pages/Dashboard/Recipes/RecipesList";
 const App = () => {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<GlobalSharedLayout />}>
-          <Route index element={<Homepage />} />
-          <Route path="sign-up" element={<SignUpForm />} />
-          <Route
-            path="sign-up/confirmation/:token"
-            element={<ConfirmRegistration />}
-          />
-          <Route path="login" element={<SignInForm />} />
-          <Route
-            path="reset-user-password"
-            element={<SendResetPasswordInstructions />}
-          />
-          <Route path="new-password/:token" element={<ResetPasswordForm />} />
-          <Route path="contact" element={<Contact />} />
-          <Route
-            path="resend-confirmation-email"
-            element={<ResendConfirmationEmail />}
-          />
-
-          <Route element={<NeedAuthentication />}>
-            <Route path="user-dashboard" element={<Dashboard />} />
-            <Route path="user-recipes-list" element={<RecipesList />} />
+      <div className="min-h-screen bg-background text-text">
+        <Routes>
+          <Route path="/" element={<GlobalSharedLayout />}>
+            <Route index element={<Homepage />} />
+            <Route path="sign-up" element={<SignUpForm />} />
             <Route
-              path="user-details-edition/avatar"
-              element={<UserAvatarEditForm />}
+              path="sign-up/confirmation/:token"
+              element={<ConfirmRegistration />}
             />
-            <Route path="payment" element={<Payment />} />
+            <Route path="login" element={<SignInForm />} />
             <Route
-              path="payment/payment-successfull"
-              element={<PaymentSuccessfull />}
+              path="reset-user-password"
+              element={<SendResetPasswordInstructions />}
+            />
+            <Route path="new-password/:token" element={<ResetPasswordForm />} />
+            <Route path="contact" element={<Contact />} />
+            <Route
+              path="resend-confirmation-email"
+              element={<ResendConfirmationEmail />}
             />
 
-            <Route element={<NeedAnAdminRole />}>
+            <Route element={<NeedAuthentication />}>
+              <Route path="user-dashboard" element={<Dashboard />} />
+              <Route path="user-recipes-list" element={<RecipesList />} />
               <Route
-                path="management-team"
-                element={<ManagementSharedLayout />}
-              >
-                <Route index element={<Management />} />
-                <Route path="users-management" element={<UsersList />} />
+                path="user-details-edition/avatar"
+                element={<UserAvatarEditForm />}
+              />
+              <Route path="payment" element={<Payment />} />
+              <Route
+                path="payment/payment-successfull"
+                element={<PaymentSuccessfull />}
+              />
+
+              <Route element={<NeedAnAdminRole />}>
+                <Route
+                  path="management-team"
+                  element={<ManagementSharedLayout />}
+                >
+                  <Route index element={<Management />} />
+                  <Route path="users-management" element={<UsersList />} />
+                </Route>
               </Route>
             </Route>
           </Route>
-        </Route>
-      </Routes>
+        </Routes>
+      </div>
     </BrowserRouter>
   );
 };

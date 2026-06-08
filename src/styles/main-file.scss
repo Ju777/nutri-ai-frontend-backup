@@ -1,7 +1,7 @@
-@import "./global/variables";
+// @import "./global/variables";
 @import "./global/_reset-styles.scss";
 
-@import "./global/texts";
+// @import "./global/texts";
 @import "./global/cursors";
 @import "./global/containers";
 @import "./global/forms";
@@ -17,5 +17,5 @@
 @import "./pages/Recipes/recipes";
 
 body {
-  background-color: $grey-full-opacity;
+  background-color: #72759a;
 }

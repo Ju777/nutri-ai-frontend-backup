@@ -1,14 +1,10 @@
 .form-container {
-  // border: 1px solid red;
-  background-color: $light-blue2-full-opacity;
   width: fit-content;
   max-width: 40vw;
-  height: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 5vh;
+  margin: 5vh auto 0 auto;
   padding: 30px;
   border-radius: 25px;
+  background-color: white;
 }
 
 .form-title-container {
@@ -18,7 +14,7 @@
 }
 
 .text-input {
-  color: $black-full-opacity;
   height: 25px;
-  border-radius: 3px;
+  border-radius: 6px;
+  padding: 0 8px;
 }

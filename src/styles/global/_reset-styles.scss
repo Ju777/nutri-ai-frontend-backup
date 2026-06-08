@@ -1,79 +1,23 @@
-/* Reset all default styles */
-html,
-body,
-div,
-span,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-a,
-img,
-ul,
-ol,
-li,
-input,
-label,
-form,
-button {
-  min-width: none;
-  max-width: none;
-  min-height: none;
-  max-height: none;
+/* reset-styles.scss */
+
+html, body {
   margin: 0;
   padding: 0;
-  border: none;
   font-family: Nunito-VariableFont, sans-serif;
-  color: $white-full-opacity;
-  font-style: normal;
-  text-decoration: none;
-  list-style: none;
-  outline: none;
+  background-color: #FBF1E8;
+  color: #141414;
 }
 
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-main,
-menu,
-nav,
-section {
-  display: block;
-}
-
-audio,
-canvas,
-progress,
-video {
-  display: inline-block;
-}
-
-audio:not([controls]),
-video:not([controls]) {
-  display: none;
-  height: 0;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 img {
-  border-style: none;
   max-width: 100%;
   height: auto;
-  display: inline-block;
 }
 
 button {
   all: unset;
   cursor: pointer;
-  // background-color: $air-superiority-blue-full-opacity;
-  font-family: Designosaur, sans-serif;
-  padding: 3px;
-  border-radius: 5px;
 }

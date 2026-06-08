@@ -1,35 +1,43 @@
+// #navbar {
 #navbar {
-  border-bottom: 1px solid white;
-  background-color: $black-full-opacity;
-  display: flex;
-  //   align-content: flex-start;
   width: 100%;
   height: 50px;
-  box-sizing: border-box;
-  justify-content: flex-start;
+  display: flex;
   align-items: center;
 }
 
-.navbar-menu-container {
-  cursor: pointer;
-  margin-left: 20px;
-}
 
-#logo-container {
-  // border: 1px solid white;
-  // margin-right: 30px;
-}
+//   border-bottom: 1px solid white;
+//   background-color: $black-full-opacity;
+//   display: flex;
+//   //   align-content: flex-start;
+//   width: 100%;
+//   height: 50px;
+//   box-sizing: border-box;
+//   justify-content: flex-start;
+//   align-items: center;
+// }
 
-#navbar-logo {
-  width: 50px;
-  cursor: pointer;
-}
+// .navbar-menu-container {
+//   cursor: pointer;
+//   margin-left: 20px;
+// }
 
-#connexion-container {
-  border: 1px solid red;
-  margin-right: 30px;
-}
+// #logo-container {
+//   // border: 1px solid white;
+//   // margin-right: 30px;
+// }
 
-#contact-container {
-  border: 1px solid blue;
-}
+// #navbar-logo {
+//   width: 50px;
+//   cursor: pointer;
+// }
+
+// #connexion-container {
+//   border: 1px solid red;
+//   margin-right: 30px;
+// }
+
+// #contact-container {
+//   border: 1px solid blue;
+// }
