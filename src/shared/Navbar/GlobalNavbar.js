@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logo from "../../images/logo_seul.png";
+import logo from "../../images/logo.png";
 import SignUpForm from "../../pages/SignUp/SignUpForm";
 import { isUserConnectedAtom, userDataAtom } from "../../atoms/SessionAtom";
 import { useAtom } from "jotai";
