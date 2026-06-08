@@ -8,13 +8,13 @@ export const getRecipesListForCurrentUser = async (
   setRecipesList,
   setDisplayLoader,
   setGetRecipeListError,
-  setDisplayGetRecipeListErrorPopUp
+  setDisplayGetRecipeListErrorPopUp,
 ) => {
   try {
     setDisplayLoader(true);
 
     const url = new URL(
-      `${process.env.REACT_APP_BACKEND_URL}/members/${userId}/recipes`
+      `${process.env.REACT_APP_BACKEND_URL}/members/${userId}/recipes`,
     );
 
     url.searchParams.append("sort_by", recipesListSortingType);
@@ -53,12 +53,12 @@ export const getRecipesListForCurrentUser = async (
   } catch (error) {
     console.error(
       "Erreur lors de la récupération des recettes de l'utilisateur :",
-      error
+      error,
     );
 
     if (error instanceof TypeError) {
       setGetRecipeListError(
-        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez.",
       );
     } else {
       setGetRecipeListError(error.message);
@@ -77,7 +77,7 @@ export const askForRecipe = async (
   setAskForRecipeError,
   setDisplayAskForRecipeError,
   setDisplayLoader,
-  setRecipesList
+  setRecipesList,
 ) => {
   setDisplayLoader(true);
   try {
@@ -87,7 +87,7 @@ export const askForRecipe = async (
         method: "POST",
         headers: {
           Authorization: Cookies.get(
-            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION,
           ),
           "Content-Type": "application/json",
         },
@@ -96,7 +96,7 @@ export const askForRecipe = async (
             title: userDish,
           },
         }),
-      }
+      },
     );
 
     if (!response.ok) {
@@ -130,13 +130,13 @@ export const askForRecipe = async (
       setAskForRecipeError("Le titre de la recette ne peut pas être vide.");
     } else if (error.message.includes("Échec de la génération de la recette")) {
       setAskForRecipeError(
-        "Échec de la génération de la recette via l'IA. Veuillez réessayer plus tard."
+        "Échec de la génération de la recette via l'IA. Veuillez réessayer plus tard.",
       );
     } else if (
       error.message.includes("Aucune recette trouvée à l'adresse fournie")
     ) {
       setAskForRecipeError(
-        "Aucune recette trouvée à l'adresse fournie. Vérifiez l'URL et réessayez."
+        "Aucune recette trouvée à l'adresse fournie. Vérifiez l'URL et réessayez.",
       );
     } else if (
       error.message.includes("Aucune recette trouvée, vérifiez votre saisie")
@@ -144,7 +144,7 @@ export const askForRecipe = async (
       setAskForRecipeError("Aucune recette trouvée, vérifiez votre saisie.");
     } else {
       setAskForRecipeError(
-        "Une erreur inattendue s'est produite. Veuillez réessayer."
+        "Une erreur inattendue s'est produite. Veuillez réessayer.",
       );
     }
 
@@ -162,7 +162,7 @@ export const deleteRecipe = async (
   setRecipesList,
   setDisplayLoader,
   setDeleteRecipeError,
-  setDisplayDeleteRecipeErrorPopUp
+  setDisplayDeleteRecipeErrorPopUp,
 ) => {
   console.log("deleteRecipe -> ", recipeId);
   try {
@@ -174,11 +174,11 @@ export const deleteRecipe = async (
         method: "DELETE",
         headers: {
           Authorization: Cookies.get(
-            process.env.REACT_APP_COOKIES_TOKEN_SESSION
+            process.env.REACT_APP_COOKIES_TOKEN_SESSION,
           ),
           "Content-Type": "application/json",
         },
-      }
+      },
     );
 
     if (!response.ok) {
@@ -203,7 +203,7 @@ export const deleteRecipe = async (
       setRecipesList(data.recipes);
     } else {
       throw new Error(
-        "La liste des recettes n'a pas été renvoyée par le serveur."
+        "La liste des recettes n'a pas été renvoyée par le serveur.",
       );
     }
   } catch (error) {
@@ -211,7 +211,7 @@ export const deleteRecipe = async (
 
     if (error instanceof TypeError) {
       setDeleteRecipeError(
-        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez."
+        "Le serveur est injoignable. Vérifiez votre connexion Internet et réessayez.",
       );
     } else {
       setDeleteRecipeError(error.message);
@@ -224,67 +224,40 @@ export const deleteRecipe = async (
 };
 
 // Function that research recipes from a string (title)
-export const researchInUsersRecipes = async (
-  researchedString,
-  // setUsersList,
-  recipesListSortingType,
-  recipesListSortingDirection,
-  // setLoadingErrorMessage,
-  // setDisplayLoadingDataErrorPopUp,
-  // setDisplayLoader,
-  setResearchedRecipe
-) => {
-  alert(researchedString);
-  try {
-    // setDisplayLoader(true);
-    const url = new URL(
-      `${process.env.REACT_APP_BACKEND_URL}/search-user-recipes`
-    );
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        research: researchedString,
-        sort_by: recipesListSortingType,
-        sort_direction: recipesListSortingDirection,
-      }),
-    });
-    if (!response.ok) {
-      let errorMessage = `Erreur HTTP : ${response.status}. Contactez l'assistance si le problème persiste.`;
-      try {
-        const data = await response.json();
-        if (data.message) {
-          errorMessage = Array.isArray(data.message)
-            ? data.message.join(" - ")
-            : data.message;
-        }
-      } catch {
-        // La réponse n'est pas un JSON valide, on garde le message générique
-      }
-      throw new Error(errorMessage);
-    }
-    const data = await response.json();
-    // setUsersList(data.users_list || []);
-    console.log("researRecipes DATA ->\n", data);
-  } catch (error) {
-    console.error("Erreur lors de la recherche :", error);
-    // let userErrorMessage;
-    // if (error instanceof TypeError) {
-    //   console.error(
-    //     "Le serveur est injoignable. Vérifiez votre connexion Internet."
-    //   );
-    //   userErrorMessage =
-    //     "Le serveur est injoignable. Vérifiez votre connexion Internet.";
-    // } else {
-    //   userErrorMessage = error.message; // Utilise le message d'erreur récupéré
-    // }
-    // setLoadingErrorMessage(userErrorMessage);
-    // setDisplayLoadingDataErrorPopUp(true);
-    // setUsersList([]); // Assure que la liste soit vide en cas d'erreur
-  } finally {
-    // setDisplayLoader(false);
-  }
-};
+// export const researchInUsersRecipes = async (
+//   researchedString,
+//   recipesListSortingType,
+//   recipesListSortingDirection,
+//   setRecipesList,
+// ) => {
+//   try {
+//     const url = new URL(
+//       `${process.env.REACT_APP_BACKEND_URL}/search-user-recipes`,
+//     );
+
+//     url.searchParams.append("research", researchedString);
+//     url.searchParams.append("sort_by", recipesListSortingType);
+//     url.searchParams.append("sort_direction", recipesListSortingDirection);
+
+//     const response = await fetch(url, {
+//       method: "GET",
+//       headers: {
+//         Authorization: Cookies.get(process.env.REACT_APP_COOKIES_TOKEN_SESSION),
+//       },
+//     });
+
+//     if (!response.ok) {
+//       const data = await response.json().catch(() => null);
+//       throw new Error(data?.message || "Erreur serveur");
+//     }
+
+//     const data = await response.json();
+
+//     console.log("SEARCH RECIPES RESULT:", data);
+
+//     // ✅ IMPORTANT : mise à jour UI
+//     setRecipesList(data.recipes_list || []);
+//   } catch (error) {
+//     console.error(error);
+//   }
+// };

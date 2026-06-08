@@ -30,10 +30,10 @@ const UsersList = () => {
   const [displayLoader, setDisplayLoader] = useState(false);
 
   const [usersListSortingType, setUsersListSortingType] = useAtom(
-    usersListSortingTypeAtom
+    usersListSortingTypeAtom,
   );
   const [usersListSortingDirection, setUsersListSortingDirection] = useAtom(
-    usersListSortingDirectionAtom
+    usersListSortingDirectionAtom,
   );
 
   // const inputRef = useRef(null);
@@ -50,7 +50,7 @@ const UsersList = () => {
         setUsersList,
         setLoadingErrorMessage,
         setDisplayLoadingDataErrorPopUp,
-        setDisplayLoader
+        setDisplayLoader,
       );
     }
   }, [usersListSortingType, usersListSortingDirection, setUsersList]);
@@ -65,7 +65,7 @@ const UsersList = () => {
         usersListSortingDirection,
         setLoadingErrorMessage,
         setDisplayLoadingDataErrorPopUp,
-        setDisplayLoader
+        setDisplayLoader,
       );
     }
   }, [
@@ -94,7 +94,7 @@ const UsersList = () => {
       usersListSortingDirection,
       setLoadingErrorMessage,
       setDisplayLoadingDataErrorPopUp,
-      setDisplayLoader
+      setDisplayLoader,
     );
 
     // inputRef.current.value = "";
@@ -125,7 +125,7 @@ const UsersList = () => {
                       setUsersList,
                       setLoadingErrorMessage,
                       setDisplayLoadingDataErrorPopUp,
-                      setDisplayLoader
+                      setDisplayLoader,
                     );
                   }}
                 >
@@ -140,8 +140,9 @@ const UsersList = () => {
                     type="text"
                     name="research"
                     className="text-input"
-                    placeholder="(email ou pseudo)"
-                    onInput={(e) =>
+                    placeholder="email / pseudo"
+                    value={researchedString}
+                    onChange={(e) =>
                       setResearchedString(cleanInput(e.target.value))
                     }
                   />
