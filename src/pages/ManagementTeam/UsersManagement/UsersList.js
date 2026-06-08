@@ -13,7 +13,7 @@ import {
   usersListSortingDirectionAtom,
   usersListSortingTypeAtom,
 } from "../../../atoms/UsersManagementAtom";
-import ModalLoader from "../../../shared/Loader/ModalLoader";
+// import ModalLoader from "../../../shared/Loader/ModalLoader";
 import {
   IoIosArrowDropdownCircle,
   IoIosArrowDropupCircle,
