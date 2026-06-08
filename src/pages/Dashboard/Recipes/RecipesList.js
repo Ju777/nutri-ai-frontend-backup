@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { userDataAtom } from "../../../atoms/SessionAtom";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import RecipeSummary from "./components/RecipeSummary";
 import {
   // askForRecipe,
@@ -18,10 +18,14 @@ import AskForARecipeForm from "./components/AskForARecipeForm";
 // import ResearchRecipesForm from "./components/SearchRecipesForm";
 import SearchRecipesForm from "./components/SearchRecipesForm";
 import CallGPTTests from "./components/CallGPTTests";
+import { recipesListAtom } from "../../../atoms/UserRecipesAtom";
 
 const RecipesList = () => {
   const userData = useAtomValue(userDataAtom);
-  const [recipesList, setRecipesList] = useState([]);
+  // const [recipesList, setRecipesList] = useState([]);
+  const recipesList = useAtomValue(recipesListAtom);
+  const setRecipesList = useSetAtom(recipesListAtom);
+
   const [userDish, setUserDish] = useState("");
   const [displayLoader, setDisplayLoader] = useState(false);
   const [getRecipeListError, setGetRecipeListError] = useState(null);
@@ -44,7 +48,7 @@ const RecipesList = () => {
       setRecipesList,
       setDisplayLoader,
       setGetRecipeListError,
-      setDisplayGetRecipeListErrorPopUp
+      setDisplayGetRecipeListErrorPopUp,
     );
   }, [userData?.id, recipesListSortingType, recipesListSortingDirection]);
 
@@ -63,9 +67,9 @@ const RecipesList = () => {
         setDisplayLoader={setDisplayLoader}
       />
 
-      <SearchRecipesForm />
+      {/* <SearchRecipesForm /> */}
 
-      <CallGPTTests />
+      {/* <CallGPTTests /> */}
 
       <div className="recipes-list-container-header">
         <div>
@@ -101,16 +105,18 @@ const RecipesList = () => {
       </div>
 
       <div>
-        {recipesList?.map((recipe, index) => (
-          <RecipeSummary
-            key={nanoid()}
-            recipe={recipe}
-            setRecipesList={setRecipesList}
-            index={index}
-          />
-        ))}
-
-        {recipesList?.length === 0 && "Aucune recette enregistrée."}
+        {recipesList?.length === 0 ? (
+          <span>Aucune recette enregistrée.</span>
+        ) : (
+          recipesList?.map((recipe, index) => (
+            <RecipeSummary
+              key={nanoid()}
+              recipe={recipe}
+              setRecipesList={setRecipesList}
+              index={index}
+            />
+          ))
+        )}
       </div>
 
       {displayGetRecipeListErrorPopUp && (

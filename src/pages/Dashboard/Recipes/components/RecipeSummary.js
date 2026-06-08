@@ -32,8 +32,7 @@ const Recipe = ({ key, recipe, setRecipesList, index }) => {
           <button
             onClick={() => setDisplayRecipeDetails(!displayRecipeDetails)}
           >
-            {recipe.title}{" "}
-            {displayRecipeDetails && <button>X</button>}
+            {recipe.title} {displayRecipeDetails && <button>X</button>}
           </button>
         </div>
 
@@ -109,7 +108,7 @@ const Recipe = ({ key, recipe, setRecipesList, index }) => {
                     setRecipesList,
                     setDisplayLoader,
                     setDeleteRecipeError,
-                    setDisplayDeleteRecipeErrorPopUp
+                    setDisplayDeleteRecipeErrorPopUp,
                   );
                 }}
                 className="font-dark-blue1 background-color-green"
