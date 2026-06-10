@@ -1,6 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import clsx from "clsx";
+import { hover, ui } from "../../../styles/designSystem";
 
 const baseStyles =
   "inline-flex items-center justify-center font-semibold transition rounded-full focus:outline-none disabled:opacity-50 disabled:pointer-events-none";
@@ -31,7 +32,16 @@ const Button = ({
     <button
       type={type}
       disabled={disabled}
-      className={clsx(baseStyles, variants[variant], sizes[size], className)}
+      className={clsx(
+        baseStyles,
+        variants[variant],
+        sizes[size],
+        hover[variant],
+        ui.focus,
+        ui.disabled,
+        className,
+      )}
+      
       {...props}
     >
       {children}
